@@ -11,6 +11,12 @@ A practice website for an invented cat café. Open [index.html](index.html).
 
 This is a practice shop: no order is sent or charged. The basket and the membership stay in the visitor's browser. To try a member account, sign in with `sam@example.com`.
 
+## Design documents
+
+- [Architecture](docs/ARCHITECTURE.md): the parts, the screens and a review of the weak points
+- [Database](docs/DATABASE.md): 23 tables, and the rules they enforce
+- [Deployment options](docs/DEPLOYMENT.md): six free hosts compared, and the one recommended
+
 ## Run it
 
 You need Node.js 18 or newer. There is nothing to install.
@@ -33,7 +39,7 @@ To put it on the internet, run it behind a host that provides HTTPS and set `HTT
 
 ![What is stored](docs/data.svg)
 
-This is what runs today. The next step, a real database and a free place to run it, is designed in [docs/INFRA.md](docs/INFRA.md).
+This is what runs today. The next step, a real database and a free place to run it, is designed but not built yet.
 
 | Request | Who | What it does |
 |---|---|---|
@@ -51,7 +57,7 @@ This is what runs today. The next step, a real database and a free place to run 
 | `server/server.js`, `check.js` | The server, and the rules for what may be saved |
 | `source/page.html`, `admin.html` | Layout, styles and behaviour |
 | `source/build.py`, `seasons.py`, `cats.py` | Drawings and the first content |
-| `docs/` | The diagrams, the script that draws them, and the infrastructure review |
+| `docs/` | The design documents, the diagrams and the script that draws them |
 | `db/` | The database design (not used by the server yet), and the code that moves today's content into it |
 | `tests/` | Checks for the server and both pages |
 
