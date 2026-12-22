@@ -81,6 +81,7 @@ npm run format                    tidies the code
 - [Architecture](docs/ARCHITECTURE.md): the parts, the screens and a review of the weak points
 - [Database](docs/DATABASE.md): 23 tables, and the rules they enforce
 - [Deployment options](docs/DEPLOYMENT.md): six free hosts compared, and the one recommended
+- [Test report](docs/test-report.xlsx): 305 test cases for functions, UI, performance and security, and the 29 bugs they found, all fixed
 
 The checks run in Chromium at phone, tablet and desktop sizes. The site has not been checked in Safari or with a screen reader.
 
