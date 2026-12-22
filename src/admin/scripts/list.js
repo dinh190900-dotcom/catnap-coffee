@@ -53,8 +53,15 @@ function tabButton([id, name]) {
 
 // ---------- rows ----------
 
+const QUICK = 700;
+let lastMove = { id: '', time: 0 };
+
 async function moveItem(item, target, direction) {
   if (isSaving()) return;
+  // The list moves under the mouse, so a quick second press can land on the neighbour.
+  if (item.id !== lastMove.id && Date.now() - lastMove.time < QUICK) return;
+  const buttonOf = () => rowOf(item.id).querySelector(`[data-direction=${direction}]`);
+  const position = buttonOf().getBoundingClientRect().top;
   const next = withMovedItem(getContent(), tab, item.id, target.id);
   const moved = await whileSaving(async () => {
     try {
@@ -68,8 +75,11 @@ async function moveItem(item, target, direction) {
   if (!moved) return;
   renderList();
   const row = rowOf(item.id);
-  const button = row.querySelector(`[data-direction=${direction}]`);
-  (button.disabled ? row.querySelector('.button') : button).focus();
+  const button = buttonOf();
+  window.scrollBy({ top: button.getBoundingClientRect().top - position, behavior: 'instant' });
+  (button.disabled ? row.querySelector('.button') : button).focus({ preventScroll: true });
+  row.classList.add('just-moved');
+  lastMove = { id: item.id, time: Date.now() };
 }
 
 const moveButton = (item, target, direction) =>
@@ -145,7 +155,7 @@ export function renderList() {
   byId('list').hidden = tab === 'pages';
   byId('pages-form').hidden = tab !== 'pages';
   if (tab === 'pages') {
-    if (!openDraft()) openPagesEditor();
+    if (!openDraft()?.changed) openPagesEditor(); // someone else may have saved newer words
     return;
   }
 

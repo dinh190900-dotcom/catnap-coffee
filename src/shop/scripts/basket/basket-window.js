@@ -23,7 +23,10 @@ const VIEWS = {
 const dialog = byId('basket');
 const scroller = dialog.querySelector('.basket-inner');
 let currentView = 'empty';
-let cleared = null; // what "Clear all" took out, until the window closes
+let cleared = null; // what "Clear all" took out, until something new is in the basket
+
+/** { code, start }: a voucher that does not fit now, and the words before the reason. Or null. */
+let refused = null;
 
 // ---------- views ----------
 
@@ -45,13 +48,26 @@ export function showBasket(requested = 'items') {
   if (notice) basket.saveBasket(); // told once, so do not say it again after a reload
 
   if (!dialog.open) {
-    setError('voucher-code');
+    forgetRefused();
     openWindow(dialog);
   }
   scroller.scrollTop = 0;
 }
 
 // ---------- contents ----------
+
+function forgetRefused() {
+  refused = null;
+  setError('voucher-code');
+}
+
+/** The reason changes with the basket, such as how much is missing. It goes away when the voucher fits. */
+function renderRefused() {
+  if (!refused) return;
+  const problem = currentMember() && !basket.voucher() && basket.problemNow(refused.code);
+  if (problem) setError('voucher-code', refused.start + problem);
+  else forgetRefused();
+}
 
 function basketLine(line) {
   const product = findProduct(line.productId);
@@ -166,10 +182,13 @@ function renderButton() {
 /** `save: false` is for changes from another tab, which has saved them already. */
 export function renderBasket({ save = true } = {}) {
   const hadVoucher = Boolean(basket.voucher());
-  const reason = basket.dropUnfitVoucher();
-  if (hadVoucher && !basket.voucher() && save) basket.saveBasket();
-  if (reason && dialog.open) setError('voucher-code', reason);
-  else if (reason) basket.setNotice(reason);
+  const dropped = basket.dropUnfitVoucher();
+  const start = `${dropped} was taken off. `;
+  if (dropped && dialog.open) refused = { code: dropped, start };
+  else if (dropped) basket.addNotice(start + basket.problemNow(dropped));
+  // With the window closed, it is saved when the customer has read the notice.
+  if (hadVoucher && !basket.voucher() && save && dialog.open) basket.saveBasket();
+  renderRefused();
 
   byId('basket-lines').replaceChildren(...basket.lines().map(basketLine));
   renderTotals();
@@ -182,8 +201,12 @@ export function renderBasket({ save = true } = {}) {
 
 function tryVoucher(code) {
   const problem = basket.applyVoucher(code);
-  setError('voucher-code', problem);
-  if (problem) return;
+  if (problem) {
+    refused = { code: code.trim().toUpperCase(), start: '' };
+    setError('voucher-code', problem);
+    return;
+  }
+  forgetRefused();
   byId('voucher-code').value = '';
   renderBasket();
 }
@@ -227,7 +250,10 @@ export function startBasketWindow() {
   basket.reloadBasket();
   const onClick = (id, action) => byId(id).addEventListener('click', action);
 
-  onClick('basket-button', () => showBasket());
+  onClick('basket-button', () => {
+    renderBasket(); // a voucher may have ended since the page was opened
+    showBasket();
+  });
   onClick('basket-close', () => dialog.close());
   onClick('basket-clear', clearAll);
   onClick('basket-undo', putEverythingBack);
@@ -243,16 +269,13 @@ export function startBasketWindow() {
     openAccount({ thenBasket: true });
   });
 
-  byId('voucher-code').addEventListener('input', () => setError('voucher-code'));
+  byId('voucher-code').addEventListener('input', forgetRefused);
   byId('voucher-form').addEventListener('submit', (event) => {
     event.preventDefault();
     tryVoucher(byId('voucher-code').value);
   });
 
-  dialog.addEventListener('close', () => {
-    cleared = null;
-    basket.setNotice('');
-  });
+  dialog.addEventListener('close', basket.clearNotice);
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog && event.clientX < dialog.getBoundingClientRect().left) dialog.close();
   });

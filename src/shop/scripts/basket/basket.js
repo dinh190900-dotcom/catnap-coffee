@@ -13,6 +13,9 @@ export const MAX_EACH = 10;
  * `price` is what the customer saw for one, so that we can tell them when it changes.
  */
 let basket = { lines: [], voucher: '' };
+
+/** Lines from a newer tab that this page does not know, such as a new product. They stay saved, but do not show. */
+let unknownLines = [];
 let notice = '';
 
 const priceNow = ({ productId, options }) => unitPrice(findProduct(productId), options);
@@ -41,7 +44,8 @@ function updatePrices(lines) {
 
 /**
  * Reads the basket again. The customer gets a notice about things that the shop no longer sells,
- * and about new prices. Another open tab may have older prices, so its changes give no price notice.
+ * and about new prices. Another open tab may know newer products and prices, so its changes give no
+ * notice, and nothing of it is thrown away.
  */
 export function reloadBasket({ fromOtherTab = false } = {}) {
   const saved = readStored(BASKET_KEY);
@@ -51,14 +55,17 @@ export function reloadBasket({ fromOtherTab = false } = {}) {
     voucher: Object.hasOwn(VOUCHERS, saved?.voucher) ? saved.voucher : '',
   };
   const priceNotice = updatePrices(basket.lines);
-  const notices = [
-    basket.lines.length < savedLines.length && 'We took out something that we no longer sell that way.',
-    !fromOtherTab && priceNotice,
-  ].filter(Boolean);
-  if (notices.length) notice = notices.join(' ');
+  if (fromOtherTab) {
+    unknownLines = savedLines.filter((line) => !isStillSold(line));
+    return;
+  }
+  if (basket.lines.length < savedLines.length) {
+    addNotice('We took out something that we no longer sell that way.');
+  }
+  addNotice(priceNotice);
 }
 
-export const saveBasket = () => store(BASKET_KEY, basket);
+export const saveBasket = () => store(BASKET_KEY, { ...basket, lines: [...basket.lines, ...unknownLines] });
 
 export const lines = () => basket.lines;
 export const voucher = () => basket.voucher;
@@ -67,7 +74,8 @@ export const lineTotal = (line) => line.quantity * priceNow(line);
 
 /** Something the customer must be told the next time the basket opens. */
 export const currentNotice = () => notice;
-export const setNotice = (text) => (notice = text);
+export const addNotice = (text) => (notice = [notice, text].filter(Boolean).join(' '));
+export const clearNotice = () => (notice = '');
 
 export function totals() {
   const items = roundToCents(basket.lines.reduce((sum, line) => sum + lineTotal(line), 0));
@@ -114,14 +122,22 @@ export function removeLine(line) {
 
 /** Empties the basket and returns what was in it, for "Put everything back". */
 export function emptyBasket() {
-  const before = basket;
+  const before = { basket, unknownLines };
+  unknownLines = [];
   basket = { lines: [], voucher: '' };
   saveBasket();
   return before;
 }
 
 export function restoreBasket(before) {
-  basket = before;
+  ({ basket, unknownLines } = before);
+  saveBasket();
+}
+
+/** After an order. Things that this page could not show were not ordered, so they stay. */
+export function takeOutOrdered() {
+  basket = { lines: [], voucher: '' };
+  notice = '';
   saveBasket();
 }
 
@@ -141,16 +157,18 @@ export function applyVoucher(typed) {
   return problem;
 }
 
+/** Why a code does not work for this basket now. Empty when it does. */
+export const problemNow = (code) => voucherProblem(code, totals().items);
+
 /**
  * Takes the voucher off when it no longer fits, such as after removing an item.
- * Returns the reason when the customer should hear it.
+ * Returns its code when the customer should hear about it.
  */
 export function dropUnfitVoucher() {
   const code = basket.voucher;
   if (!code) return '';
   const member = currentMember();
-  const problem = member && voucherProblem(code, totals().items);
-  if (member && !problem) return '';
+  if (member && !problemNow(code)) return '';
   basket.voucher = '';
-  return member && basket.lines.length ? `${code} was taken off. ${problem}` : '';
+  return member && basket.lines.length ? code : '';
 }

@@ -46,13 +46,17 @@ function openContentStore({ dataFolder, firstContentFile }) {
 
   fs.mkdirSync(dataFolder, { recursive: true });
   let content = readFile(file);
-  if (!content) {
+  const repaired = !content;
+  if (repaired) {
     content = recover();
     write(content);
   }
   let previous = readFile(previousFile);
 
   return {
+    /** True when this start could not use the newest file. */
+    repaired,
+
     current: () => content,
 
     /** The content in use, and the version kept beside it. */

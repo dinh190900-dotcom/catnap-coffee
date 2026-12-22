@@ -143,10 +143,10 @@ test('a new cat has no borrowed photos', async () => {
 
 test('a fourth “Most loved” is explained, and a $ sign is fine', async () => {
   await admin.edit('Latte');
-  await admin.field('Most loved').check();
+  await admin.field('Most loved').selectOption('First');
   await page.click('#editor-save');
   assert.match(await admin.error(), /Only three/);
-  await admin.field('Most loved').uncheck();
+  await admin.field('Most loved').selectOption('No');
   await admin.field('Price in dollars').fill('$5.50');
   await admin.save();
   assert.match(await admin.row('Latte').textContent(), /\$5\.50/);

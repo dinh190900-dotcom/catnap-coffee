@@ -132,7 +132,7 @@ h2 {
 #notice {
   position: fixed;
   left: 50%;
-  top: 10px;
+  bottom: 16px; /* it can stay for long, so it must not cover the buttons at the top */
   transform: translateX(-50%);
   background: #2b2a27;
   color: #fff;
@@ -146,8 +146,15 @@ h2 {
   max-width: calc(100% - 24px);
   z-index: 5;
 }
-#notice .text-button {
+body:has(#pages-form:not([hidden])) #notice {
+  bottom: 92px; /* above Save */
+}
+#notice .text-button,
+#notice .remove-button {
   color: #fff;
+}
+#notice .remove-button:hover {
+  background: #47453f;
 }
 @media (max-width: 600px) {
   header .button,

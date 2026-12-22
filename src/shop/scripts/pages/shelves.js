@@ -67,14 +67,17 @@ function fillEveryday() {
     const items = dishes.filter((dish) => dish.section === section);
     fillList(
       `${section}-list`,
-      items.map((dish) => dishItem(dish, { rosette: dish.loved })),
+      items.map((dish) => dishItem(dish, { rosette: Boolean(dish.loved) })),
     );
     hideWhenEmpty(`${section}-list`, '.menu-group', items);
   }
   const everyday = dishes.filter((dish) => EVERYDAY_SECTIONS.includes(dish.section));
   hideWhenEmpty('coffee-list', '.section', everyday);
 
-  const loved = everyday.filter((dish) => dish.loved).slice(0, MOST_LOVED);
+  const loved = everyday
+    .filter((dish) => dish.loved)
+    .sort((a, b) => a.loved - b.loved)
+    .slice(0, MOST_LOVED);
   fillList(
     'loved-list',
     loved.map((dish) => dishItem(dish)),

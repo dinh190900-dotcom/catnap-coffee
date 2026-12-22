@@ -71,7 +71,9 @@ export function rowsField(field, form, { id, help }) {
     rows.push(single ? '' : field.columns.map(blankCell));
     form.onChange();
     render();
-    list.lastChild.querySelector('input').focus();
+    const titleBox = title && title.querySelector('input');
+    if (titleBox && !titleBox.value) titleBox.focus();
+    else list.lastChild.querySelector('input').focus();
   }
 
   function render() {

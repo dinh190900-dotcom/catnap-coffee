@@ -21,7 +21,9 @@ function refuseOutsiders({ headers }) {
 function createServer(config) {
   const store = openContentStore(config);
   const uploads = openUploads(config.dataFolder);
-  uploads.tidy({ before: store.current(), versions: store.versions() });
+  // After a repair, the pictures of the damaged version stay for a day, so it can be mended by hand.
+  if (store.repaired) uploads.keepAllForNow();
+  else uploads.tidy({ before: store.current(), versions: store.versions() });
   const auth = createAuth(config);
   const handleApi = createApi({ auth, store, uploads });
   const handlePage = createPages({ ...config, store, uploads });

@@ -190,7 +190,7 @@ test('from the join form to signing in, and from joining to the basket', async (
 test('long names fit and do not overlap', async () => {
   await owner.edit((content) => {
     content.menu.forEach((dish, i) => {
-      dish.loved = false;
+      dish.loved = 0;
       dish.name =
         i % 2
           ? 'Schokoladenkuchenstück mit Sahne und Kirschen obendrauf'
@@ -227,7 +227,7 @@ test('long names fit and do not overlap', async () => {
 test('a shop with nothing to sell says so', async () => {
   await owner.edit((content) => {
     content.goods.forEach((item) => (item.show = false));
-    content.menu.forEach((dish) => (dish.loved = false));
+    content.menu.forEach((dish) => (dish.loved = 0));
   });
   const page = await openStore();
   assert.match(await page.textContent('.store-panel'), /Nothing to deliver/);

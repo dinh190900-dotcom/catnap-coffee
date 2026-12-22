@@ -70,10 +70,15 @@ const FIELDS = {
     );
     const input = create(
       'select',
-      { id: tools.id, className: 'input', on: { change: () => write(input.value) } },
+      {
+        id: tools.id,
+        className: 'input',
+        on: { change: () => write(field.isNumber ? Number(input.value) : input.value) },
+      },
       ...options,
     );
-    input.value = getAt(form.draft, field.path);
+    const value = getAt(form.draft, field.path);
+    input.value = field.isNumber ? Number(value) : value;
     return [labelled(field, input, tools)];
   },
 

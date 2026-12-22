@@ -51,6 +51,7 @@ export function openProduct(product) {
     const alreadyThere = addToBasket(product.id, options, quantity);
     if (alreadyThere) {
       message.textContent = `We send up to ${MAX_EACH} of each. You already have ${alreadyThere} in your basket.`;
+      message.scrollIntoView({ block: 'nearest' }); // on a small phone it is below the screen
       return;
     }
     renderBasket();

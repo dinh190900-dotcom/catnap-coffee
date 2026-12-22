@@ -1,5 +1,6 @@
 // The window for adding, changing and deleting one dish, product or cat.
 import { byId } from '../../../shared/dom.js';
+import { seasonNow } from '../../../shared/season.js';
 import { isSaving, whileSaving } from '../busy.js';
 import { KINDS, SEASON_SECTIONS } from '../content/kinds.js';
 import { changeLatest, getContent, saveContent } from '../content/store.js';
@@ -9,7 +10,7 @@ import { buildForm } from '../form/form.js';
 import { focusItem, forgetSearch, renderList } from '../list.js';
 import { focusUndo, showNotice } from '../notice.js';
 import { copy } from '../values.js';
-import { tooManyLoved, withDraft, withItemAt, withoutItem } from './item-changes.js';
+import { priceQuestion, tooManyLoved, withDraft, withItemAt, withoutItem } from './item-changes.js';
 import { closeDraft, needsWarning, openDraft, startDraft } from './open-draft.js';
 import { showPreview } from './preview.js';
 
@@ -20,16 +21,20 @@ const dialog = byId('editor');
 const form = byId('editor-form');
 const cancelButton = byId('editor-cancel');
 const deleteButton = byId('editor-delete');
+const saveButton = byId('editor-save');
 let askedToDelete = false;
+let askedAboutPrice = false;
 
 const showError = (text) => (byId('editor-error').textContent = text);
 
-/** Takes back the questions "Leave without saving" and "Yes, delete it". */
+/** Takes back the questions, such as "Leave without saving" and "Yes, delete it". */
 function resetButtons() {
   showError('');
   cancelButton.textContent = 'Cancel';
   deleteButton.textContent = 'Delete';
+  saveButton.textContent = 'Save';
   askedToDelete = false;
+  askedAboutPrice = false;
 }
 
 function drawForm() {
@@ -112,9 +117,29 @@ const trySaving = (next) =>
     }
   });
 
+/** The button now answers a question. It waits a moment, so a double tap is not taken as the answer. */
+function askWith(button, answer) {
+  button.textContent = answer;
+  button.disabled = true;
+  setTimeout(() => {
+    button.disabled = false;
+    if (document.activeElement === document.body) button.focus();
+  }, DOUBLE_TAP);
+}
+
 async function save() {
-  if (!draftIsRight()) return;
+  if (saveButton.disabled || !draftIsRight()) return;
   const open = openDraft();
+  const question = priceQuestion(
+    getContent()[open.tab].find((item) => item.id === open.id),
+    open.draft,
+  );
+  if (question && !askedAboutPrice) {
+    showError(question);
+    askedAboutPrice = true;
+    askWith(saveButton, 'Yes, save it');
+    return;
+  }
   const { next, id } = withDraft(getContent(), open);
   if (!(await trySaving(next))) return;
   if (!open.id) forgetSearch(); // a search could hide the new item
@@ -129,7 +154,9 @@ function preview() {
   const { next, id } = withDraft(getContent(), open);
   const item = next[open.tab].find((other) => other.id === id);
   if (item.show === false) item.show = true;
-  if (item.section in SEASON_SECTIONS) next.shop.season = item.section;
+  const isOtherSeason =
+    item.section in SEASON_SECTIONS && item.section !== seasonNow(next.shop.season).season;
+  if (isOtherSeason) next.shop.season = item.section;
   showPreview({ ...next, at: id }, KINDS[open.tab].page);
 }
 
@@ -138,12 +165,7 @@ function askToDelete(item) {
   const advice = ' To take it off the shop for a while, untick “Show in the shop” instead.';
   showError(`Delete ${item.name}?${canHide ? advice : ''}`);
   askedToDelete = true;
-  deleteButton.textContent = 'Yes, delete it';
-  deleteButton.disabled = true; // so a double tap does not answer the question
-  setTimeout(() => {
-    deleteButton.disabled = false;
-    if (document.activeElement === document.body) deleteButton.focus();
-  }, DOUBLE_TAP);
+  askWith(deleteButton, 'Yes, delete it');
 }
 
 async function deleteItem() {
@@ -167,14 +189,18 @@ async function deleteItem() {
   if (!(await trySaving(withoutItem(getContent(), tab, id)))) return;
   closeEditor();
   showNotice(`${item.name} is deleted`, {
-    undo: () => changeLatest((latest) => withItemAt(latest, tab, item, index)),
+    async undo() {
+      await changeLatest((latest) => withItemAt(latest, tab, item, index));
+      const back = getContent()[tab].find((other) => other.id === id);
+      return item.loved && !back.loved ? 'It is back, but “Most loved” is full now' : '';
+    },
     afterUndo: renderList,
   });
   focusUndo();
 }
 
 export function startEditor() {
-  byId('editor-save').addEventListener('click', save);
+  saveButton.addEventListener('click', save);
   byId('editor-preview').addEventListener('click', preview);
   cancelButton.addEventListener('click', leave);
   deleteButton.addEventListener('click', deleteItem);

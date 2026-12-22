@@ -27,14 +27,14 @@ export async function saveContent(next) {
 }
 
 /**
- * Makes one change and saves it. When someone else saved first, the change is made to their version,
+ * Makes one change and saves it. When someone else saved first, or this copy does not fit any more, the change is made to their version,
  * so neither piece of work is lost. Only for changes that fit any version, such as Undo.
  */
 export async function changeLatest(change) {
   try {
     await saveContent(change(content));
   } catch (error) {
-    if (error.status !== 409) throw error;
+    if (error.status !== 409 && error.status !== 400) throw error;
     content = await callApi('GET', 'content');
     await saveContent(change(content));
   }

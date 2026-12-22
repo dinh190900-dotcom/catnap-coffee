@@ -13,7 +13,7 @@ export function renderMember() {
 }
 
 /** The next person at this computer must not see the last one's name and address. */
-function forgetTypedDetails() {
+export function forgetTypedDetails() {
   clearDeliveryForm();
   clearJoinForm();
 }

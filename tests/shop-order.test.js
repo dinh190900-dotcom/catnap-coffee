@@ -62,7 +62,7 @@ for (const [name, size] of Object.entries(SIZES)) {
     await page.fill('#delivery-name', 'Sam');
     await page.fill('#delivery-address', '8 Mill Road');
     await page.fill('#delivery-phone', '12');
-    assert.match(await text('#delivery-phone-error'), /7 to 15/);
+    assert.match(await text('#delivery-phone-error'), /8 to 15/);
     await page.fill('#delivery-phone', '555 0100 22');
     await submit('#delivery-form');
     assert.ok(await page.isVisible('#order-done'));

@@ -24,6 +24,14 @@
   border-top: 1px solid var(--line);
   padding: 9px 0;
 }
+.just-moved {
+  animation: just-moved 1.6s;
+}
+@keyframes just-moved {
+  from {
+    background: #e6efe0;
+  }
+}
 .list li:last-child {
   border-bottom: 1px solid var(--line);
 }

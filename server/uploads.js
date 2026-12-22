@@ -52,6 +52,12 @@ function openUploads(dataFolder) {
       }
     },
 
+    /** From now, every picture stays for at least a day. */
+    keepAllForNow() {
+      const now = Date.now() / 1000;
+      for (const name of fs.readdirSync(folder)) fs.utimesSync(path.join(folder, name), now, now);
+    },
+
     pathOf: (name) => path.join(folder, name),
   };
 }

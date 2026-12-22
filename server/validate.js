@@ -123,7 +123,7 @@ function checkDish(value) {
     price: price(dish.price, `${name}: price`),
     art: id(dish.art, name),
     image: picture(dish.image, `${name}: picture`),
-    loved: dish.loved === true,
+    loved: [1, 2, 3].includes(Number(dish.loved)) ? Number(dish.loved) : 0, // older files have true
     show: dish.show !== false,
     contains: list(dish.contains, `${name}: what’s in it`, { min: 1, max: 12 }, (row) =>
       pair(row, `${name}: what’s in it`, { firstOptional: true }),

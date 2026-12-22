@@ -24,9 +24,9 @@
     "menuText": "Made and served at the café, all day.",
     "fee": 5,
     "freeFrom": 40,
-    "aboutTitle": "One big window, six sleepy cats",
+    "aboutTitle": "One big window, many sleepy cats",
     "aboutText": "We only wanted to open a small café. The cats had other plans.",
-    "crewText": "Six cats, all asleep on duty. Tap one to say hello.",
+    "crewText": "All asleep on duty. Tap one to say hello.",
     "story": [
       ["2016", "We rented an old bookshop on Linden Lane for its window. We kept the shelves."],
       ["2017", "Miso walked in out of the rain, lay down on the sill and stayed."],
@@ -43,7 +43,7 @@
       "price": 4.5,
       "art": "latte",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [
         ["18 g", "coffee, finely ground"],
@@ -63,7 +63,7 @@
       "price": 3.5,
       "art": "black",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [
         ["18 g", "coffee, finely ground"],
@@ -84,7 +84,7 @@
       "price": 5.0,
       "art": "pour",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [
         ["15 g", "coffee, medium ground"],
@@ -105,7 +105,7 @@
       "price": 4.5,
       "art": "milk",
       "image": "",
-      "loved": true,
+      "loved": 1,
       "show": true,
       "contains": [
         ["20 g", "dark roast coffee"],
@@ -128,7 +128,7 @@
       "price": 5.0,
       "art": "tea",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [
         ["5 g", "black tea"],
@@ -152,7 +152,7 @@
       "price": 5.5,
       "art": "matcha",
       "image": "",
-      "loved": true,
+      "loved": 2,
       "show": true,
       "contains": [
         ["3 g", "matcha"],
@@ -175,7 +175,7 @@
       "price": 5.0,
       "art": "soda",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [
         ["3", "strawberries"],
@@ -198,7 +198,7 @@
       "price": 5.0,
       "art": "cocoa",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [
         ["25 g", "dark chocolate"],
@@ -219,7 +219,7 @@
       "price": 3.75,
       "art": "croissant",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [["", "wheat flour, butter, milk, yeast, sugar, salt"]],
       "steps": [
@@ -235,7 +235,7 @@
       "price": 5.5,
       "art": "toast",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [
         ["1 slice", "wheat bread"],
@@ -252,7 +252,7 @@
       "price": 6.0,
       "art": "cake",
       "image": "",
-      "loved": true,
+      "loved": 3,
       "show": true,
       "contains": [["", "cream cheese, eggs, sugar, biscuit base (wheat, butter), strawberry"]],
       "steps": [
@@ -268,7 +268,7 @@
       "price": 3.5,
       "art": "plate",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [["", "wheat flour, butter, sugar, egg"]],
       "steps": ["We cut every face by hand.", "They bake for 12 minutes, until the ears turn golden."]
@@ -281,7 +281,7 @@
       "price": 5.75,
       "art": "ginger",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [
         ["18 g", "coffee, finely ground"],
@@ -303,7 +303,7 @@
       "price": 5.5,
       "art": "mint",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [
         ["25 g", "dark chocolate"],
@@ -325,7 +325,7 @@
       "price": 4.75,
       "art": "mull",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [
         ["5 g", "black tea"],
@@ -348,7 +348,7 @@
       "price": 6.0,
       "art": "snow",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [
         ["180 ml", "coconut milk"],
@@ -370,7 +370,7 @@
       "price": 5.0,
       "art": "smilk",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [
         ["60 g", "strawberries"],
@@ -392,7 +392,7 @@
       "price": 4.75,
       "art": "sakura",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [
         ["3 g", "green tea"],
@@ -413,7 +413,7 @@
       "price": 4.5,
       "art": "honey",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [
         ["3 g", "green tea"],
@@ -436,7 +436,7 @@
       "price": 5.75,
       "art": "laven",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [
         ["3 g", "matcha"],
@@ -459,7 +459,7 @@
       "price": 4.75,
       "art": "melon",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [
         ["250 g", "watermelon, cold"],
@@ -480,7 +480,7 @@
       "price": 4.5,
       "art": "lime",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [
         ["30 ml", "lime syrup"],
@@ -499,7 +499,7 @@
       "price": 5.25,
       "art": "coco",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [
         ["20 g", "dark roast coffee"],
@@ -521,7 +521,7 @@
       "price": 5.5,
       "art": "mango",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [
         ["150 g", "ripe mango"],
@@ -542,7 +542,7 @@
       "price": 5.75,
       "art": "pump",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [
         ["18 g", "coffee, finely ground"],
@@ -565,7 +565,7 @@
       "price": 4.5,
       "art": "apple",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [
         ["200 ml", "cloudy apple juice"],
@@ -587,7 +587,7 @@
       "price": 5.5,
       "art": "maple",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [
         ["18 g", "coffee, finely ground"],
@@ -609,7 +609,7 @@
       "price": 5.5,
       "art": "chest",
       "image": "",
-      "loved": false,
+      "loved": 0,
       "show": true,
       "contains": [
         ["20 g", "milk chocolate"],

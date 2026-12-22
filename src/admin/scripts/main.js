@@ -8,7 +8,7 @@ import { showPagesError } from './editors/pages-editor.js';
 import { showPreview, startPreview } from './editors/preview.js';
 import { clearMarksWhileTyping } from './form/checks.js';
 import { renderList } from './list.js';
-import { showNotice } from './notice.js';
+import { hideNotice, showNotice } from './notice.js';
 import { hideLoginPage, showLoginPage } from './session/login-page.js';
 import { isSignedIn, signOut } from './session/session.js';
 
@@ -30,6 +30,7 @@ async function leaveAdmin() {
     return;
   }
   closeDraft();
+  hideNotice();
   showLoginPage(openAdmin);
 }
 

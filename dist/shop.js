@@ -111,6 +111,18 @@
     admin: { email: "admin@example.com", password: "sleepy-cats-2026" }
   };
 
+  // src/shared/season.js
+  var DECEMBER = 11;
+  var SEASONS = ["winter", "spring", "summer", "autumn"];
+  var month = () => (/* @__PURE__ */ new Date()).getMonth();
+  var isDecember = () => month() === DECEMBER;
+  function seasonNow(setting) {
+    const isChristmas2 = setting === "christmas" || setting === "auto" && isDecember();
+    if (isChristmas2) return { isChristmas: isChristmas2, season: "winter" };
+    const byDate = SEASONS[Math.floor((month() + 1) % 12 / 3)];
+    return { isChristmas: isChristmas2, season: setting === "auto" ? byDate : setting };
+  }
+
   // src/shop/scripts/members/members.js
   var MEMBERS_KEY = "catnap-members-v2";
   var TEST_MEMBER = test_accounts_default.member;
@@ -151,16 +163,6 @@
     save();
   }
 
-  // src/shop/scripts/season.js
-  var DECEMBER = 11;
-  var SEASONS = ["winter", "spring", "summer", "autumn"];
-  var month = (/* @__PURE__ */ new Date()).getMonth();
-  var seasonByDate = SEASONS[Math.floor((month + 1) % 12 / 3)];
-  var isDecember = month === DECEMBER;
-  var isChristmas = shop.season === "auto" ? isDecember : shop.season === "christmas";
-  var season = isChristmas ? "winter" : shop.season === "auto" ? seasonByDate : shop.season;
-  var seasonName = isChristmas ? "Christmas" : season;
-
   // src/shop/scripts/basket/vouchers.js
   var VOUCHERS = {
     PURR10: {
@@ -178,7 +180,7 @@
       decemberOnly: true
     }
   };
-  var inSeason = (code) => !VOUCHERS[code].decemberOnly || isDecember;
+  var inSeason = (code) => !VOUCHERS[code].decemberOnly || isDecember();
   var currentVouchers = () => Object.keys(VOUCHERS).filter(inSeason);
   var unusedVouchers = () => currentVouchers().filter((code) => !currentMember().usedVouchers.includes(code));
   function voucherProblem(code, itemsTotal) {
@@ -510,6 +512,7 @@
   var BASKET_KEY = "catnap-basket-v2";
   var MAX_EACH = 10;
   var basket = { lines: [], voucher: "" };
+  var unknownLines = [];
   var notice = "";
   var priceNow = ({ productId, options }) => unitPrice(findProduct(productId), options);
   function isStillSold(line) {
@@ -539,19 +542,23 @@
       voucher: Object.hasOwn(VOUCHERS, saved?.voucher) ? saved.voucher : ""
     };
     const priceNotice = updatePrices(basket.lines);
-    const notices = [
-      basket.lines.length < savedLines.length && "We took out something that we no longer sell that way.",
-      !fromOtherTab && priceNotice
-    ].filter(Boolean);
-    if (notices.length) notice = notices.join(" ");
+    if (fromOtherTab) {
+      unknownLines = savedLines.filter((line) => !isStillSold(line));
+      return;
+    }
+    if (basket.lines.length < savedLines.length) {
+      addNotice("We took out something that we no longer sell that way.");
+    }
+    addNotice(priceNotice);
   }
-  var saveBasket = () => store(BASKET_KEY, basket);
+  var saveBasket = () => store(BASKET_KEY, { ...basket, lines: [...basket.lines, ...unknownLines] });
   var lines = () => basket.lines;
   var voucher = () => basket.voucher;
   var itemCount = () => basket.lines.reduce((count, line) => count + line.quantity, 0);
   var lineTotal = (line) => line.quantity * priceNow(line);
   var currentNotice = () => notice;
-  var setNotice = (text) => notice = text;
+  var addNotice = (text) => notice = [notice, text].filter(Boolean).join(" ");
+  var clearNotice = () => notice = "";
   function totals() {
     const items = roundToCents(basket.lines.reduce((sum, line) => sum + lineTotal(line), 0));
     const used = VOUCHERS[basket.voucher];
@@ -584,13 +591,19 @@
     saveBasket();
   }
   function emptyBasket() {
-    const before = basket;
+    const before = { basket, unknownLines };
+    unknownLines = [];
     basket = { lines: [], voucher: "" };
     saveBasket();
     return before;
   }
   function restoreBasket(before) {
-    basket = before;
+    ({ basket, unknownLines } = before);
+    saveBasket();
+  }
+  function takeOutOrdered() {
+    basket = { lines: [], voucher: "" };
+    notice = "";
     saveBasket();
   }
   function removeVoucher() {
@@ -606,14 +619,14 @@
     }
     return problem;
   }
+  var problemNow = (code) => voucherProblem(code, totals().items);
   function dropUnfitVoucher() {
     const code = basket.voucher;
     if (!code) return "";
     const member = currentMember();
-    const problem = member && voucherProblem(code, totals().items);
-    if (member && !problem) return "";
+    if (member && !problemNow(code)) return "";
     basket.voucher = "";
-    return member && basket.lines.length ? `${code} was taken off. ${problem}` : "";
+    return member && basket.lines.length ? code : "";
   }
 
   // src/shop/scripts/basket/delivery-form.js
@@ -627,8 +640,8 @@
   function phoneProblem(phone) {
     if (!phone) return "The driver needs a number to call.";
     const digits = phone.replace(/\D/g, "").length;
-    const possible = PHONE_CHARACTERS.test(phone) && digits >= 7 && digits <= 15;
-    return possible ? "" : "Check the number. Use 7 to 15 digits.";
+    const possible = PHONE_CHARACTERS.test(phone) && digits >= 8 && digits <= 15;
+    return possible ? "" : "Check the number. Use 8 to 15 digits.";
   }
   var form = byId("delivery-form");
   var validator = createValidator({
@@ -653,12 +666,19 @@
       return;
     }
     if (!validator.check()) return;
+    const chosen = voucher();
+    renderBasket();
+    if (chosen && !voucher()) {
+      showBasket();
+      return;
+    }
     const name = byId("delivery-name").value.trim();
     const address = byId("delivery-address").value.trim();
+    const phone = byId("delivery-phone").value.trim();
     const total = byId("sum-total").textContent;
-    byId("order-thanks").textContent = `${name}, your order comes to ${total}. In a real shop, we would bring it to ${address} tomorrow.`;
-    if (voucher()) markVoucherUsed(voucher());
-    emptyBasket();
+    byId("order-thanks").textContent = `${name}, your order comes to ${total}. In a real shop, we would bring it to ${address} tomorrow, and call ${phone} on the way.`;
+    if (chosen) markVoucherUsed(chosen);
+    takeOutOrdered();
     renderBasket();
     form.reset();
     showBasket("done");
@@ -672,6 +692,10 @@
     });
     form.addEventListener("submit", placeOrder);
   }
+
+  // src/shop/scripts/season.js
+  var { isChristmas, season } = seasonNow(shop.season);
+  var seasonName = isChristmas ? "Christmas" : season;
 
   // src/shop/scripts/windows/detail.js
   var ROOMY_VIEW = "-30 6 260 232";
@@ -805,6 +829,7 @@
       const alreadyThere = addToBasket(product.id, options, quantity);
       if (alreadyThere) {
         message.textContent = `We send up to ${MAX_EACH} of each. You already have ${alreadyThere} in your basket.`;
+        message.scrollIntoView({ block: "nearest" });
         return;
       }
       renderBasket();
@@ -882,13 +907,13 @@
       const items = dishes.filter((dish) => dish.section === section);
       fillList(
         `${section}-list`,
-        items.map((dish) => dishItem(dish, { rosette: dish.loved }))
+        items.map((dish) => dishItem(dish, { rosette: Boolean(dish.loved) }))
       );
       hideWhenEmpty(`${section}-list`, ".menu-group", items);
     }
     const everyday = dishes.filter((dish) => EVERYDAY_SECTIONS.includes(dish.section));
     hideWhenEmpty("coffee-list", ".section", everyday);
-    const loved = everyday.filter((dish) => dish.loved).slice(0, MOST_LOVED);
+    const loved = everyday.filter((dish) => dish.loved).sort((a, b) => a.loved - b.loved).slice(0, MOST_LOVED);
     fillList(
       "loved-list",
       loved.map((dish) => dishItem(dish))
@@ -1078,6 +1103,8 @@
     }
   }
   function goToJoinForm() {
+    const email = tidyEmail(byId("sign-in-email").value);
+    if (email && !emailProblem(email) && !isMember(email)) byId("join-email").value = email;
     close();
     goTo("about");
     setTimeout(() => {
@@ -1117,6 +1144,7 @@
   var scroller = dialog2.querySelector(".basket-inner");
   var currentView = "empty";
   var cleared = null;
+  var refused = null;
   function showBasket(requested = "items") {
     currentView = requested === "items" && !lines().length ? "empty" : requested;
     for (const [name, { element: element2 }] of Object.entries(VIEWS)) byId(element2).hidden = name !== currentView;
@@ -1130,10 +1158,20 @@
     byId("basket-notice").hidden = !notice2;
     if (notice2) saveBasket();
     if (!dialog2.open) {
-      setError("voucher-code");
+      forgetRefused();
       openWindow(dialog2);
     }
     scroller.scrollTop = 0;
+  }
+  function forgetRefused() {
+    refused = null;
+    setError("voucher-code");
+  }
+  function renderRefused() {
+    if (!refused) return;
+    const problem = currentMember() && !voucher() && problemNow(refused.code);
+    if (problem) setError("voucher-code", refused.start + problem);
+    else forgetRefused();
   }
   function basketLine(line) {
     const product = findProduct(line.productId);
@@ -1234,10 +1272,12 @@
   }
   function renderBasket({ save: save2 = true } = {}) {
     const hadVoucher = Boolean(voucher());
-    const reason = dropUnfitVoucher();
-    if (hadVoucher && !voucher() && save2) saveBasket();
-    if (reason && dialog2.open) setError("voucher-code", reason);
-    else if (reason) setNotice(reason);
+    const dropped = dropUnfitVoucher();
+    const start = `${dropped} was taken off. `;
+    if (dropped && dialog2.open) refused = { code: dropped, start };
+    else if (dropped) addNotice(start + problemNow(dropped));
+    if (hadVoucher && !voucher() && save2 && dialog2.open) saveBasket();
+    renderRefused();
     byId("basket-lines").replaceChildren(...lines().map(basketLine));
     renderTotals();
     renderVouchers();
@@ -1246,8 +1286,12 @@
   }
   function tryVoucher(code) {
     const problem = applyVoucher(code);
-    setError("voucher-code", problem);
-    if (problem) return;
+    if (problem) {
+      refused = { code: code.trim().toUpperCase(), start: "" };
+      setError("voucher-code", problem);
+      return;
+    }
+    forgetRefused();
     byId("voucher-code").value = "";
     renderBasket();
   }
@@ -1284,7 +1328,10 @@
   function startBasketWindow() {
     reloadBasket();
     const onClick = (id, action) => byId(id).addEventListener("click", action);
-    onClick("basket-button", () => showBasket());
+    onClick("basket-button", () => {
+      renderBasket();
+      showBasket();
+    });
     onClick("basket-close", () => dialog2.close());
     onClick("basket-clear", clearAll);
     onClick("basket-undo", putEverythingBack);
@@ -1299,15 +1346,12 @@
       dialog2.close();
       openAccount({ thenBasket: true });
     });
-    byId("voucher-code").addEventListener("input", () => setError("voucher-code"));
+    byId("voucher-code").addEventListener("input", forgetRefused);
     byId("voucher-form").addEventListener("submit", (event) => {
       event.preventDefault();
       tryVoucher(byId("voucher-code").value);
     });
-    dialog2.addEventListener("close", () => {
-      cleared = null;
-      setNotice("");
-    });
+    dialog2.addEventListener("close", clearNotice);
     dialog2.addEventListener("click", (event) => {
       if (event.target === dialog2 && event.clientX < dialog2.getBoundingClientRect().left) dialog2.close();
     });
@@ -1320,10 +1364,12 @@
       if (!clearedAll && key !== BASKET_KEY && key !== MEMBERS_KEY) return;
       const previous = signedInEmail();
       reloadMembers();
+      const changedPerson = signedInEmail() !== previous;
+      if (previous && changedPerson) forgetTypedDetails();
       reloadBasket({ fromOtherTab: true });
       renderMember();
       refreshFromOtherTab();
-      if (signedInEmail() !== previous) closeAccount();
+      if (changedPerson) closeAccount();
     });
   }
 

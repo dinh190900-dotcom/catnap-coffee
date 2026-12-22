@@ -2,7 +2,7 @@
 import { byId } from '../../../shared/dom.js';
 import { currentMember, markVoucherUsed } from '../members/members.js';
 import { createValidator } from '../validation.js';
-import { emptyBasket, lines, voucher } from './basket.js';
+import { lines, takeOutOrdered, voucher } from './basket.js';
 import { renderBasket, showBasket } from './basket-window.js';
 
 const PHONE_CHARACTERS = /^[+(\d][\d\s().-]*$/;
@@ -18,8 +18,8 @@ function addressProblem(address) {
 function phoneProblem(phone) {
   if (!phone) return 'The driver needs a number to call.';
   const digits = phone.replace(/\D/g, '').length;
-  const possible = PHONE_CHARACTERS.test(phone) && digits >= 7 && digits <= 15;
-  return possible ? '' : 'Check the number. Use 7 to 15 digits.';
+  const possible = PHONE_CHARACTERS.test(phone) && digits >= 8 && digits <= 15;
+  return possible ? '' : 'Check the number. Use 8 to 15 digits.';
 }
 
 const form = byId('delivery-form');
@@ -49,15 +49,22 @@ function placeOrder(event) {
     return;
   }
   if (!validator.check()) return;
+  const chosen = voucher();
+  renderBasket();
+  if (chosen && !voucher()) {
+    showBasket(); // it ended while the page was open, so the total is different
+    return;
+  }
 
   const name = byId('delivery-name').value.trim();
   const address = byId('delivery-address').value.trim();
+  const phone = byId('delivery-phone').value.trim();
   const total = byId('sum-total').textContent;
   byId('order-thanks').textContent =
-    `${name}, your order comes to ${total}. In a real shop, we would bring it to ${address} tomorrow.`;
+    `${name}, your order comes to ${total}. In a real shop, we would bring it to ${address} tomorrow, and call ${phone} on the way.`;
 
-  if (voucher()) markVoucherUsed(voucher());
-  emptyBasket();
+  if (chosen) markVoucherUsed(chosen);
+  takeOutOrdered();
   renderBasket();
   form.reset();
   showBasket('done');

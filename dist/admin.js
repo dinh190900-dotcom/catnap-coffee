@@ -201,7 +201,7 @@
     try {
       await saveContent(change(content));
     } catch (error3) {
-      if (error3.status !== 409) throw error3;
+      if (error3.status !== 409 && error3.status !== 400) throw error3;
       content = await callApi("GET", "content");
       await saveContent(change(content));
     }
@@ -212,6 +212,18 @@
     } catch {
     }
     content = copy(pageContent);
+  }
+
+  // src/shared/season.js
+  var DECEMBER = 11;
+  var SEASONS = ["winter", "spring", "summer", "autumn"];
+  var month = () => (/* @__PURE__ */ new Date()).getMonth();
+  var isDecember = () => month() === DECEMBER;
+  function seasonNow(setting) {
+    const isChristmas = setting === "christmas" || setting === "auto" && isDecember();
+    if (isChristmas) return { isChristmas, season: "winter" };
+    const byDate = SEASONS[Math.floor((month() + 1) % 12 / 3)];
+    return { isChristmas, season: setting === "auto" ? byDate : setting };
   }
 
   // src/admin/scripts/busy.js
@@ -296,7 +308,7 @@
         price: 0,
         art: "latte",
         image: "",
-        loved: false,
+        loved: 0,
         show: true,
         contains: [["", ""]],
         steps: []
@@ -343,10 +355,12 @@
           help: "You can leave this out."
         },
         {
-          type: "check",
+          type: "select",
           path: "loved",
+          isNumber: true,
           label: "Most loved",
-          help: "Up to three show at the top of the menu page. Seasonal drinks are left out."
+          options: { 0: "No", 1: "First", 2: "Second", 3: "Third" },
+          help: "Three places at the top of the menu page. Seasonal drinks are left out."
         }
       ]
     },
@@ -557,7 +571,7 @@
     },
     number(field, value, draft) {
       if (field.isHidden?.(draft) || isPrice(value, field)) return [];
-      const message2 = `“${field.label}” needs a number, such as 4.50.`;
+      const message2 = value === 0 ? `“${field.label}” must be more than 0, such as 4.50.` : `“${field.label}” needs a number, such as 4.50.`;
       return [{ path: field.path, message: message2, short: field.label }];
     },
     rows(field, rows, draft) {
@@ -565,7 +579,7 @@
       if (field.titlePath && rows.length && !getAt(draft, field.titlePath).trim()) {
         problems.push({
           path: field.titlePath,
-          message: `Say what the choice in “${field.label}” is called.`,
+          message: `Write what they choose in “${field.label}”, such as Size.`,
           short: `${field.label} (what it is called)`
         });
       }
@@ -720,6 +734,7 @@
         write(await uploadPicture(file, field.maxSide));
       } catch (failure) {
         error3.textContent = failure.message;
+        error3.scrollIntoView({ block: "center" });
       }
       chooseLabel.textContent = CHOOSE;
     }
@@ -791,7 +806,9 @@
       rows.push(single ? "" : field.columns.map(blankCell));
       form2.onChange();
       render();
-      list.lastChild.querySelector("input").focus();
+      const titleBox = title && title.querySelector("input");
+      if (titleBox && !titleBox.value) titleBox.focus();
+      else list.lastChild.querySelector("input").focus();
     }
     function render() {
       const removeButton = (index) => create("button", {
@@ -872,14 +889,19 @@
     select(field, form2, tools) {
       const write = writer(field, form2);
       const options = Object.entries(field.options).map(
-        ([value, textContent]) => create("option", { value, textContent })
+        ([value2, textContent]) => create("option", { value: value2, textContent })
       );
       const input = create(
         "select",
-        { id: tools.id, className: "input", on: { change: () => write(input.value) } },
+        {
+          id: tools.id,
+          className: "input",
+          on: { change: () => write(field.isNumber ? Number(input.value) : input.value) }
+        },
         ...options
       );
-      input.value = getAt(form2.draft, field.path);
+      const value = getAt(form2.draft, field.path);
+      input.value = field.isNumber ? Number(value) : value;
       return [labelled(field, input, tools)];
     },
     number(field, form2, tools) {
@@ -924,7 +946,7 @@
   }
 
   // src/admin/scripts/editors/item-changes.js
-  var MOST_LOVED = 3;
+  var LOVED_PLACES = [1, 2, 3];
   var randomEnd = () => Math.random().toString(36).slice(2, 6).padEnd(4, "0");
   function newId(name, items) {
     const letters = name.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^[^a-z]+|-+$/g, "").slice(0, 30);
@@ -939,15 +961,28 @@
     if (item.price === void 0 || item.price >= 0.01 && item.price <= MAX_PRICE) return item;
     return { ...item, price: item.choice?.items[0]?.[1] ?? 0.01 };
   }
+  var isMostLoved = (dish) => Boolean(dish?.loved && dish.section in EVERYDAY_SECTIONS);
+  function givePlace(menu, dish, oldPlace) {
+    if (!isMostLoved(dish)) return;
+    const others = menu.filter((other) => other !== dish && isMostLoved(other));
+    const moved = others.find((other) => other.loved === dish.loved);
+    if (!moved) return;
+    const isFree = (place) => place !== dish.loved && !others.some((other) => other.loved === place);
+    moved.loved = [oldPlace, ...LOVED_PLACES].find((place) => place && isFree(place)) || 0;
+  }
   function withDraft(content2, { tab: tab2, id, draft }) {
     const next = copy(content2);
     const item = withRealPrice(copy(draft));
     if (id) {
-      next[tab2][next[tab2].findIndex((other) => other.id === id)] = item;
+      const index = next[tab2].findIndex((other) => other.id === id);
+      const before = next[tab2][index];
+      next[tab2][index] = item;
+      if (tab2 === "menu") givePlace(next.menu, item, before.loved);
       return { next, id };
     }
     item.id = newId(item.name, next[tab2]);
     next[tab2].push(item);
+    if (tab2 === "menu") givePlace(next.menu, item);
     return { next, id: item.id };
   }
   function withoutItem(content2, tab2, id) {
@@ -955,9 +990,12 @@
     next[tab2] = next[tab2].filter((item) => item.id !== id);
     return next;
   }
-  function withItemAt(content2, tab2, item, index) {
+  function withItemAt(content2, tab2, deleted, index) {
     const next = copy(content2);
+    const item = copy(deleted);
+    if (tab2 === "menu" && next.menu.filter(isMostLoved).length >= LOVED_PLACES.length) item.loved = 0;
     next[tab2].splice(index, 0, item);
+    if (tab2 === "menu") givePlace(next.menu, item);
     return next;
   }
   function withMovedItem(content2, tab2, id, targetId) {
@@ -968,14 +1006,26 @@
     next[tab2].splice(to, 0, item);
     return next;
   }
-  var isMostLoved = (dish) => Boolean(dish?.loved && dish.section in EVERYDAY_SECTIONS);
   function tooManyLoved(content2, { tab: tab2, id, draft }) {
     if (tab2 !== "menu" || !isMostLoved(draft)) return "";
     if (isMostLoved(content2.menu.find((dish) => dish.id === id))) return "";
     const loved = content2.menu.filter((dish) => dish.id !== id && isMostLoved(dish));
-    if (loved.length < MOST_LOVED) return "";
+    if (loved.length < LOVED_PLACES.length) return "";
     const names = loved.map((dish) => dish.name).join(", ");
-    return `Only three can be Most loved. Now: ${names}. Untick one of them first.`;
+    return `Only three can be Most loved. Now: ${names}. Choose “No” for one of them first.`;
+  }
+  var SUSPICIOUS = 5;
+  var pricesOf = (item) => item.choice?.items.length ? item.choice.items : item.price ? [["", item.price]] : [];
+  function priceQuestion(before, draft) {
+    const old = new Map(before ? pricesOf(before) : []);
+    for (const [name, price] of pricesOf(draft)) {
+      const was = old.get(name);
+      if (was && (price >= was * SUSPICIOUS || price <= was / SUSPICIOUS)) {
+        const what = [draft.name, name].filter(Boolean).join(", ");
+        return `${what} was ${exactMoney(was)}. Change it to ${exactMoney(price)}?`;
+      }
+    }
+    return "";
   }
 
   // src/admin/scripts/editors/open-draft.js
@@ -1002,7 +1052,7 @@
   var text = (path, label, max) => ({ type: "text", path, label, max });
   var pair = (...fields) => ({ type: "pair", fields });
   var PHOTO_DESCRIPTION = "Describe the photo for people who cannot see it";
-  var SEASONS = {
+  var SEASONS2 = {
     auto: "By date (December is Christmas)",
     christmas: "Christmas",
     ...SEASON_SECTIONS,
@@ -1010,7 +1060,7 @@
   };
   var PAGE_FIELDS = [
     heading("Season"),
-    { type: "select", path: "season", label: "Drinks on show", options: SEASONS },
+    { type: "select", path: "season", label: "Drinks on show", options: SEASONS2 },
     heading("Home page"),
     text("heroTitle", "Big title", 50),
     text("heroText", "Text below", 160),
@@ -1086,27 +1136,34 @@
 
   // src/admin/scripts/notice.js
   var SHORT = 4e3;
-  var LONG = 15e3;
   var box = byId("notice");
-  var [message, undoButton] = box.children;
+  var [message, undoButton, closeButton] = box.children;
   var timer;
+  function hideNotice() {
+    clearTimeout(timer);
+    box.hidden = true;
+  }
+  closeButton.addEventListener("click", hideNotice);
   function showNotice(text2, { undo, afterUndo } = {}) {
     clearTimeout(timer);
     message.textContent = text2;
     undoButton.hidden = !undo;
+    closeButton.hidden = !undo;
     undoButton.onclick = () => whileSaving(async () => {
       clearTimeout(timer);
+      let result;
       try {
-        await undo();
+        result = await undo();
       } catch (error3) {
         showNotice(`${error3.reason || error3.message} Try Undo again.`, { undo, afterUndo });
+        afterUndo();
         return;
       }
-      showNotice("It is back");
+      showNotice(result || "It is back");
       afterUndo();
     });
     box.hidden = false;
-    timer = setTimeout(() => box.hidden = true, undo ? LONG : SHORT);
+    if (!undo) timer = setTimeout(hideNotice, SHORT);
   }
   var focusUndo = () => undoButton.focus();
 
@@ -1137,11 +1194,19 @@
   // src/admin/scripts/editors/pages-editor.js
   var host = byId("pages-form");
   var showPagesError = (text2) => host.querySelector(".form-footer .error").textContent = text2;
+  function withOldWords(content2, before, saved) {
+    const next = copy(content2);
+    for (const key of Object.keys(before)) {
+      if (JSON.stringify(before[key]) !== JSON.stringify(saved[key])) next.shop[key] = before[key];
+    }
+    return next;
+  }
   function openPagesEditor() {
     const open2 = startDraft("pages", copy(getContent().shop));
     const fields = create("div");
     const drawForm2 = () => buildForm(fields, PAGE_FIELDS, open2.draft, {
       onChange() {
+        if (!open2.changed) hideNotice();
         open2.changed = true;
         open2.warned = false;
         showPagesError("");
@@ -1165,6 +1230,7 @@
       event.preventDefault();
       const next = nextContent();
       if (!next) return;
+      const before = getContent().shop;
       whileSaving(async () => {
         try {
           await saveContent(next);
@@ -1175,7 +1241,12 @@
         open2.changed = false;
         open2.warned = false;
         showPagesError("");
-        showNotice("The pages are saved");
+        showNotice("The pages are saved", {
+          undo: () => changeLatest((latest) => withOldWords(latest, before, next.shop)),
+          afterUndo() {
+            if (!host.hidden) openPagesEditor();
+          }
+        });
       });
     }
     function preview2() {
@@ -1234,8 +1305,13 @@
     if (id === tab) button.setAttribute("aria-current", "page");
     return button;
   }
+  var QUICK = 700;
+  var lastMove = { id: "", time: 0 };
   async function moveItem(item, target, direction) {
     if (isSaving()) return;
+    if (item.id !== lastMove.id && Date.now() - lastMove.time < QUICK) return;
+    const buttonOf = () => rowOf(item.id).querySelector(`[data-direction=${direction}]`);
+    const position = buttonOf().getBoundingClientRect().top;
     const next = withMovedItem(getContent(), tab, item.id, target.id);
     const moved = await whileSaving(async () => {
       try {
@@ -1249,8 +1325,11 @@
     if (!moved) return;
     renderList();
     const row = rowOf(item.id);
-    const button = row.querySelector(`[data-direction=${direction}]`);
-    (button.disabled ? row.querySelector(".button") : button).focus();
+    const button = buttonOf();
+    window.scrollBy({ top: button.getBoundingClientRect().top - position, behavior: "instant" });
+    (button.disabled ? row.querySelector(".button") : button).focus({ preventScroll: true });
+    row.classList.add("just-moved");
+    lastMove = { id: item.id, time: Date.now() };
   }
   var moveButton = (item, target, direction) => create("button", {
     type: "button",
@@ -1316,7 +1395,7 @@
     byId("list").hidden = tab === "pages";
     byId("pages-form").hidden = tab !== "pages";
     if (tab === "pages") {
-      if (!openDraft()) openPagesEditor();
+      if (!openDraft()?.changed) openPagesEditor();
       return;
     }
     const kind = KINDS[tab];
@@ -1357,13 +1436,17 @@
   var form = byId("editor-form");
   var cancelButton = byId("editor-cancel");
   var deleteButton = byId("editor-delete");
+  var saveButton = byId("editor-save");
   var askedToDelete = false;
+  var askedAboutPrice = false;
   var showError = (text2) => byId("editor-error").textContent = text2;
   function resetButtons() {
     showError("");
     cancelButton.textContent = "Cancel";
     deleteButton.textContent = "Delete";
+    saveButton.textContent = "Save";
     askedToDelete = false;
+    askedAboutPrice = false;
   }
   function drawForm() {
     const open2 = openDraft();
@@ -1435,9 +1518,27 @@
       return false;
     }
   });
+  function askWith(button, answer) {
+    button.textContent = answer;
+    button.disabled = true;
+    setTimeout(() => {
+      button.disabled = false;
+      if (document.activeElement === document.body) button.focus();
+    }, DOUBLE_TAP);
+  }
   async function save() {
-    if (!draftIsRight()) return;
+    if (saveButton.disabled || !draftIsRight()) return;
     const open2 = openDraft();
+    const question = priceQuestion(
+      getContent()[open2.tab].find((item) => item.id === open2.id),
+      open2.draft
+    );
+    if (question && !askedAboutPrice) {
+      showError(question);
+      askedAboutPrice = true;
+      askWith(saveButton, "Yes, save it");
+      return;
+    }
     const { next, id } = withDraft(getContent(), open2);
     if (!await trySaving(next)) return;
     if (!open2.id) forgetSearch();
@@ -1450,7 +1551,8 @@
     const { next, id } = withDraft(getContent(), open2);
     const item = next[open2.tab].find((other) => other.id === id);
     if (item.show === false) item.show = true;
-    if (item.section in SEASON_SECTIONS) next.shop.season = item.section;
+    const isOtherSeason = item.section in SEASON_SECTIONS && item.section !== seasonNow(next.shop.season).season;
+    if (isOtherSeason) next.shop.season = item.section;
     showPreview({ ...next, at: id }, KINDS[open2.tab].page);
   }
   function askToDelete(item) {
@@ -1458,12 +1560,7 @@
     const advice = " To take it off the shop for a while, untick “Show in the shop” instead.";
     showError(`Delete ${item.name}?${canHide ? advice : ""}`);
     askedToDelete = true;
-    deleteButton.textContent = "Yes, delete it";
-    deleteButton.disabled = true;
-    setTimeout(() => {
-      deleteButton.disabled = false;
-      if (document.activeElement === document.body) deleteButton.focus();
-    }, DOUBLE_TAP);
+    askWith(deleteButton, "Yes, delete it");
   }
   async function deleteItem() {
     if (isUploading()) {
@@ -1485,13 +1582,17 @@
     if (!await trySaving(withoutItem(getContent(), tab2, id))) return;
     closeEditor();
     showNotice(`${item.name} is deleted`, {
-      undo: () => changeLatest((latest) => withItemAt(latest, tab2, item, index)),
+      async undo() {
+        await changeLatest((latest) => withItemAt(latest, tab2, item, index));
+        const back = getContent()[tab2].find((other) => other.id === id);
+        return item.loved && !back.loved ? "It is back, but “Most loved” is full now" : "";
+      },
       afterUndo: renderList
     });
     focusUndo();
   }
   function startEditor() {
-    byId("editor-save").addEventListener("click", save);
+    saveButton.addEventListener("click", save);
     byId("editor-preview").addEventListener("click", preview);
     cancelButton.addEventListener("click", leave);
     deleteButton.addEventListener("click", deleteItem);
@@ -1573,6 +1674,7 @@
       return;
     }
     closeDraft();
+    hideNotice();
     showLoginPage(openAdmin);
   }
   function startDemoAgain() {

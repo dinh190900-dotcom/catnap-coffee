@@ -8,7 +8,12 @@
 }
 .basket-head {
   flex: none;
-  padding: 30px 28px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  row-gap: 14px;
+  padding: 30px 72px 0 28px; /* room for the close button */
 }
 .basket-inner {
   flex: 1;
@@ -19,7 +24,6 @@
 }
 .basket-head h2 {
   font-size: 38px;
-  padding-right: 44px;
 }
 #basket-lines {
   list-style: none;
@@ -166,11 +170,8 @@
     opacity: 0;
   }
 }
-.clear {
-  position: absolute;
-  right: 66px;
-  top: 16px;
-  margin: 0 !important;
+.basket-head .clear {
+  margin: -14px 0 0; /* level with the close button */
 }
 .voucher-box {
   border-top: 1px solid var(--line);
@@ -329,7 +330,7 @@
     border-radius: 0;
   }
   .basket-head {
-    padding: 22px 20px 0;
+    padding: 22px 66px 0 20px;
   }
   .basket-inner {
     padding: 0 20px 28px;

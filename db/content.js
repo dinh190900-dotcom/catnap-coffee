@@ -78,7 +78,7 @@ function loadDish(insert, dish, position) {
     price_cents: toCents(dish.price),
     art: dish.art,
     image_id: imageId(dish.image),
-    loved: toFlag(dish.loved),
+    loved: dish.loved,
     visible: toFlag(dish.show),
     position,
   });
@@ -187,7 +187,7 @@ function readDishes(all, detailsOf, imageAddress) {
     price: toDollars(dish.price_cents),
     art: dish.art,
     image: imageAddress(dish.image_id),
-    loved: Boolean(dish.loved),
+    loved: dish.loved,
     show: Boolean(dish.visible),
     contains: ingredients(dish.id).map((row) => [row.amount, row.name]),
     steps: steps(dish.id).map((row) => row.text),

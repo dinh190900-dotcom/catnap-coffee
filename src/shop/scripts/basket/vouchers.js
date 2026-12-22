@@ -1,8 +1,8 @@
 // The vouchers and their rules. A member can use each one once, and one for each order.
 import { money } from '../../../shared/money.js';
+import { isDecember } from '../../../shared/season.js';
 import { deliveryFee } from '../content.js';
 import { currentMember } from '../members/members.js';
-import { isDecember } from '../season.js';
 
 export const VOUCHERS = {
   PURR10: {
@@ -21,7 +21,7 @@ export const VOUCHERS = {
   },
 };
 
-const inSeason = (code) => !VOUCHERS[code].decemberOnly || isDecember;
+const inSeason = (code) => !VOUCHERS[code].decemberOnly || isDecember();
 
 /** The codes that work this month, used or not. */
 export const currentVouchers = () => Object.keys(VOUCHERS).filter(inSeason);

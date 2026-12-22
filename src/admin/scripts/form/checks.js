@@ -36,7 +36,10 @@ const CHECKS = {
 
   number(field, value, draft) {
     if (field.isHidden?.(draft) || isPrice(value, field)) return [];
-    const message = `“${field.label}” needs a number, such as 4.50.`;
+    const message =
+      value === 0
+        ? `“${field.label}” must be more than 0, such as 4.50.`
+        : `“${field.label}” needs a number, such as 4.50.`;
     return [{ path: field.path, message, short: field.label }];
   },
 
@@ -45,7 +48,7 @@ const CHECKS = {
     if (field.titlePath && rows.length && !getAt(draft, field.titlePath).trim()) {
       problems.push({
         path: field.titlePath,
-        message: `Say what the choice in “${field.label}” is called.`,
+        message: `Write what they choose in “${field.label}”, such as Size.`,
         short: `${field.label} (what it is called)`,
       });
     }

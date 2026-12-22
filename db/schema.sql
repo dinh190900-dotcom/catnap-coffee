@@ -32,7 +32,7 @@ CREATE TABLE dishes (
   price_cents INTEGER NOT NULL CHECK (price_cents > 0),
   art         TEXT NOT NULL,
   image_id    TEXT REFERENCES images(id),
-  loved       INTEGER NOT NULL DEFAULT 0 CHECK (loved IN (0,1)),
+  loved       INTEGER NOT NULL DEFAULT 0 CHECK (loved BETWEEN 0 AND 3), -- its place on the "Most loved" shelf; 0 is none
   visible     INTEGER NOT NULL DEFAULT 1 CHECK (visible IN (0,1)),
   position    INTEGER NOT NULL,
   version     INTEGER NOT NULL DEFAULT 1,                       -- two people editing one dish: the second save is refused

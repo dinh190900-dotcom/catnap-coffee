@@ -2,11 +2,11 @@
 import { byId, create } from '../../../shared/dom.js';
 import { whileSaving } from '../busy.js';
 import { PAGE_FIELDS } from '../content/page-fields.js';
-import { getContent, saveContent } from '../content/store.js';
+import { changeLatest, getContent, saveContent } from '../content/store.js';
 import { isUploading } from '../content/upload.js';
 import { dropEmptyRows, findProblems, markProblems, problemText } from '../form/checks.js';
 import { buildForm } from '../form/form.js';
-import { showNotice } from '../notice.js';
+import { hideNotice, showNotice } from '../notice.js';
 import { copy } from '../values.js';
 import { WAIT_FOR_PICTURE } from './item-editor.js';
 import { startDraft } from './open-draft.js';
@@ -16,6 +16,15 @@ const host = byId('pages-form');
 
 export const showPagesError = (text) => (host.querySelector('.form-footer .error').textContent = text);
 
+/** Puts back what one save changed, and leaves what someone else changed after it. */
+function withOldWords(content, before, saved) {
+  const next = copy(content);
+  for (const key of Object.keys(before)) {
+    if (JSON.stringify(before[key]) !== JSON.stringify(saved[key])) next.shop[key] = before[key];
+  }
+  return next;
+}
+
 export function openPagesEditor() {
   const open = startDraft('pages', copy(getContent().shop));
   const fields = create('div');
@@ -23,6 +32,7 @@ export function openPagesEditor() {
   const drawForm = () =>
     buildForm(fields, PAGE_FIELDS, open.draft, {
       onChange() {
+        if (!open.changed) hideNotice(); // Undo would drop what is being typed now
         open.changed = true;
         open.warned = false;
         showPagesError('');
@@ -49,6 +59,7 @@ export function openPagesEditor() {
     event.preventDefault();
     const next = nextContent();
     if (!next) return;
+    const before = getContent().shop;
     whileSaving(async () => {
       try {
         await saveContent(next);
@@ -59,7 +70,12 @@ export function openPagesEditor() {
       open.changed = false;
       open.warned = false;
       showPagesError('');
-      showNotice('The pages are saved');
+      showNotice('The pages are saved', {
+        undo: () => changeLatest((latest) => withOldWords(latest, before, next.shop)),
+        afterUndo() {
+          if (!host.hidden) openPagesEditor();
+        },
+      });
     });
   }
 

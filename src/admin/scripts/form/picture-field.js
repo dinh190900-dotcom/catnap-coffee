@@ -89,6 +89,7 @@ export function pictureField(field, form, { id, help }) {
       write(await uploadPicture(file, field.maxSide));
     } catch (failure) {
       error.textContent = failure.message;
+      error.scrollIntoView({ block: 'center' });
     }
     chooseLabel.textContent = CHOOSE;
   }

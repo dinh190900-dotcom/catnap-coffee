@@ -74,6 +74,8 @@ function finish() {
 }
 
 function goToJoinForm() {
+  const email = tidyEmail(byId('sign-in-email').value);
+  if (email && !emailProblem(email) && !isMember(email)) byId('join-email').value = email;
   close();
   goTo('about');
   setTimeout(() => {
