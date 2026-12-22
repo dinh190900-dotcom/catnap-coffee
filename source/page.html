@@ -208,7 +208,7 @@ const DYE={Blue:[['#b9cbb0','#b5cfe2'],['#8fa885','#86a9c4'],['#4d6345','#3f5f78
 const rows=a=>{const u=el('ul','');u.className='ing';u.append(...a.map(([x,y])=>{const l=el('li','');if(x)l.append(el('span',x),el('span',y));else{l.textContent=y;l.style.display='block'}return l}));return u};
 let mute=false;const mark=()=>{try{history.pushState({w:1},'')}catch{}};try{history.scrollRestoration='manual'}catch{}const isOpen=()=>document.querySelector('dialog[open]'),
 up=d=>{if(!history.state?.w)mark();d.showModal()};
-all('dialog').forEach(d=>d.addEventListener('close',()=>{if(!isOpen()&&history.state?.w){mute=true;history.back()}}));
+all('dialog').forEach(d=>d.addEventListener('close',()=>{if(!isOpen()&&history.state?.w){mute=true;history.back();setTimeout(()=>mute=false,600)}}));
 addEventListener('popstate',()=>{if(mute){mute=false;if(isOpen())mark();return}if(!history.state?.w)all('dialog[open]').forEach(d=>d.close())});
 const open=(r,v,cls='')=>{dlg.className=cls;$('pic').replaceChildren(v);$('dn').textContent=r.n;$('dd').textContent=r.d;up(dlg);dlg.querySelector('.rec').scrollTop=0};
 all('[data-k]').forEach(b=>b.onclick=()=>{const r=M[b.dataset.k],v=copy(b.querySelector('svg')),ls=JSON.parse(v.dataset.l);v.setAttribute('viewBox',ls.length?'0 14 272 226':'-30 6 260 232');
@@ -285,7 +285,7 @@ const scatter=()=>document.querySelectorAll('.bits').forEach((v,n)=>{const box=v
 let bw=0;addEventListener('resize',()=>{if(innerWidth!==bw){bw=innerWidth;scatter()}});document.fonts.ready.then(scatter);
 // pages
 const NAME={home:'Catnap Coffee',menu:'Menu | Catnap Coffee',store:'Store | Catnap Coffee',about:'About us | Catnap Coffee'},pos={};let now='home',fresh=false;
-const go=v=>{if(mute)return addEventListener('popstate',()=>go(v),{once:true});fresh=true;if(location.hash==='#'+v)view();else if(history.state?.w)location.replace('#'+v);else location.hash=v};
+const go=v=>{if(mute)return setTimeout(()=>go(v),20);fresh=true;if(location.hash==='#'+v)view();else if(history.state?.w)location.replace('#'+v);else location.hash=v};
 const view=first=>{const h=location.hash.slice(1),v=NAME[h]?h:'home';if(v!==now)all('dialog[open]').forEach(d=>d.close());if(v!==now)pos[now]=last;now=v;all('.view').forEach(e=>e.hidden=e.dataset.view!==v);all('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.title=NAME[v];scatter();scrollTo({top:fresh?0:pos[v]||0,behavior:'instant'});if(first!==true)document.querySelector(`[data-view=${v}] h1`).focus({preventScroll:true});last=scrollY;fresh=false};
 let last=0;addEventListener('scroll',()=>last=scrollY,{passive:true});document.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();go(a.hash.slice(1))}});addEventListener('hashchange',view);view(true);
 // the owner's preview opens at the thing being edited
