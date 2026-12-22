@@ -1,4 +1,4 @@
-import math,random,json,os
+import math,random,json,os,re
 P=os.path.dirname(os.path.abspath(__file__));I='#3b332b'
 f=lambda x:('%.1f'%x).rstrip('0').rstrip('.')
 B=226
@@ -76,20 +76,12 @@ ALL={x[0]:x for x in D+F+SX}
 HOT=('milk','matcha','cake')
 rosette=f'<span class="rose1"><svg viewBox="0 0 40 50" aria-hidden="true"><path d="M13 26L8 48l8-5 4 6 4-6 8 5-5-22Z" fill="#c9524e" stroke="{I}" stroke-width="1.100" stroke-linejoin="round"/><circle cx="20" cy="18" r="16" fill="#e98783" stroke="{I}" stroke-width="1.200"/><circle cx="20" cy="18" r="11" fill="#fffaf4"/><path d="M20 25C8 17 13 9 20 14 27 9 32 17 20 25Z" fill="#c9524e"/></svg></span>'
 PR=dict(latte='$4.50',black='$3.50',pour='$5.00',milk='$4.50',tea='$5.00',matcha='$5.50',soda='$5.00',cocoa='$5.00',croissant='$3.75',toast='$5.50',cake='$6.00',plate='$3.50',**{x[0]:x[6] for x in SX})
-def shelf(keys,tag=True,ros=True):
-    return ''.join(f'<li><button type="button" data-k="{k}" aria-haspopup="dialog">{use(ALL[k][2])}{rosette if ros and k in HOT else ""}<span class="plank">'+(f'<i class="tag">{PR[k]}</i>' if tag else '')+f'</span><b>{ALL[k][1]}</b><small>{ALL[k][3]}</small></button></li>' for k in keys)
-def seasonal(tag):
-    return ''.join(f'<ul class="shelf" data-shelf="{s}" aria-label="{s.title()} drinks" hidden>{shelf([x[0] for x in v],tag)}</ul>' for s,v in SE.items())
 G=[('beans','House beans',bag,'250 g, medium roast',14,[['Tastes of','cocoa, hazelnut'],['Roasted','every Monday'],['Keep','closed, away from light']],[['Size',[['250 g',14],['500 g',26]]],['Grind',[['Whole beans',0],['Ground',0]]]]),
 ('jam','Strawberry jam',jam,'Made in our kitchen',8,[['Made with','strawberries, sugar, lemon juice'],['Keep','in the fridge once open, up to 4 weeks']],[['Jar',[['200 g',8],['350 g',12]]]]),
 ('biscuits','Butter biscuits',biscuits,'Baked every morning',7,[['Made with','wheat flour, butter, sugar, egg'],['Keep','in a tin, up to 10 days']],[['Pack',[['6 biscuits',7],['12 biscuits',12]]]]),
 ('bottle','Water bottle',bottle,'Steel, 500 ml',24,[['Holds','500 ml'],['Keeps','cold 12 hours, hot 6 hours'],['Wash','by hand']],[['Colour',[['Sage',24],['Blue',24],['Pink',24]]]]),
 ('mug','Sleepy mug',mug,'Ceramic, 300 ml',16,[['Holds','300 ml'],['Made from','glazed ceramic'],['Wash','dishwasher safe']],[]),
 ('tin','Black tea',tin,'Loose leaf, 100 g',11,[['Inside','whole black tea leaves'],['Makes','about 40 cups'],['Keep','dry, with the lid on']],[])]
-goods=''.join(f'<li><a href="#store">{use(s)}<span class="plank"></span><b>{n}</b><small>{d}</small></a></li>' for k,n,s,d,*_ in G[:4])
-store=''.join(f'<li><button type="button" data-g="{k}" aria-haspopup="dialog">{use(s)}<span class="plank"><i class="tag">{"from " if len(o) and len(set(v for _,v in o[0][1]))>1 else ""}${p}</i></span><b>{n}</b><small>{d}</small></button></li>' for k,n,s,d,p,f_,o in G)
-gdata={k:dict(n=n,d=d.replace('250 g, medium','Medium'),p=p,f=f_,o=o) for k,n,s,d,p,f_,o in G}
-data={k:dict(p=PR[k],n=n,d=d,i=i,s=s) for k,n,_,d,i,s in [x[:6] for x in D+F+SX]}
 leafbit='<g fill="#dfeada" stroke="#bfd2b6" stroke-width="1.2" stroke-linecap="round"><path d="M0 15C-11 8-11-7 0-16 11-7 11 8 0 15Z"/><path d="M0 19V-9M0 6l-5-5M0 6l5-5M0-2l-4-4M0-2l4-4" fill="none"/></g>'
 wheat='<g fill="#f7e6bd" stroke="#e5cd92" stroke-width="1.2" stroke-linecap="round"><path d="M0 18V-8" fill="none"/><path d="M0-8C-5-13-3-18 0-20 3-18 5-13 0-8ZM0-1C-8-1-10-7-9-11-3-11 0-7 0-1ZM0-1C8-1 10-7 9-11 3-11 0-7 0-1ZM0 8C-8 8-10 2-9-2-3-2 0 2 0 8ZM0 8C8 8 10 2 9-2 3-2 0 2 0 8Z"/></g>'
 bean='<g fill="#d9e9f6" stroke="#b3cfe5" stroke-width="1.2" stroke-linecap="round"><ellipse rx="10.500" ry="15"/><path d="M2-14.500C-6-6 7 4-2 14.500" fill="none"/></g>'
@@ -124,12 +116,31 @@ C=[('Miso','Window security',tabby,'Has never missed a bird'),('Peach','Head of 
 ('Ash','Quality control',dye(tabby,(tb,'#aeb6ba'),(td,'#a3acb0')),'Sits on every new box'),('Sugar','Night shift',dye(ginger,(gb,'#fdf9f2'),(gd,'#f1e8da')),'Also sleeps at night'),('Bean','Coffee adviser',dye(ginger,(gb,'#a98468'),(gd,'#8d6a50'),('#fff6e9','#e9d8c4')),'Only here for the milk')]
 import cats as CT
 PROF,TINY=CT.make(globals(),{x[0]:x[2] for x in C})
-cats=''.join(f'<li><button type="button" class="badge" data-cat="{n}" aria-haspopup="dialog" aria-label="Meet {n}, {j}"><span class="clip"></span><span class="face">{use(s).replace("class=\"cat\"","class=\"staff\"")}</span><b>{n}</b><span class="job">{j}</span><small>{l}</small></button></li>' for n,j,s,l in C)
-albums=''.join(f'<template id="al-{n}">'+''.join(use(x) for x in PROF[n]['p'])+'</template>' for n,*_ in C)
-favs=''.join(f'<label><input type="radio" name="fav" id="fav-{i}" value="{n}"{" checked" if i==0 else ""}><span>{use(TINY[n])}{n}</span></label>' for i,(n,*_) in enumerate(C))
-cdata={n:dict(n=n,d=j,**{('n2' if k=='n' else k):v for k,v in PROF[n].items() if k!='p'}) for n,j,*_ in C}
+js=lambda x:json.dumps(x,ensure_ascii=False).replace('<','\\u003c')
+esc=lambda x:x.replace('&','&amp;').replace("'",'&#39;').replace('<','&lt;')
+# ---- the content that the owner can change; the server keeps its own copy of it
+num=lambda p:float(p.strip('$'))
+SEC={**{k:'coffee' for k in('latte','black','pour','milk')},**{k:'tea' for k in('tea','matcha','soda','cocoa')},**{k:'food' for k in('croissant','toast','cake','plate')},**{x[0]:s for s,v in SE.items() for x in v}}
+def option(o,i,priced):
+    if len(o)<=i:return dict(title='',items=[])
+    return dict(title=o[i][0],items=[list(v) for v in o[i][1]] if priced else [v[0] for v in o[i][1]])
+content=dict(v=1,rev=1,shop=dict(season='auto',heroTitle='Stay until the cats wake up',heroText='A cat café in Maplebrook. Coffee, homemade jam and biscuits.',heroImage='',heroAlt='A sunny café with wooden tables, bookshelves and plants. A ginger cat sleeps on the table, a tabby on the window sill and a calico on a chair.',
+ goodsTitle='Take a little home',goodsText='The same beans, jam and biscuits you have here, and a bottle for the way.',visitTitle='Slow coffee, soft paws',visitText='Come by, sit down, stay a while.',roomImage='',roomAlt='Wooden tables beside tall bookshelves and hanging plants',address='12 Linden Lane, Maplebrook',town='Maplebrook',
+ hours=[['Monday to Friday','7 am – 8 pm'],['Saturday, Sunday','8 am – 10 pm']],catRules='No entry fee, no booking. Children welcome with an adult.\nPlease let the cats sleep. They’ll come to you.',menuTitle='The full menu',menuText='Made and served at the café, all day.',fee=5,freeFrom=40,
+ aboutTitle='One big window, six sleepy cats',aboutText='We only wanted to open a small café. The cats had other plans.',crewText='Six cats, all asleep on duty. Tap one to say hello.',
+ story=[['2016','We rented an old bookshop on Linden Lane for its window. We kept the shelves.'],['2017','Miso walked in out of the rain, lay down on the sill and stayed.'],['2019','Too many strawberries one June. We made jam, and people asked for jars.'],['2023','The sixth cat arrived, and we opened the store.']]),
+ menu=[dict(id=k,name=x[1],text=x[3],section=SEC[k],price=num(PR[k]),art=k,image='',loved=k in HOT,show=True,contains=x[4],steps=x[5]) for k in SEC for x in [ALL[k]]],
+ goods=[dict(id=k,name=n,text=d.replace('250 g, medium','Medium'),price=p,art=k,image='',show=True,facts=f_,choice=option(o,0,1),extra=option(o,1,0)) for k,n,s,d,p,f_,o in G],
+ cats=[dict(id=n,name=n,job=j,line=l,breed=PROF[n]['b'],age=PROF[n]['a'],loves=PROF[n]['l'],notes=PROF[n]['n'],art=n,image='',photos=[dict(image='',text=t) for t in PROF[n]['c']]) for n,j,s,l in C])
+# ---- the drawings, by name
+lib={**{'art-'+k:ALL[k][2] for k in SEC},**{'art-'+x[0]:x[2] for x in G},**{'cat-'+x[0]:x[2].replace('class="cat"','class="staff"') for x in C},**{'face-'+n:TINY[n] for n in TINY},**{f'pic-{n}-{i}':s for n in PROF for i,s in enumerate(PROF[n]['p'])},'rose':rosette}
+kindof={**{'art-'+k:('menu',ALL[k][1]) for k in SEC},**{'art-'+x[0]:('goods',x[1]) for x in G},**{'cat-'+x[0]:('cats',x[0]) for x in C}}
+arts=''.join(f"<template id=\"{k}\""+(f" data-i='{esc(json.dumps(ALL[k[4:]][4],ensure_ascii=False))}'" if k[4:] in SEC else '')+(f' data-w="{kindof[k][0]}" data-n="{kindof[k][1]}"' if k in kindof else '')+f'>{use(s)}</template>' for k,s in lib.items())
 stamps='<svg viewBox="-17 -19 34 38" aria-hidden="true">'+paw+'</svg>'
-t=open(P+'/page.html').read()
-for k,v in dict(SEASONHOME=seasonal(False),SEASONMENU=seasonal(True),SEASONBITS=flake+petal+sunny+mapleb,SANTA=use(santa),SANTA2=use(santa),PARCEL=use(parcel),LOVED=shelf(HOT),GOODS=goods,BEAN=bean,PAW=paw,LEAF=leafbit,WHEAT=wheat,TABBY=use(tabby),GINGER=use(ginger),CALICO=use(calico),CLOVER=use(calico),ASLEEP=use(ginger),COFFEE=shelf(['latte','black','pour','milk']),TEA=shelf(['tea','matcha','soda','cocoa']),FOOD=shelf(['croissant','toast','cake','plate']),STORE=store,CATS=cats,ALBUMS=albums,FAVS=favs,STAMPS=stamps*10,CDATA=json.dumps(cdata,ensure_ascii=False),GDATA=json.dumps(gdata,ensure_ascii=False),DATA=json.dumps(data,ensure_ascii=False)).items():t=t.replace(f'<!--{k}-->',v)
-assert '<!--' not in t
-open(P+'/../index.html','w').write(t);print(len(t))
+fill=dict(SEASONBITS=flake+petal+sunny+mapleb,SANTA=use(santa),SANTA2=use(santa),PARCEL=use(parcel),BEAN=bean,PAW=paw,LEAF=leafbit,WHEAT=wheat,GINGER=use(ginger),CALICO=use(calico),CLOVER=use(calico),ASLEEP=use(ginger),STAMPS=stamps*10,ARTS=arts,CONTENT=js(content))
+for src,out in(('page.html','index.html'),('admin.html','admin.html')):
+    t=open(P+'/'+src,encoding='utf8').read()
+    for k,v in fill.items():t=t.replace(f'<!--{k}-->',v)
+    assert '<!--' not in t,re.findall('<!--.{20}',t)
+    open(P+'/../'+out,'w',encoding='utf8').write(t);print(out,len(t))
+json.dump(content,open(P+'/../server/default.json','w',encoding='utf8'),ensure_ascii=False,indent=1)
