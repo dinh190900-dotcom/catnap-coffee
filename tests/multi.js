@@ -1,0 +1,22 @@
+const {chromium}=require('playwright');(async()=>{const P=__dirname,b=await chromium.launch(),U='file://'+P+'/../index.html';await Promise.all([[390,844],[768,1024],[1280,800]].map(async([w,h])=>{const p=await b.newPage({viewport:{width:w,height:h}});p.setDefaultTimeout(6000);const L=[];const t=(n,o)=>L.push((o?'ok   ':'FAIL ')+n);p.on('pageerror',e=>L.push('ERR '+e.message));p.on('console',m=>m.type()=='error'&&L.push('CON '+m.text()));try{
+await p.goto(U);await p.waitForTimeout(400);const snap=async n=>{await p.waitForTimeout(450);await p.evaluate(()=>document.querySelectorAll('img').forEach(i=>i.loading='eager'));await p.screenshot({path:`${P}/shots/${n}-${w}.png`,fullPage:true})};
+const over=async n=>t(n+' no sideways scroll',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+await p.screenshot({path:`${P}/shots/home-${w}.png`});await over('home');
+await p.click('.view:not([hidden]) nav a:text("Menu")');await snap('menu');await over('menu');t('menu title',await p.title()=='Menu | Catnap Coffee');t('31 menu buttons',await p.locator('[data-view=menu] [data-k]').count()==31);
+for(const k of['soda','cocoa','croissant','cake','toast','plate']){await p.click(`[data-view=menu] [data-k=${k}]`);await p.waitForTimeout(w==1280?1400:100);if(w==1280||k=='soda')await p.screenshot({path:`${P}/shots/p-${k}-${w}.png`});await p.keyboard.press('Escape')}
+t('no buying on the menu',await p.locator('[data-view=menu] [data-g]').count()==0);
+await p.click('.view:not([hidden]) nav a:text("Store")');await snap('store');await over('store');
+await p.click('#bag');t('empty basket',await p.isVisible('#empty'));await p.waitForTimeout(400);await p.screenshot({path:`${P}/shots/empty-${w}.png`});await p.click('#shop');
+await p.click('[data-g=beans]');await p.click('.opt label:has-text("500 g")');await p.click('.opt label:has-text("Ground")');t('500 g is $26',await p.textContent('#pr')=='$26');await p.click('#dlg .step button:last-child');await p.waitForTimeout(300);await p.screenshot({path:`${P}/shots/beans-${w}.png`});await p.click('#dlg .buy .btn');
+t('2 x 500 g = $52, free delivery',await p.textContent('#sub')=='$52'&&await p.textContent('#del')=='Free'&&await p.textContent('#count')=='2');
+await p.click('#cx');await p.click('[data-g=bottle]');await p.click('.opt label:has-text("Pink")');await p.click('#dlg .buy .btn');await p.waitForTimeout(400);await p.screenshot({path:`${P}/shots/cart-${w}.png`});t('total $76',await p.textContent('#tot')=='$76');
+await p.click('[aria-label="Remove House beans"]');t('24 + 5 = $29',await p.textContent('#tot')=='$29'&&(await p.textContent('#more')).includes('$16'));
+await p.reload();await p.waitForTimeout(300);t('basket kept after reload',await p.textContent('#count')=='1');
+await p.click('#bag');for(let i=0;i<9;i++)await p.click('#lines .step button:last-child');t('stops at 10',await p.isDisabled('#lines .step button:last-child'));await p.click('#cx');
+await p.click('[data-g=bottle]');await p.click('.opt label:has-text("Pink")');await p.click('#dlg .buy .btn');t('explains the limit',(await p.textContent('#dlg .hint')).includes('up to 10'));await p.click('#x');
+await p.click('#bag');await p.click('#next');await p.click('#form [type=submit]');t('3 errors shown',(await p.locator('.err:visible').count())==3);await p.waitForTimeout(200);await p.screenshot({path:`${P}/shots/form-${w}.png`});
+await p.fill('#name','Sam');await p.fill('#addr','8 Mill Road');await p.fill('#phone','12');t('short phone refused',(await p.textContent('#e-phone')).includes('7 to 15'));await p.fill('#phone','555 0100 22');await p.click('#form [type=submit]');t('order done, basket empty',await p.isVisible('#done')&&await p.isHidden('#count'));await p.screenshot({path:`${P}/shots/done-${w}.png`});await p.click('#fin');
+await p.click('.view:not([hidden]) nav a:text("About us")');await snap('about');await over('about');await p.click('.badge >> nth=0');t('cat profile opens',await p.isVisible('.album'));await p.keyboard.press('Escape');
+await p.goBack();await p.waitForTimeout(200);t('back goes to store',await p.isVisible('[data-view=store]'));await p.click('.view:not([hidden]) .logo');await p.waitForTimeout(200);t('logo goes home',await p.isVisible('.hero'));
+await p.click('[data-view=home] .goods a >> nth=1');await p.waitForTimeout(200);t('home goods open the store',await p.isVisible('[data-view=store]'));
+}catch(e){L.push('STOP '+e.message.split('\n')[0])}console.log(w+'\n '+L.join('\n '))}));await b.close()})()
