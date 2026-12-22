@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Catnap Coffee</title>
+    <meta
+      name="description"
+      content="A quiet coffee shop with six sleepy cats. See the menu, how each drink is made, and when we are open."
+    />
+    <link rel="stylesheet" href="shop-styles.css" />
+  </head>
+  <body>
+    {{ include "pages/home.html" }} {{ include "pages/menu.html" }} {{ include "pages/store.html" }} {{
+    include "pages/about.html" }} {{ include "partials/footer.html" }}
+    <button class="basket-button" id="basket-button" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 8h14l1 12.5H4zM8.5 10.5V7a3.5 3.5 0 017 0v3.5" />
+      </svg>
+      <span id="basket-count" hidden></span>
+    </button>
+    {{ include "windows/basket.html" }} {{ include "windows/account.html" }} {{ include "windows/detail.html"
+    }} {{ drawings }}
+    <script id="content" type="application/json">
+      {{ content }}
+    </script>
+    <script src="shop.js"></script>
+  </body>
+</html>

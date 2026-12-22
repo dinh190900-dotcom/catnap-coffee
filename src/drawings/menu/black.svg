@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 236" aria-hidden="true">
+  <path d="M116 40L104 214" stroke="#3b332b" stroke-width="7" stroke-linecap="round"/>
+  <path d="M116 40L104 214" stroke="#c9cdca" stroke-width="4.600" stroke-linecap="round"/>
+  <clipPath id="clip-1">
+    <path d="M56 58L64.6 218Q66 226 74 226H126Q134 226 135.4 218L144 58Z" transform="translate(100 0) scale(.955 1) translate(-100 0)"/>
+  </clipPath>
+  <path d="M56 58L64.6 218Q66 226 74 226H126Q134 226 135.4 218L144 58Z" fill="#fff" fill-opacity=".55"/>
+  <g clip-path="url(#clip-1)">
+    <g class="pour">
+      <path d="M20 223V137.3q20-3 40 0t40 0 40 0 40 0V223Z" fill="#a86c3a"/>
+      <path d="M20 140.3V77.4q20-3 40 0t40 0 40 0 40 0V140.3Z" fill="#54301b"/>
+      <ellipse cx="100" cy="77.4" rx="40" ry="4.500" fill="#fff" fill-opacity=".32"/>
+      <g transform="translate(82 88) rotate(14)">
+        <rect x="-12.5" y="-12.5" width="25" height="25" rx="4" fill="#fff" fill-opacity=".34" stroke="#fff" stroke-opacity=".85"/>
+        <path d="M-7 -2.5V-7H1.2" stroke="#fff" fill="none" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(112 98) rotate(-20)">
+        <rect x="-12.0" y="-12.0" width="24" height="24" rx="4" fill="#fff" fill-opacity=".34" stroke="#fff" stroke-opacity=".85"/>
+        <path d="M-6.7 -2.4V-6.7H1.2" stroke="#fff" fill="none" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(90 122) rotate(32)">
+        <rect x="-12.0" y="-12.0" width="24" height="24" rx="4" fill="#fff" fill-opacity=".34" stroke="#fff" stroke-opacity=".85"/>
+        <path d="M-6.7 -2.4V-6.7H1.2" stroke="#fff" fill="none" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(114 136) rotate(8)">
+        <rect x="-11.0" y="-11.0" width="22" height="22" rx="4" fill="#fff" fill-opacity=".34" stroke="#fff" stroke-opacity=".85"/>
+        <path d="M-6.2 -2.2V-6.2H1.1" stroke="#fff" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>
+    <path d="M0 220H200V240H0Z" fill="#fff" fill-opacity=".75"/>
+  </g>
+  <path d="M56 58L64.6 218Q66 226 74 226H126Q134 226 135.4 218L144 58" fill="none" stroke="#3b332b" stroke-width="1.300" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="58" rx="44.0" ry="5" fill="none" stroke="#3b332b" stroke-width="1.100"/>
+  <path d="M64.9 74L71.2 192" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".75"/>
+</svg>

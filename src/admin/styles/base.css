@@ -1,0 +1,165 @@
+:root {
+  color-scheme: light;
+  --ink: #2b2a27;
+  --soft: #625e57;
+  --line: #dcdad3;
+  --leaf: #46613f;
+  --bad: #a8322f;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  min-width: 0;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  font:
+    16px/1.5 BVP,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--leaf);
+  outline-offset: 2px;
+}
+.button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #a5a299;
+  border-radius: 8px;
+  background: #fff;
+  font-weight: 500;
+}
+.button:hover {
+  background: #f4f3ef;
+}
+.button.primary {
+  background: var(--leaf);
+  border-color: var(--leaf);
+  color: #fff;
+}
+.button.primary:hover {
+  background: #38502f;
+}
+.button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.text-button {
+  border: 0;
+  background: none;
+  min-height: 44px;
+  padding: 0 6px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.text-button.danger {
+  color: var(--bad);
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+header > div,
+#app main {
+  max-width: 940px;
+  margin: auto;
+  padding-inline: 20px;
+}
+header > div {
+  display: flex;
+  align-items: center;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+  padding-block: 10px;
+}
+header b {
+  font-weight: 600;
+  font-size: 18px;
+  margin-right: auto;
+}
+.demo {
+  background: #fdf3d9;
+  padding: 9px 20px;
+  text-align: center;
+  font-size: 15px;
+}
+nav {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding-top: 14px;
+}
+nav button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  font-weight: 500;
+}
+nav button[aria-current] {
+  border-color: var(--leaf);
+}
+h1 {
+  font-size: 24px;
+  font-weight: 600;
+}
+h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 28px 0 4px;
+}
+#app main {
+  padding-bottom: 110px;
+}
+.error {
+  color: var(--bad);
+  font-weight: 500;
+  flex: 1 1 100%;
+}
+.error:empty {
+  display: none;
+}
+#notice {
+  position: fixed;
+  left: 50%;
+  top: 10px;
+  transform: translateX(-50%);
+  background: #2b2a27;
+  color: #fff;
+  border-radius: 10px;
+  padding: 4px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  z-index: 5;
+}
+#notice .text-button {
+  color: #fff;
+}
+@media (max-width: 600px) {
+  header .button,
+  header .text-button {
+    font-size: 15px;
+  }
+  header .button {
+    padding: 0 12px;
+  }
+  header > div {
+    column-gap: 8px;
+  }
+  header b {
+    font-size: 17px;
+  }
+}

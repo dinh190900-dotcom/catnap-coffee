@@ -1,0 +1,221 @@
+.about-top .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(30px, 6vw, 90px);
+  padding-top: 26px;
+}
+.about-top .wrap + .wrap {
+  display: block;
+  padding-top: 44px;
+}
+.about-top h1 {
+  font-size: clamp(44px, 6vw, 82px);
+  line-height: 1;
+}
+.about-top p {
+  color: #5a5148;
+}
+.about-top h1 + p {
+  text-wrap: balance;
+  font-size: 18px;
+  margin-top: 20px;
+  max-width: 25em;
+}
+.window {
+  position: relative;
+  width: min(100%, 400px);
+  justify-self: end;
+}
+.glass {
+  position: relative;
+  border: 12px solid #fff;
+  outline: 1.3px solid #3b332b;
+  border-radius: 220px 220px 6px 6px;
+  overflow: hidden;
+  height: clamp(340px, 33vw, 440px);
+}
+.glass img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 40%;
+  display: block;
+}
+.glass:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#fff 0 0) 50% 0/8px 100% no-repeat,
+    linear-gradient(#fff 0 0) 0 46%/100% 8px no-repeat;
+}
+.sill {
+  position: relative;
+  height: 16px;
+  margin: 0 -18px;
+  background: linear-gradient(#c4935f 0 1px, #dbb286 1px 10px, #b98654 10px 16px);
+  border-radius: 3px;
+}
+.sill .cat {
+  left: 62%;
+}
+.story {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px;
+}
+.story li {
+  border-top: 1.3px solid #b9c7b1;
+  padding-top: 18px;
+  position: relative;
+}
+.story li:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -7px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--leaf);
+  box-shadow: 0 0 0 5px #fff;
+}
+.story b {
+  display: block;
+  font:
+    400 34px/1 Bellefair,
+    Georgia,
+    serif;
+  font-variant-numeric: lining-nums;
+  color: var(--leaf);
+  margin-bottom: 8px;
+}
+.staff-list {
+  list-style: none;
+  padding: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px 26px;
+  max-width: 940px;
+  margin: 8px auto 0;
+}
+.badge {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
+  background: #fffdfb;
+  border: 1px solid #ecd9d6;
+  border-radius: 16px;
+  padding: 34px 16px 20px;
+  text-align: center;
+  transition: transform 0.28s cubic-bezier(0.2, 0, 0.3, 1);
+}
+.badge:hover {
+  transform: translateY(-4px);
+}
+.badge-clip {
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  width: 44px;
+  height: 32px;
+  margin-left: -22px;
+  border-radius: 7px 7px 5px 5px;
+  background: var(--leaf);
+}
+.badge-clip:after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  bottom: -6px;
+  width: 20px;
+  height: 12px;
+  border-radius: 4px;
+  background: #c9d0c6;
+  border: 1px solid #3b332b;
+}
+.badge-face {
+  display: block;
+  background: var(--mist);
+  border-radius: 10px;
+  padding: 14px 10px 6px;
+  margin-bottom: 14px;
+}
+.cat-portrait {
+  width: min(100%, 190px);
+  height: auto;
+  margin: auto;
+}
+.badge b {
+  display: block;
+  font:
+    400 27px/1.1 Bellefair,
+    Georgia,
+    serif;
+}
+.badge-job {
+  display: block;
+  font-weight: 500;
+}
+.badge small {
+  display: block;
+  color: #5a5148;
+  font-size: 14.5px;
+}
+.eyes-open,
+.awake .eyes-closed,
+.badge:hover .eyes-closed {
+  display: none;
+}
+.awake .eyes-open,
+.badge:hover .eyes-open {
+  display: block;
+}
+@media (max-width: 860px) {
+  .about-top .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding-top: 18px;
+  }
+  .about-top .wrap > div:last-child {
+    order: -1;
+    text-align: center;
+  }
+  .about-top h1 + p {
+    margin: 12px auto 0;
+  }
+  .window {
+    justify-self: center;
+    width: min(78%, 300px);
+  }
+  .glass {
+    height: 300px;
+  }
+  .story {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 20px;
+  }
+  .staff-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 12px;
+  }
+  .badge {
+    padding: 30px 10px 16px;
+  }
+  .badge-face {
+    padding: 10px 4px 4px;
+  }
+}
+@media (min-width: 600px) and (max-width: 860px) {
+  .store-panel .shelf,
+  .staff-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

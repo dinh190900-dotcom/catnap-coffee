@@ -1,0 +1,107 @@
+<div class="view" data-view="home">
+  <header class="hero" id="hero">
+    <div class="hero-frame">
+      <img
+        id="hero-photo"
+        src="assets/images/cafe.webp"
+        alt="A sunny café with wooden tables, bookshelves and plants. A ginger cat sleeps on the table, a tabby on the window sill and a calico on a chair."
+      />
+      <img
+        class="breathing-cat"
+        src="assets/images/cafe.webp"
+        alt=""
+        style="--r: 6.5% 7%; --c: 45.5% 75%; --o: 46% 81%; --t: 2.3s"
+      />
+      <img
+        class="breathing-cat"
+        src="assets/images/cafe.webp"
+        alt=""
+        style="--r: 3.4% 4%; --c: 41.8% 65.5%; --o: 41.5% 69%; --t: 1.9s"
+      />
+      <img
+        class="breathing-cat"
+        src="assets/images/cafe.webp"
+        alt=""
+        style="--r: 4% 5%; --c: 57% 88.5%; --o: 57% 93%; --t: 2.1s"
+      />
+      <svg class="steam" viewBox="0 0 60 80" aria-hidden="true">
+        <path d="M22 74c-12-14 12-22 0-38s8-20 2-30" />
+        <path d="M40 76c-12-14 12-22 0-38s8-20 2-30" />
+      </svg>
+    </div>
+    <div class="hero-fade"></div>
+    <div class="site-header">{{ include "partials/navigation.html" }}</div>
+    <div class="hero-text">
+      <div class="wrap">
+        <h1 tabindex="-1" data-text="heroTitle">Stay until the cats wake up</h1>
+        <p data-text="heroText">Coffee, homemade jam and biscuits beside a quiet window.</p>
+      </div>
+    </div>
+    <button class="pause" id="hero-pause" type="button" aria-label="Pause the moving picture">
+      <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z" /></svg>
+    </button>
+  </header>
+  <main>
+    <section class="section">
+      <div class="section-head">
+        <h2 id="home-season-title">Our winter drinks</h2>
+        <p>Choose one to see what goes in it, or <a href="#menu">open the full menu</a>.</p>
+      </div>
+      <div class="panel season" id="home-season">
+        <svg class="pattern" data-gap="92" aria-hidden="true">
+          <defs>
+            <g data-season="winter">{{ pattern "snowflake" }}</g>
+            <g data-season="spring">{{ pattern "blossom" }}</g>
+            <g data-season="summer">{{ pattern "sun" }}</g>
+            <g data-season="autumn">{{ pattern "maple-leaf" }}</g>
+          </defs>
+        </svg>
+        {{ drawing "decor/santa" }}
+        <ul class="shelf" id="home-season-list"></ul>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2 data-text="goodsTitle">Take a little home</h2>
+        <p data-text="goodsText">The same beans, jam and biscuits you have here, and a bottle for the way.</p>
+      </div>
+      <div class="panel goods">
+        <svg class="pattern" data-gap="104" aria-hidden="true"><defs>{{ pattern "paw" }}</defs></svg>{{
+        drawing "decor/ginger" }}
+        <ul class="shelf" id="home-goods-list"></ul>
+      </div>
+    </section>
+    <section class="section visit">
+      <div class="section-head">
+        <h2 data-text="visitTitle">Slow coffee, soft paws</h2>
+        <p data-text="visitText">Come by, sit down, stay a while.</p>
+      </div>
+      <div class="panel visit-panel">
+        {{ drawing "decor/calico" }}<img
+          class="room"
+          src="assets/images/room.webp"
+          width="920"
+          height="1057"
+          loading="lazy"
+          alt="Wooden tables beside tall bookshelves and hanging plants"
+        />
+        <div class="visit-info">
+          <dl>
+            <div>
+              <dt>Find us</dt>
+              <dd data-text="address">12 Linden Lane, Maplebrook</dd>
+            </div>
+            <div>
+              <dt>Open</dt>
+              <dd id="opening-hours"></dd>
+            </div>
+            <div>
+              <dt>Visiting the cats</dt>
+              <dd data-text="catRules" style="white-space: pre-line"></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

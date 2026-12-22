@@ -1,0 +1,52 @@
+dialog {
+  border: 0;
+  padding: 0;
+  color: inherit;
+  margin: auto;
+  border-radius: 14px;
+  width: min(680px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: hidden;
+}
+dialog::backdrop {
+  background: rgba(35, 33, 28, 0.45);
+}
+#editor[open] {
+  display: flex;
+  flex-direction: column;
+}
+#editor h1 {
+  padding: 20px 24px 0;
+}
+#editor form {
+  padding: 0 24px 22px;
+  overflow: auto;
+  flex: 1;
+}
+.form-footer {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding: 12px 24px;
+  background: #fff;
+}
+.form-footer .text-button {
+  margin-left: auto;
+}
+#pages-form .form-footer {
+  position: sticky;
+  bottom: 0;
+  padding-inline: 0;
+  margin-top: 26px;
+}
+@media (max-width: 600px) {
+  #editor h1 {
+    padding-inline: 16px;
+  }
+  #editor form,
+  .form-footer {
+    padding-inline: 16px;
+  }
+}

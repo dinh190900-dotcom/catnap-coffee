@@ -4,7 +4,7 @@
 
 Status on 22 December 2026: designed and tested, **not used by the server yet**.
 
-![The database](database.svg)
+![The database](diagrams/database.svg)
 
 [`db/schema.sql`](../db/schema.sql) has 23 tables in the SQLite dialect. The rules that matter are in the database, so a mistake in the code cannot break them:
 
@@ -15,4 +15,4 @@ Status on 22 December 2026: designed and tested, **not used by the server yet**.
 - `version` refuses a save made from an old copy. `deleted_at` lets deleted things come back.
 - Pictures are in the database, up to 1.5 MB each. This avoids a second storage service that may ask for a card.
 
-Tested: `node tests/db.js` moves all of today's content in and out with no difference, and tries the wrong data above. The schema, the voucher rule and a 1.5 MB picture were also tried once on a local copy of Cloudflare D1.
+Tested: `tests/database.test.js` moves all of today's content in and out with no difference, and tries the wrong data above. The schema, the voucher rule and a 1.5 MB picture were also tried once on a local copy of Cloudflare D1.

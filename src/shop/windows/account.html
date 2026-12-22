@@ -1,0 +1,32 @@
+<dialog id="account" aria-labelledby="account-title">
+  <div class="account-inner">
+    <h2 id="account-title">Come on in</h2>
+    <div id="account-guest">
+      <form id="sign-in-form" novalidate>
+        <label for="sign-in-email">Member email</label>
+        <input id="sign-in-email" type="email" autocomplete="email" aria-describedby="sign-in-email-error" />
+        <p class="error" id="sign-in-email-error"></p>
+        <button class="button wide" type="submit">Sign in as a member</button>
+      </form>
+      <p class="account-or">or</p>
+      <button class="button wide pale" id="guest-button" type="button">Continue as a guest</button>
+      <p class="hint">
+        Guests can order too. Vouchers are for members.
+        <button class="text-button inline" id="account-join" type="button">Join for free</button>
+      </p>
+      <p class="hint">
+        Practice site, so there is no password.
+        <button class="text-button inline" id="sign-in-test" type="button">Use the test member</button>
+      </p>
+    </div>
+    <div id="account-member" hidden>
+      <div id="account-card"></div>
+      <h3>Your vouchers</h3>
+      <ul id="account-vouchers"></ul>
+      <button class="text-button" id="sign-out" type="button">Sign out</button>
+    </div>
+  </div>
+  <button class="close-button" id="account-close" type="button" aria-label="Close">
+    {{ include "partials/close.svg" }}
+  </button>
+</dialog>

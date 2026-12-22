@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Catnap admin</title>
+    <link rel="stylesheet" href="admin-styles.css" />
+  </head>
+  <body>
+    {{ include "partials/login-page.html" }}
+
+    <div id="app" hidden>
+      <p class="demo" id="demo-bar" hidden>
+        Demo: changes stay in this browser.
+        <button class="text-button" id="demo-reset" type="button">Start again</button>
+      </p>
+      <header>
+        <div>
+          <b>Catnap admin</b>
+          <button class="button" id="view-shop" type="button">See the shop</button>
+          <button class="text-button" id="sign-out" type="button">Sign out</button>
+        </div>
+      </header>
+      <main>
+        <nav aria-label="Sections" id="tabs"></nav>
+        <div id="list"></div>
+        <form id="pages-form" novalidate hidden></form>
+      </main>
+    </div>
+
+    {{ include "partials/editor.html" }} {{ include "partials/preview.html" }} {{ include
+    "partials/sign-in-again.html" }}
+    <div id="notice" role="status" hidden>
+      <span></span>
+      <button class="text-button" type="button">Undo</button>
+    </div>
+
+    {{ drawings }}
+    <script id="content" type="application/json">
+      {{ content }}
+    </script>
+    <script src="admin.js"></script>
+  </body>
+</html>

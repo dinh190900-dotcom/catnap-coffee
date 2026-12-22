@@ -1,0 +1,15 @@
+<dialog id="relogin" aria-labelledby="relogin-title">
+  <form id="relogin-form" novalidate>
+    <h1 id="relogin-title">Sign in again</h1>
+    <p class="help">Your changes are safe. This takes a second.</p>
+    <label for="relogin-email">Email</label>
+    <input class="input" id="relogin-email" type="email" autocomplete="username" />
+    <label for="relogin-password">Password</label>
+    <input class="input" id="relogin-password" type="password" autocomplete="current-password" />
+    <p class="error" id="relogin-error" role="alert"></p>
+    <div class="buttons">
+      <button class="button primary" type="submit">Sign in</button>
+      <button class="button" type="button" id="relogin-cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>

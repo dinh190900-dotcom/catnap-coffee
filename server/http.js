@@ -1,0 +1,91 @@
+// Small helpers for reading requests and sending answers.
+const fs = require('fs');
+const path = require('path');
+
+const CONTENT_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.woff2': 'font/woff2',
+  '.webp': 'image/webp',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+};
+
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Referrer-Policy': 'same-origin',
+  'Content-Security-Policy': [
+    "default-src 'self'",
+    "script-src 'self'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    "object-src 'none'",
+    "base-uri 'none'",
+    "form-action 'self'",
+    "frame-ancestors 'self'",
+  ].join('; '),
+};
+
+/** An error whose message may be shown to the person using the site. */
+class HttpError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
+
+function send(response, status, body, headers = {}) {
+  response.writeHead(status, { ...SECURITY_HEADERS, ...headers });
+  response.end(body);
+}
+
+function sendJson(response, status, data, headers = {}) {
+  send(response, status, JSON.stringify(data), {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+    ...headers,
+  });
+}
+
+/** Sends a file, or only "not changed" when the browser already has this version. */
+async function sendFile(request, response, file, cacheControl) {
+  let details;
+  try {
+    details = await fs.promises.stat(file);
+  } catch {
+    throw new HttpError(404, 'Not found.');
+  }
+  if (!details.isFile()) throw new HttpError(404, 'Not found.');
+
+  const etag = `"${details.size}-${Math.floor(details.mtimeMs)}"`;
+  const headers = { 'Cache-Control': cacheControl, ETag: etag };
+  if (request.headers['if-none-match'] === etag) {
+    send(response, 304, undefined, headers);
+    return;
+  }
+  const type = CONTENT_TYPES[path.extname(file)] || 'application/octet-stream';
+  send(response, 200, await fs.promises.readFile(file), { ...headers, 'Content-Type': type });
+}
+
+/** Reads the whole body. Reads to the end even when it is too big, so the answer can be sent. */
+function readBody(request, maxBytes) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let size = 0;
+    request.on('data', (chunk) => {
+      size += chunk.length;
+      if (size > maxBytes) chunks.length = 0;
+      else chunks.push(chunk);
+    });
+    request.on('end', () => {
+      if (size > maxBytes) reject(new HttpError(413, 'That is too big.'));
+      else resolve(Buffer.concat(chunks));
+    });
+    request.on('error', reject);
+  });
+}
+
+module.exports = { HttpError, send, sendJson, sendFile, readBody, CONTENT_TYPES };

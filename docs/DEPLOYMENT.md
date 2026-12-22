@@ -17,7 +17,7 @@ Free plans, as the hosts describe them.
 | Vercel Hobby | Static files and functions | [Personal, non-commercial use only](https://vercel.com/legal/terms) | Not for client work |
 | Oracle Always Free | [A small server](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) | Idle servers can be taken back, and you look after the whole machine | Too much work |
 
-![The proposed setup](deploy.svg)
+![The proposed setup](diagrams/deploy.svg)
 
 Room to spare: one full read of the content is about 304 rows, so 5 million rows is about 16,000 visits a day even with no caching.
 

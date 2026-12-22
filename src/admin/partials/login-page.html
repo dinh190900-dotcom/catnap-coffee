@@ -1,0 +1,32 @@
+<main id="login" hidden>
+  <div class="login-card">
+    <div class="login-cat" aria-hidden="true">{{ drawing "cats/Miso" }}</div>
+    <h1>Catnap admin</h1>
+    <p class="help">Sign in to change the menu, the store and the pages.</p>
+    <form id="login-form" novalidate>
+      <label for="login-email">Email</label>
+      <input
+        class="input"
+        id="login-email"
+        type="email"
+        autocomplete="username"
+        aria-describedby="login-error"
+      />
+      <label for="login-password">Password</label>
+      <input
+        class="input"
+        id="login-password"
+        type="password"
+        autocomplete="current-password"
+        aria-describedby="login-error"
+      />
+      <p class="error" id="login-error" role="alert"></p>
+      <button class="button primary" type="submit">Sign in</button>
+    </form>
+    <div class="test-account" id="test-account" hidden>
+      <p>This is a demo. Sign in with the test account.</p>
+      <button class="button" id="use-test-account" type="button">Fill it in</button>
+    </div>
+    <a class="text-button" href="index.html">Go to the shop</a>
+  </div>
+</main>

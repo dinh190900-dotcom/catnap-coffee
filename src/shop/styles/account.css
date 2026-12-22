@@ -1,0 +1,49 @@
+#account {
+  width: min(440px, calc(100% - 32px));
+}
+.account-inner {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: 32px 30px 30px;
+}
+.account-inner h2 {
+  font-size: 42px;
+  padding-right: 44px;
+  overflow-wrap: anywhere;
+}
+#account label {
+  display: block;
+  font-weight: 500;
+  margin: 18px 0 6px;
+}
+.account-or {
+  text-align: center;
+  color: #5a5148;
+  margin: 12px 0 -8px;
+}
+.account-inner h3 {
+  font-size: 16.5px;
+  font-weight: 600;
+  margin: 28px 0 6px;
+}
+#account-card {
+  padding: 20px 4px 0;
+}
+#sign-out {
+  margin: 14px 0 0;
+}
+@media (max-width: 860px) {
+  #account {
+    margin: auto;
+    border-radius: 20px;
+  }
+  .account-inner {
+    padding: 28px 22px 24px;
+  }
+}
+@media (max-width: 399px) {
+  #account-card {
+    padding-inline: 0;
+  }
+}

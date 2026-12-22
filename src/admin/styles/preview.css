@@ -1,0 +1,31 @@
+#preview {
+  width: min(1240px, calc(100% - 24px));
+  height: calc(100dvh - 24px);
+}
+#preview[open] {
+  display: flex;
+  flex-direction: column;
+}
+#preview .toolbar {
+  margin: 0;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+}
+#preview b {
+  margin-right: auto;
+}
+#preview iframe {
+  border: 0;
+  flex: 1;
+  margin: 0 auto;
+  width: 100%;
+  background: #fff;
+}
+#preview iframe.phone {
+  flex: 0 1 390px;
+  border-inline: 1px solid var(--line);
+}
+#preview-frame {
+  flex: 1;
+  display: flex;
+}

@@ -1,0 +1,214 @@
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  max-height: 1100px;
+  overflow: hidden;
+  container-type: size;
+  background: #e9e6dc;
+}
+.hero-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, 177.8cqh);
+  aspect-ratio: 16/9;
+  transform: translate(-50%, -50%);
+}
+.hero-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.breathing-cat {
+  -webkit-mask: radial-gradient(ellipse var(--r) at var(--c), #000 35%, transparent);
+  mask: radial-gradient(ellipse var(--r) at var(--c), #000 35%, transparent);
+  transform-origin: var(--o);
+  animation: breathe var(--t) ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  from {
+    transform: none;
+  }
+  to {
+    transform: scale(1.012, 1.03);
+  }
+}
+.steam {
+  position: absolute;
+  left: 21.2%;
+  top: 67%;
+  width: 4.6%;
+  overflow: visible;
+  filter: blur(2.5px);
+}
+.steam path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: steam 5s ease-out infinite;
+}
+.steam path + path {
+  animation-delay: 2.3s;
+}
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  35% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+}
+.still .breathing-cat,
+.still .steam path {
+  animation-play-state: paused;
+}
+.hero-fade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 46% 48% at 17% 40%, rgba(255, 255, 255, 0.93) 45%, rgba(255, 255, 255, 0)),
+    linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 16%);
+}
+.hero-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-bottom: 20svh;
+  pointer-events: none;
+}
+.hero-text > div > * {
+  max-width: 8.6em;
+}
+.hero-text p {
+  font-size: 18px;
+  max-width: 20em !important;
+  margin-top: 20px;
+  color: #463d34;
+}
+.pause {
+  position: absolute;
+  left: max(14px, calc(50% - 628px));
+  bottom: 16px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  display: grid;
+  place-items: center;
+}
+.pause svg {
+  width: 14px;
+  height: 14px;
+  fill: var(--ink);
+}
+.visit {
+  padding-bottom: clamp(32px, 3vw, 44px);
+}
+.visit .visit-panel {
+  padding: 0;
+  background: var(--mist);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 440px;
+}
+.visit img {
+  width: 100%;
+  height: 0;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: 0 60%;
+  display: block;
+  border-radius: 28px 0 0 28px;
+}
+.visit-info {
+  padding: clamp(40px, 4vw, 56px) clamp(22px, 7vw, 110px);
+  align-self: center;
+}
+.visit-info dl {
+  display: grid;
+  gap: 24px;
+}
+.visit-info dt {
+  font-weight: 600;
+}
+.visit-info dd {
+  text-wrap: balance;
+  margin: 2px 0 0;
+  color: #544b41;
+}
+.visit-info dd span {
+  display: flex;
+  justify-content: space-between;
+  max-width: 20em;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 349px) {
+  .visit-info dd span {
+    display: block;
+  }
+  .visit-info dd b {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .breathing-cat,
+  .steam {
+    display: none;
+  }
+  .pause {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .hero-fade {
+    background: linear-gradient(
+      rgba(255, 255, 255, 0.96),
+      rgba(255, 255, 255, 0.88) 34%,
+      rgba(255, 255, 255, 0) 60%
+    );
+  }
+  .hero-text {
+    align-items: flex-start;
+    padding: 92px 0 0;
+  }
+  .hero-text p {
+    font-size: 16.5px;
+    margin-top: 12px;
+  }
+  .visit .visit-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .visit img {
+    height: 300px;
+    min-height: 0;
+    border-radius: 22px 22px 0 0;
+  }
+  .visit-info {
+    padding: 40px 24px 44px;
+  }
+}
+@media (min-width: 600px) and (max-width: 860px) {
+  .visit .visit-panel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .visit img {
+    height: 0;
+    min-height: 100%;
+    border-radius: 22px 0 0 22px;
+  }
+}
+.visit-info dd b {
+  font-weight: 400;
+}

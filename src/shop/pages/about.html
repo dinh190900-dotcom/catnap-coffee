@@ -1,0 +1,78 @@
+<div class="view" data-view="about" hidden>
+  <header class="site-header on-page">{{ include "partials/navigation.html" }}</header>
+  <main>
+    <section class="about-top">
+      <div class="wrap">
+        <div class="window">
+          <div class="glass">
+            <img
+              class="room"
+              src="assets/images/room.webp"
+              width="920"
+              height="1057"
+              alt="Wooden tables beside tall bookshelves and hanging plants"
+            />
+          </div>
+          <div class="sill">{{ drawing "decor/calico" }}</div>
+        </div>
+        <div>
+          <h1 tabindex="-1" data-text="aboutTitle">One big window, six sleepy cats</h1>
+          <p data-text="aboutText">We only wanted to open a small café. The cats had other plans.</p>
+        </div>
+      </div>
+      <div class="wrap"><ol class="story" id="story-list"></ol></div>
+    </section>
+    <section class="section">
+      <div class="section-head compact">
+        <h2>Meet the staff</h2>
+        <p data-text="crewText">Six cats, all asleep on duty. Tap one to say hello.</p>
+      </div>
+      <div class="panel goods crew">
+        <svg class="pattern" data-gap="104" aria-hidden="true"><defs>{{ pattern "paw" }}</defs></svg>
+        <ul class="staff-list" id="cat-list"></ul>
+      </div>
+    </section>
+    <section class="section" id="club">
+      <div class="section-head compact">
+        <h2>Become a regular</h2>
+        <p>Free to join. Your tenth drink is on us.</p>
+      </div>
+      <div class="panel club">
+        <div class="member-card" aria-hidden="true">
+          <div class="member-card-top">
+            <span class="logo">Catnap</span><span id="card-status">Regular</span>
+          </div>
+          <div class="member-card-face" id="card-face"></div>
+          <p class="member-card-name" id="card-name">Your name</p>
+          <p class="member-card-favourite">Friend of <span id="card-favourite">Miso</span></p>
+          <div class="stamps">
+            {{ drawing "decor/stamp" }} {{ drawing "decor/stamp" }} {{ drawing "decor/stamp" }} {{ drawing
+            "decor/stamp" }} {{ drawing "decor/stamp" }} {{ drawing "decor/stamp" }} {{ drawing "decor/stamp"
+            }} {{ drawing "decor/stamp" }} {{ drawing "decor/stamp" }} {{ drawing "decor/stamp" }}
+          </div>
+        </div>
+        <div>
+          <form id="join-form" novalidate>
+            <label for="join-name">Your name</label>
+            <input id="join-name" autocomplete="name" maxlength="40" aria-describedby="join-name-error" />
+            <p class="error" id="join-name-error"></p>
+            <label for="join-email">Email</label>
+            <input id="join-email" type="email" autocomplete="email" aria-describedby="join-email-error" />
+            <p class="error" id="join-email-error"></p>
+            <fieldset class="favourites">
+              <legend>Your favourite cat</legend>
+              <div id="favourite-list"></div>
+            </fieldset>
+            <button class="button wide" type="submit">Join</button>
+            <p class="hint">Practice site. Your card stays in this browser and is sent to nobody.</p>
+          </form>
+          <div id="joined" hidden>
+            <h3 tabindex="-1" id="joined-title"></h3>
+            <p id="joined-text"></p>
+            <button class="button" id="joined-action" type="button">Use a voucher in the store</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 236" aria-hidden="true">
+  <clipPath id="clip-1">
+    <path d="M55 72L62.6 218Q64 226 72 226H128Q136 226 137.4 218L145 72Z" transform="translate(100 0) scale(.955 1) translate(-100 0)"/>
+  </clipPath>
+  <path d="M55 72L62.6 218Q64 226 72 226H128Q136 226 137.4 218L145 72Z" fill="#fff" fill-opacity=".55"/>
+  <g clip-path="url(#clip-1)">
+    <g class="pour">
+      <path d="M20 223V199.2q20-3 40 0t40 0 40 0 40 0V223Z" fill="#e2a63c"/>
+      <path d="M20 202.2V89.8q20-3 40 0t40 0 40 0 40 0V202.2Z" fill="#dfe3a2"/>
+      <ellipse cx="100" cy="89.8" rx="41.1" ry="4.500" fill="#fff" fill-opacity=".32"/>
+      <g transform="translate(86 104) rotate(-12)">
+        <rect x="-11.5" y="-11.5" width="23" height="23" rx="4" fill="#fff" fill-opacity=".34" stroke="#fff" stroke-opacity=".85"/>
+        <path d="M-6.4 -2.3V-6.4H1.2" stroke="#fff" fill="none" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(110 130) rotate(10)">
+        <circle r="17" fill="#edc93f" stroke="#3b332b" stroke-width="1"/>
+        <circle r="14.28" fill="#fffaf0"/>
+        <circle r="13.26" fill="#f7e07a"/>
+        <path d="M0 0L13.9 0.0" stroke="#fffaf0" stroke-width="1.500"/>
+        <path d="M0 0L9.9 9.9" stroke="#fffaf0" stroke-width="1.500"/>
+        <path d="M0 0L-0.0 13.9" stroke="#fffaf0" stroke-width="1.500"/>
+        <path d="M0 0L-9.9 9.9" stroke="#fffaf0" stroke-width="1.500"/>
+        <path d="M0 0L-13.9 -0.0" stroke="#fffaf0" stroke-width="1.500"/>
+        <path d="M0 0L-9.9 -9.9" stroke="#fffaf0" stroke-width="1.500"/>
+        <path d="M0 0L0.0 -13.9" stroke="#fffaf0" stroke-width="1.500"/>
+        <path d="M0 0L9.9 -9.9" stroke="#fffaf0" stroke-width="1.500"/>
+      </g>
+      <g transform="translate(88 168) rotate(30)">
+        <circle r="17" fill="#edc93f" stroke="#3b332b" stroke-width="1"/>
+        <circle r="14.28" fill="#fffaf0"/>
+        <circle r="13.26" fill="#f7e07a"/>
+        <path d="M0 0L13.9 0.0" stroke="#fffaf0" stroke-width="1.500"/>
+        <path d="M0 0L9.9 9.9" stroke="#fffaf0" stroke-width="1.500"/>
+        <path d="M0 0L-0.0 13.9" stroke="#fffaf0" stroke-width="1.500"/>
+        <path d="M0 0L-9.9 9.9" stroke="#fffaf0" stroke-width="1.500"/>
+        <path d="M0 0L-13.9 -0.0" stroke="#fffaf0" stroke-width="1.500"/>
+        <path d="M0 0L-9.9 -9.9" stroke="#fffaf0" stroke-width="1.500"/>
+        <path d="M0 0L0.0 -13.9" stroke="#fffaf0" stroke-width="1.500"/>
+        <path d="M0 0L9.9 -9.9" stroke="#fffaf0" stroke-width="1.500"/>
+      </g>
+    </g>
+    <path d="M0 220H200V240H0Z" fill="#fff" fill-opacity=".75"/>
+  </g>
+  <path d="M55 72L62.6 218Q64 226 72 226H128Q136 226 137.4 218L145 72" fill="none" stroke="#3b332b" stroke-width="1.300" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="72" rx="45.0" ry="5" fill="none" stroke="#3b332b" stroke-width="1.100"/>
+  <path d="M63.8 88L69.2 192" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".75"/>
+  <g transform="translate(140 80) rotate(0)">
+    <circle r="17" fill="#edc93f" stroke="#3b332b" stroke-width="1"/>
+    <circle r="14.28" fill="#fffaf0"/>
+    <circle r="13.26" fill="#f7e07a"/>
+    <path d="M0 0L13.9 0.0" stroke="#fffaf0" stroke-width="1.500"/>
+    <path d="M0 0L9.9 9.9" stroke="#fffaf0" stroke-width="1.500"/>
+    <path d="M0 0L-0.0 13.9" stroke="#fffaf0" stroke-width="1.500"/>
+    <path d="M0 0L-9.9 9.9" stroke="#fffaf0" stroke-width="1.500"/>
+    <path d="M0 0L-13.9 -0.0" stroke="#fffaf0" stroke-width="1.500"/>
+    <path d="M0 0L-9.9 -9.9" stroke="#fffaf0" stroke-width="1.500"/>
+    <path d="M0 0L0.0 -13.9" stroke="#fffaf0" stroke-width="1.500"/>
+    <path d="M0 0L9.9 -9.9" stroke="#fffaf0" stroke-width="1.500"/>
+  </g>
+</svg>

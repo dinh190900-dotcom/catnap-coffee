@@ -1,0 +1,21 @@
+<div class="view" data-view="store" hidden>
+  <header class="site-header on-page">{{ include "partials/navigation.html" }}</header>
+  <main>
+    <section class="store-front">
+      <div class="awning"></div>
+      <div class="wrap">
+        <div>
+          <h1 tabindex="-1" data-text="goodsTitle">Take a little home</h1>
+          <p id="delivery-terms"></p>
+        </div>
+        {{ drawing "decor/parcel" }}
+      </div>
+    </section>
+    <section class="section">
+      <div class="panel goods store-panel">
+        <svg class="pattern" data-gap="104" aria-hidden="true"><defs>{{ pattern "paw" }}</defs></svg>
+        <ul class="shelf" id="store-list"></ul>
+      </div>
+    </section>
+  </main>
+</div>

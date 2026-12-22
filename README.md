@@ -1,78 +1,89 @@
 # Catnap Coffee
 
-A practice website for an invented cat café. Open [index.html](index.html).
+A website for an invented cat café: a shop for visitors, an admin page for the owner, and a small server.
 
 ![Home page](preview.png)
 
-- **Menu:** 12 everyday items and four seasonal drinks that change with the date. Tap one for the recipe.
-- **Store:** six goods, a basket, vouchers for members and a delivery form.
+- **Menu:** 12 everyday items and four seasonal drinks that change with the date. Choose one for the recipe.
+- **Store:** six products, a basket, vouchers for members and a delivery form.
 - **About us:** the café's story, six cat profiles and a membership card.
-- **Admin:** the owner changes dishes, prices, goods, cats, page texts and pictures, and previews the shop before saving.
+- **Admin:** the owner signs in to change dishes, prices, products, cats, page texts and pictures, and previews the shop before saving.
 
-This is a practice shop: no order is sent or charged. The basket and the membership stay in the visitor's browser. To try a member account, sign in with `sam@example.com`.
+This is a practice shop: no order is sent or charged. The basket and the membership stay in the visitor's browser.
 
-## Design documents
+## Try it
 
+**Without installing anything:** open `dist/index.html` for the shop and `dist/admin.html` for the admin page. In this demo, the admin page saves only in your browser.
+
+**With the server:** you need [Node.js](https://nodejs.org) 18 or newer.
+
+```
+npm run demo
+```
+
+Open the shop at `http://localhost:3000` and the admin page at `http://localhost:3000/admin`. Changes are kept in `server/data/`.
+
+### Test accounts
+
+| Account | Where | Email | Password |
+|---|---|---|---|
+| Member | Shop, **Sign in** | `sam@example.com` | None. Members have no password in this practice shop. |
+| Owner | Admin page | `admin@example.com` | `sleepy-cats-2026` |
+
+Both pages have a button that fills the account in.
+
+These accounts are public, so they protect nothing. The server refuses to use the owner's test password when other computers can reach it.
+
+## Run it for real
+
+```
+ADMIN_EMAIL="you@example.com" ADMIN_PASSWORD="choose-a-long-one" npm start
+```
+
+In Windows PowerShell, use `$env:ADMIN_EMAIL="you@example.com"; $env:ADMIN_PASSWORD="choose-a-long-one"; npm start`.
+
+| Setting | Meaning | If you leave it out |
+|---|---|---|
+| `ADMIN_EMAIL` | The owner's email | `admin@example.com` |
+| `ADMIN_PASSWORD` | The owner's password, 10 characters or more | A new one is made and shown at each start |
+| `PORT`, `HOST` | Where the server listens | `3000`, only on this computer |
+| `DATA_DIR` | Where the content and pictures are kept | `server/data/` |
+| `HTTPS=1` | Set it when the site has HTTPS, so the sign-in cookie never travels without it | Off |
+| `TRUST_PROXY=1` | Set it only behind a host's proxy, so one stranger guessing passwords cannot lock you out | Off |
+
+## Change it
+
+```
+npm install                       tools for building and testing
+npm run watch                     builds dist/ after every change in src/
+npx playwright install chromium   once, for the tests
+npm test                          all checks, in a real browser
+npm run format                    tidies the code
+```
+
+| Folder | What is in it |
+|---|---|
+| `src/shop/` | The shop: HTML, styles and scripts |
+| `src/admin/` | The admin page |
+| `src/shared/` | Scripts that both pages use |
+| `src/drawings/` | Every drawing, as an SVG file |
+| `src/content.json` | The first menu, products, cats and texts |
+| `build/` | Turns `src/` into `dist/` |
+| `dist/` | The finished pages. Made by the build, so do not edit them |
+| `server/` | The server. It uses no packages |
+| `db/` | The database design, not used by the server yet |
+| `tests/` | Checks for the shop, the admin page, the server and the database |
+| `docs/` | The guides below |
+
+## Documents
+
+- [Guide to the code](docs/CODE.md): where things are, and how to make common changes
 - [Architecture](docs/ARCHITECTURE.md): the parts, the screens and a review of the weak points
 - [Database](docs/DATABASE.md): 23 tables, and the rules they enforce
 - [Deployment options](docs/DEPLOYMENT.md): six free hosts compared, and the one recommended
 
-## Run it
-
-You need Node.js 18 or newer. There is nothing to install.
-
-```
-ADMIN_PASSWORD="choose-a-long-one" node server/server.js
-```
-
-In Windows PowerShell, use `$env:ADMIN_PASSWORD="choose-a-long-one"; node server/server.js`.
-
-Open the shop at `http://localhost:3000` and the admin at `http://localhost:3000/admin`. Changes are kept in `server/data/`. Without a server, `index.html` still opens with the first content, and `admin.html` opens as a demo that saves only in your browser.
-
-To put it on the internet, run it behind a host that provides HTTPS and set `HTTPS=1`. If that host sits in front as a proxy, as most do, also set `TRUST_PROXY=1`, so one stranger guessing passwords cannot lock you out. Leave it off otherwise. The other settings are `PORT`, `HOST` and `DATA_DIR`.
-
-## How it fits together
-
-![The system](docs/system.svg)
-
-![The screens](docs/screens.svg)
-
-![What is stored](docs/data.svg)
-
-This is what runs today. The next step, a real database and a free place to run it, is designed but not built yet.
-
-| Request | Who | What it does |
-|---|---|---|
-| `GET /` and `GET /admin` | anyone | The pages, with the saved content inside. The admin needs a sign-in to save. |
-| `GET /api/content` | anyone | The content as JSON |
-| `POST /api/login`, `POST /api/logout`, `GET /api/me` | owner | Sign in, sign out, check |
-| `PUT /api/content` | owner | Check and save everything. An out-of-date copy is refused. |
-| `POST /api/images` | owner | Save one JPG, PNG or WebP picture, up to 4 MB |
-
-## Files
-
-| Path | What it is |
-|---|---|
-| `index.html`, `admin.html` | The finished pages, made by the build |
-| `server/server.js`, `check.js` | The server, and the rules for what may be saved |
-| `source/page.html`, `admin.html` | Layout, styles and behaviour |
-| `source/build.py`, `seasons.py`, `cats.py` | Drawings and the first content |
-| `docs/` | The design documents, the diagrams and the script that draws them |
-| `db/` | The database design (not used by the server yet), and the code that moves today's content into it |
-| `tests/` | Checks for the server and both pages |
-
-Rebuild with `python3 source/build.py`. It needs only Python.
-
-Run the checks:
-
-```
-npm install playwright
-npx playwright install chromium
-node tests/run.js
-```
-
-They run in Chromium at phone, tablet and desktop sizes. The site has not been checked in Safari.
+The checks run in Chromium at phone, tablet and desktop sizes. The site has not been checked in Safari or with a screen reader.
 
 ## Credits
 
-Made with the help of AI tools. The café photo is AI-made. Fonts are Bellefair and Be Vietnam Pro, under the SIL Open Font License in `fonts-licence/`.
+Made with the help of AI tools. The café photo is AI-made. Fonts are Bellefair and Be Vietnam Pro, under the SIL Open Font License in `src/assets/fonts/licence/`.

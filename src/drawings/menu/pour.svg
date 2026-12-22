@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 236" aria-hidden="true">
+  <clipPath id="clip-1">
+    <path d="M91 128L50 206Q42 226 58 226H142Q158 226 150 206L109 128Z"/>
+  </clipPath>
+  <path d="M91 128L50 206Q42 226 58 226H142Q158 226 150 206L109 128Z" fill="#fff" fill-opacity=".6"/>
+  <g clip-path="url(#clip-1)">
+    <g class="pour">
+      <path d="M20 176q20-3 40 0t40 0 40 0 40 0V240H20Z" fill="#8c4a24"/>
+      <ellipse cx="100" cy="176" rx="34" ry="4.500" fill="#fff" fill-opacity=".3"/>
+    </g>
+  </g>
+  <path d="M56 42L91 122H109L144 42" fill="#fff" fill-opacity=".65" stroke="#3b332b" stroke-width="1.300"/>
+  <path d="M50 34L98 118h4L150 34 128 39 100 33 74 39Z" fill="#fbf7ee" stroke="#3b332b" stroke-width="1.100" stroke-linejoin="round"/>
+  <path d="M68 66L98 116h4L132 66Z" fill="#6c452c"/>
+  <ellipse cx="100" cy="66" rx="32" ry="6" fill="#8a5c3d" stroke="#3b332b" stroke-width=".8"/>
+  <circle cx="100" cy="66" r="1" fill="#5a3822"/>
+  <circle cx="96.1" cy="66.6" r="1" fill="#5a3822"/>
+  <circle cx="100.7" cy="64.7" r="1" fill="#5a3822"/>
+  <circle cx="105.6" cy="67.2" r="1" fill="#5a3822"/>
+  <circle cx="89.6" cy="65.7" r="1" fill="#5a3822"/>
+  <circle cx="110" cy="64.9" r="1" fill="#5a3822"/>
+  <circle cx="96.6" cy="68.1" r="1" fill="#5a3822"/>
+  <circle cx="93.5" cy="63.9" r="1" fill="#5a3822"/>
+  <circle cx="114.1" cy="66.9" r="1" fill="#5a3822"/>
+  <circle cx="85.3" cy="67" r="1" fill="#5a3822"/>
+  <circle cx="107.1" cy="63.4" r="1" fill="#5a3822"/>
+  <circle cx="105.2" cy="68.9" r="1" fill="#5a3822"/>
+  <circle cx="84.1" cy="64.4" r="1" fill="#5a3822"/>
+  <circle cx="118.6" cy="65.3" r="1" fill="#5a3822"/>
+  <circle cx="88.6" cy="68.8" r="1" fill="#5a3822"/>
+  <circle cx="97.4" cy="62.5" r="1" fill="#5a3822"/>
+  <circle cx="116.2" cy="68.3" r="1" fill="#5a3822"/>
+  <circle cx="78.2" cy="66.2" r="1" fill="#5a3822"/>
+  <circle cx="115.9" cy="63.3" r="1" fill="#5a3822"/>
+  <circle cx="98.9" cy="69.9" r="1" fill="#5a3822"/>
+  <circle cx="84.8" cy="62.9" r="1" fill="#5a3822"/>
+  <circle cx="124" cy="66.6" r="1" fill="#5a3822"/>
+  <circle cx="79.6" cy="68.4" r="1" fill="#5a3822"/>
+  <circle cx="105.6" cy="61.8" r="1" fill="#5a3822"/>
+  <circle cx="112.9" cy="69.8" r="1" fill="#5a3822"/>
+  <circle cx="74.8" cy="64.6" r="1" fill="#5a3822"/>
+  <path d="M91 128L50 206Q42 226 58 226H142Q158 226 150 206L109 128" fill="none" stroke="#3b332b" stroke-width="1.300"/>
+  <path d="M83 110h34l5 12-5 12H83l-5-12Z" fill="#d2a274" stroke="#3b332b" stroke-width="1.200" stroke-linejoin="round"/>
+  <path d="M82 118q18-4 36 0M81 126q19 4 38 0" stroke="#a87546" fill="none" stroke-width=".9"/>
+  <path d="M100 124v9" stroke="#3b332b" stroke-width="1.500"/>
+  <circle cx="100" cy="124" r="3" fill="#8b5a33"/>
+</svg>

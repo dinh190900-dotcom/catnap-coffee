@@ -1,0 +1,231 @@
+.club {
+  background: var(--mist);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(30px, 6vw, 84px);
+  align-items: center;
+  padding-inline: clamp(18px, 5vw, 72px) !important;
+}
+.member-card {
+  position: relative;
+  background: #fffdf8;
+  border: 1px solid #d9c7a6;
+  border-radius: 18px;
+  padding: 20px 24px 22px;
+  box-shadow: 0 18px 34px -22px rgba(70, 60, 40, 0.55);
+  transform: rotate(-2deg);
+  max-width: 440px;
+  width: 100%;
+  justify-self: center;
+}
+.member-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.member-card .logo {
+  min-height: 0;
+  font-size: 26px;
+}
+.member-card-top > span:last-child {
+  background: #fdeeed;
+  border-radius: 20px;
+  padding: 2px 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.member-card-face {
+  position: absolute;
+  right: 24px;
+  top: 64px;
+  width: 104px;
+}
+.member-card-name {
+  font:
+    400 31px/1.1 Bellefair,
+    Georgia,
+    serif;
+  margin-top: 22px;
+  padding-right: 118px;
+  overflow-wrap: anywhere;
+  min-height: 2.2em;
+  display: flex;
+  align-items: flex-end;
+}
+.member-card-favourite {
+  color: #5a5148;
+  font-size: 14.5px;
+  margin-top: 3px;
+}
+.stamps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 20px;
+}
+.stamps svg {
+  width: 100%;
+  height: 40px;
+  padding: 6px;
+  border: 1.2px dashed #dcb9b4;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  justify-self: center;
+  width: 44px;
+  height: 44px;
+}
+.stamps svg > g {
+  opacity: 0.55;
+}
+.member-card.is-member .stamps svg:first-child {
+  background: #fdeeed;
+  border-style: solid;
+  border-color: #c9524e;
+}
+.member-card.is-member .stamps svg:first-child > g {
+  opacity: 1;
+  fill: #e98783;
+  stroke: #a5312f;
+}
+#join-form label {
+  display: block;
+  font-weight: 500;
+  margin-top: 14px;
+}
+#join-form label:first-child {
+  margin-top: 0;
+}
+#join-form > input {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 6px;
+  padding: 0 14px;
+  border: 1px solid #8f978a;
+  border-radius: 12px;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+}
+#join-form > input[aria-invalid='true'] {
+  border-color: #a8322f;
+}
+.favourites {
+  border: 0;
+  padding: 0;
+  margin-top: 18px;
+}
+.favourites legend {
+  font-weight: 500;
+  padding: 0;
+  margin-bottom: 8px;
+}
+.favourites div {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+#join-form .favourites label {
+  position: relative;
+  margin: 0;
+}
+.favourites input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.favourites span {
+  display: block;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 8px 2px 6px;
+  border: 1px solid #c8cfc3;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+}
+.favourites svg {
+  width: 38px;
+  height: auto;
+  margin: 0 auto 3px;
+}
+.favourites input:checked + span {
+  border-color: var(--leaf);
+  box-shadow: inset 0 0 0 1px var(--leaf);
+}
+.favourites input:checked + span .eyes-closed {
+  display: none;
+}
+.favourites input:checked + span .eyes-open {
+  display: block;
+}
+.favourites input:focus-visible + span {
+  outline: 2px solid var(--leaf);
+  outline-offset: 3px;
+}
+#joined h3 {
+  font:
+    400 38px/1.1 Bellefair,
+    Georgia,
+    serif;
+  overflow-wrap: anywhere;
+}
+#joined h3:focus {
+  outline: none;
+}
+#joined p {
+  margin-top: 12px;
+  color: #544b41;
+}
+#joined .text-button {
+  margin: 14px 0 0;
+  padding: 0;
+}
+@media (max-width: 860px) {
+  .club {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 34px 28px !important;
+  }
+  .favourites div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+#joined .button {
+  margin-top: 20px;
+}
+.shelf b,
+.shelf small,
+.badge b,
+.badge-job,
+.favourites span,
+.option span,
+.detail-layout h2,
+.facts,
+.steps,
+#detail-body,
+h1,
+h2,
+.section-head p,
+.visit-info dd,
+.story {
+  overflow-wrap: anywhere;
+}
+#join-email-error .text-button {
+  margin: 0;
+  padding: 0 0 0 4px;
+  display: inline;
+  min-height: 0;
+}
+@media (max-width: 399px) {
+  .stamps svg {
+    width: 100%;
+    height: auto;
+    max-width: 44px;
+  }
+  .stamps {
+    gap: 6px;
+  }
+  .member-card {
+    padding-inline: 18px;
+  }
+}

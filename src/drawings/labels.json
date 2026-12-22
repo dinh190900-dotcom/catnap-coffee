@@ -1,0 +1,249 @@
+{
+  "latte": [
+    {
+      "x": 141,
+      "y": 188,
+      "text": "180 ml milk"
+    },
+    {
+      "x": 145,
+      "y": 147,
+      "text": "36 ml espresso"
+    },
+    {
+      "x": 146,
+      "y": 127,
+      "text": "1 cm of foam"
+    }
+  ],
+  "black": [
+    {
+      "x": 130,
+      "y": 179,
+      "text": "120 ml cold water"
+    },
+    {
+      "x": 133,
+      "y": 107,
+      "text": "36 ml espresso"
+    }
+  ],
+  "pour": [
+    {
+      "x": 128,
+      "y": 66,
+      "text": "15 g ground coffee"
+    },
+    {
+      "x": 140,
+      "y": 200,
+      "text": "250 ml water"
+    }
+  ],
+  "milk": [
+    {
+      "x": 130,
+      "y": 208,
+      "text": "30 g condensed milk"
+    },
+    {
+      "x": 134,
+      "y": 162,
+      "text": "60 ml dark coffee"
+    }
+  ],
+  "tea": [
+    {
+      "x": 129,
+      "y": 207,
+      "text": "20 ml peach syrup"
+    },
+    {
+      "x": 132,
+      "y": 137,
+      "text": "200 ml black tea"
+    }
+  ],
+  "matcha": [
+    {
+      "x": 132,
+      "y": 180,
+      "text": "180 ml milk"
+    },
+    {
+      "x": 135,
+      "y": 113,
+      "text": "3 g matcha in 60 ml water"
+    }
+  ],
+  "soda": [
+    {
+      "x": 129,
+      "y": 199,
+      "text": "20 ml strawberry syrup"
+    },
+    {
+      "x": 133,
+      "y": 131,
+      "text": "180 ml soda water"
+    }
+  ],
+  "ginger": [
+    {
+      "x": 141,
+      "y": 192,
+      "text": "160 ml milk"
+    },
+    {
+      "x": 145,
+      "y": 141,
+      "text": "espresso with ginger syrup"
+    }
+  ],
+  "mull": [
+    {
+      "x": 143,
+      "y": 169,
+      "text": "200 ml black tea with orange"
+    }
+  ],
+  "snow": [
+    {
+      "x": 133,
+      "y": 211,
+      "text": "20 ml vanilla syrup"
+    },
+    {
+      "x": 136,
+      "y": 161,
+      "text": "180 ml coconut milk"
+    }
+  ],
+  "smilk": [
+    {
+      "x": 130,
+      "y": 199,
+      "text": "60 g crushed strawberry"
+    },
+    {
+      "x": 134,
+      "y": 134,
+      "text": "180 ml cold milk"
+    }
+  ],
+  "sakura": [
+    {
+      "x": 137,
+      "y": 172,
+      "text": "200 ml green tea, cherry blossom"
+    }
+  ],
+  "honey": [
+    {
+      "x": 130,
+      "y": 210,
+      "text": "20 g honey"
+    },
+    {
+      "x": 133,
+      "y": 144,
+      "text": "200 ml green tea"
+    }
+  ],
+  "laven": [
+    {
+      "x": 130,
+      "y": 209,
+      "text": "15 g lavender syrup"
+    },
+    {
+      "x": 133,
+      "y": 164,
+      "text": "180 ml milk"
+    },
+    {
+      "x": 136,
+      "y": 112,
+      "text": "3 g matcha"
+    }
+  ],
+  "melon": [
+    {
+      "x": 133,
+      "y": 154,
+      "text": "250 g watermelon"
+    }
+  ],
+  "lime": [
+    {
+      "x": 130,
+      "y": 206,
+      "text": "30 ml lime syrup"
+    },
+    {
+      "x": 133,
+      "y": 139,
+      "text": "200 ml soda water"
+    }
+  ],
+  "coco": [
+    {
+      "x": 131,
+      "y": 185,
+      "text": "120 ml coconut milk"
+    },
+    {
+      "x": 135,
+      "y": 122,
+      "text": "60 ml dark coffee"
+    }
+  ],
+  "mango": [
+    {
+      "x": 131,
+      "y": 180,
+      "text": "150 g mango"
+    },
+    {
+      "x": 135,
+      "y": 114,
+      "text": "100 g yoghurt"
+    }
+  ],
+  "pump": [
+    {
+      "x": 141,
+      "y": 189,
+      "text": "160 ml milk with pumpkin"
+    },
+    {
+      "x": 145,
+      "y": 138,
+      "text": "36 ml espresso"
+    }
+  ],
+  "apple": [
+    {
+      "x": 143,
+      "y": 169,
+      "text": "200 ml warm apple juice"
+    }
+  ],
+  "maple": [
+    {
+      "x": 130,
+      "y": 211,
+      "text": "15 ml maple syrup"
+    },
+    {
+      "x": 132,
+      "y": 172,
+      "text": "150 ml oat milk"
+    },
+    {
+      "x": 135,
+      "y": 116,
+      "text": "36 ml espresso"
+    }
+  ]
+}

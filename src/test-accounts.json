@@ -1,0 +1,4 @@
+{
+  "member": { "name": "Sam", "email": "sam@example.com", "favouriteCat": "Peach" },
+  "admin": { "email": "admin@example.com", "password": "sleepy-cats-2026" }
+}

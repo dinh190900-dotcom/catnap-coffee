@@ -1,0 +1,82 @@
+.store-panel .shelf {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 960px;
+  row-gap: 36px;
+}
+.store-panel .shelf svg {
+  width: min(72%, 186px);
+}
+.awning {
+  height: 86px;
+  margin-top: 20px;
+  background: repeating-linear-gradient(90deg, #e9a29d 0 48px, #fffaf6 48px 96px);
+  -webkit-mask:
+    linear-gradient(#000 0 0) 0 0/100% calc(100% - 24px) no-repeat,
+    radial-gradient(circle at 50% 0, #000 23.5px, transparent 24px) 0 100%/48px 24px repeat-x;
+  mask:
+    linear-gradient(#000 0 0) 0 0/100% calc(100% - 24px) no-repeat,
+    radial-gradient(circle at 50% 0, #000 23.5px, transparent 24px) 0 100%/48px 24px repeat-x;
+}
+.store-front {
+  background: linear-gradient(#f6d9d6, #fff 190px);
+  background-position: 0 20px;
+  background-repeat: no-repeat;
+}
+.store-front .wrap {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(30px, 8vw, 120px);
+  padding-top: 26px;
+}
+.store-front h1 {
+  font-size: clamp(44px, 5.6vw, 76px);
+  line-height: 1;
+  max-width: 6.5em;
+}
+.store-front p {
+  text-wrap: balance;
+  color: #5a5148;
+  margin: 16px 0 44px;
+  font-size: 18px;
+  max-width: 24em;
+}
+.parcel {
+  width: min(38vw, 330px);
+  height: auto;
+  flex: none;
+  margin-bottom: -1px;
+}
+.store-front + .section {
+  padding-top: 0 !important;
+}
+.store-panel > p {
+  position: relative;
+  text-align: center;
+  padding: 30px 0;
+}
+@media (max-width: 860px) {
+  .store-panel .shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .store-front .wrap {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    padding-top: 18px;
+  }
+  .store-front h1 {
+    max-width: none;
+  }
+  .store-front p {
+    margin: 10px auto 14px;
+  }
+  .parcel {
+    width: 230px;
+  }
+  .awning {
+    height: 70px;
+    margin-top: 12px;
+  }
+}

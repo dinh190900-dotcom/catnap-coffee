@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 236" aria-hidden="true">
+  <path d="M50 134c-34-6-42 50 6 54" fill="none" stroke="#3b332b" stroke-width="9"/>
+  <path d="M50 134c-34-6-42 50 6 54" fill="none" stroke="#f3f5f2" stroke-width="6.500"/>
+  <clipPath id="clip-1">
+    <path d="M44 104L53.3 218Q55 226 63 226H137Q145 226 146.7 218L156 104Z" transform="translate(100 0) scale(.955 1) translate(-100 0)"/>
+  </clipPath>
+  <path d="M44 104L53.3 218Q55 226 63 226H137Q145 226 146.7 218L156 104Z" fill="#fff" fill-opacity=".55"/>
+  <g clip-path="url(#clip-1)">
+    <g class="pour">
+      <path d="M20 223V156.7q20-3 40 0t40 0 40 0 40 0V223Z" fill="#d8ae86"/>
+      <path d="M20 159.7V136.3q20-3 40 0t40 0 40 0 40 0V159.7Z" fill="#8a5836"/>
+      <path d="M20 139.3V117.9q20-3 40 0t40 0 40 0 40 0V139.3Z" fill="#fbf3e6"/>
+      <ellipse cx="100" cy="117.9" rx="51.9" ry="4.500" fill="#fff" fill-opacity=".32"/>
+    </g>
+    <path d="M0 220H200V240H0Z" fill="#fff" fill-opacity=".75"/>
+  </g>
+  <path d="M44 104L53.3 218Q55 226 63 226H137Q145 226 146.7 218L156 104" fill="none" stroke="#3b332b" stroke-width="1.300" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="104" rx="56.0" ry="5" fill="none" stroke="#3b332b" stroke-width="1.100"/>
+  <path d="M53.3 120L59.2 192" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".75"/>
+  <g fill="none" stroke="#b7aa9c" stroke-width="1.300" stroke-linecap="round">
+    <path d="M84 88c-8-9 8-14 0-26"/>
+    <path d="M104 84c-8-9 8-14 0-26"/>
+  </g>
+</svg>

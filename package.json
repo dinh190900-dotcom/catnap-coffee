@@ -1,0 +1,27 @@
+{
+  "name": "catnap-coffee",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website, admin page and small server for an invented cat café",
+  "scripts": {
+    "start": "node server/index.js",
+    "demo": "node server/index.js --demo",
+    "build": "node build/build.js",
+    "watch": "node build/build.js --watch",
+    "pretest": "npm run build",
+    "test": "node tests/run.js",
+    "format": "prettier --write \"{build,db,server,src,tests}/**/*.{js,css,html,json,md}\" \"*.md\" \"docs/*.md\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "prettier": {
+    "printWidth": 110,
+    "singleQuote": true
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "playwright": "1.63.0",
+    "prettier": "^3.4.0"
+  }
+}

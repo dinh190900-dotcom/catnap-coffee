@@ -1,0 +1,56 @@
+<div class="view" data-view="menu" hidden>
+  <header class="site-header on-page">{{ include "partials/navigation.html" }}</header>
+  <main>
+    <section class="board">
+      <div class="menu-card">
+        {{ drawing "decor/santa" }}
+        <div class="menu-card-title">
+          <h1 tabindex="-1" data-text="menuTitle">The full menu</h1>
+          <p data-text="menuText">Made and served at the café, all day.</p>
+        </div>
+        <div class="menu-card-loved">
+          <h2>Most loved</h2>
+          <ul class="shelf" id="loved-list"></ul>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head compact">
+        <h2 id="menu-season-title">Winter drinks</h2>
+        <p id="menu-season-text">Only here this winter.</p>
+      </div>
+      <div class="panel season" id="menu-season">
+        <svg class="pattern" data-gap="92" aria-hidden="true">
+          <defs>
+            <g data-season="winter">{{ pattern "snowflake" }}</g>
+            <g data-season="spring">{{ pattern "blossom" }}</g>
+            <g data-season="summer">{{ pattern "sun" }}</g>
+            <g data-season="autumn">{{ pattern "maple-leaf" }}</g>
+          </defs>
+        </svg>
+        <ul class="shelf" id="menu-season-list"></ul>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head compact">
+        <h2>Every day</h2>
+        <p>Allergies? Please ask us before you order.</p>
+      </div>
+      <div class="panel menu-group drinks">
+        <svg class="pattern" data-gap="92" aria-hidden="true"><defs>{{ pattern "bean" }}</defs></svg>
+        <h2>Coffee</h2>
+        <ul class="shelf" id="coffee-list"></ul>
+      </div>
+      <div class="panel menu-group green">
+        <svg class="pattern" data-gap="92" aria-hidden="true"><defs>{{ pattern "leaf" }}</defs></svg>
+        <h2>Tea and more</h2>
+        <ul class="shelf" id="tea-list"></ul>
+      </div>
+      <div class="panel menu-group butter">
+        <svg class="pattern" data-gap="92" aria-hidden="true"><defs>{{ pattern "wheat" }}</defs></svg>
+        <h2>Something to eat</h2>
+        <ul class="shelf" id="food-list"></ul>
+      </div>
+    </section>
+  </main>
+</div>
