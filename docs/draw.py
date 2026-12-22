@@ -39,3 +39,35 @@ save('data',1040,440,'One content file holds the shop’s own texts and three or
  +table(544,20,235,'Store',(('name, text','words'),('price','dollars'),('picture','drawing or photo'),('choice','name, own price'),('second choice','no extra cost'),('details','label, text'),('show','yes or no')),'#fdeeed')
  +table(806,20,214,'Cats',(('name, job','words'),('breed, age','words'),('loves','words'),('notes','for visitors'),('picture','badge'),('photos','three, with words')),'#fdf6e4')
  +f'<path d="M20 340H1020" stroke="#d9d4ca"/><text x="20" y="372" font-size="15.5" font-weight="600">Kept only in the visitor’s browser</text><text x="20" y="398" font-size="15" fill="{SOFT}">Basket: item, choices, how many. Member card: name, email, favourite cat, used vouchers.</text><text x="20" y="424" font-size="15" fill="{SOFT}">Orders are not sent or stored, because this is a practice shop.</text>')
+
+# 4. the database
+def tab(x,y,w,t,rows,c):
+    h=34+len(rows)*20+8
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#fff" stroke="{INK}" stroke-width="1.4"/><path d="M{x} {y+30}V{y+10}q0-10 10-10H{x+w-10}q10 0 10 10v20Z" fill="{c}" stroke="{INK}" stroke-width="1.4"/><text x="{x+12}" y="{y+21}" font-size="15" font-weight="600">{t}</text>'+''.join(f'<text x="{x+12}" y="{y+50+i*20}" font-size="13.5" fill="{SOFT}">{esc(r)}</text>' for i,r in enumerate(rows))
+B,G,R,Y='#cfe6f7','#d9e8d3','#f8d9d6','#f6e7bd'
+line=lambda d:f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="1.6" marker-end="url(#a)"/>'
+save('database',1100,1060,'Twenty-three tables in three groups: what the owner edits, members and orders, and running the shop. Arrows point to the table a row belongs to.',
+ band(20,20,1060,480,'What the owner edits','#f5f9fc')
+ +tab(40,70,220,'dishes',('id','name, text, section','price_cents','loved, visible, position','version, deleted_at'),G)+tab(40,265,220,'dish_ingredients',('dish, position','amount, name'),G)+tab(40,385,220,'dish_steps',('dish, position','text'),G)
+ +tab(300,70,220,'products',('id','name, text, price_cents','choice_title, extra_title','visible, position','version, deleted_at'),R)+tab(300,265,220,'product_options',('product, choice or extra','name, price_cents'),R)+tab(300,385,220,'product_facts',('product, position','label, text'),R)
+ +tab(560,70,220,'cats',('id','name, job, line','breed, age, loves','position','version, deleted_at'),Y)+tab(560,265,220,'cat_notes',('cat, position','text'),Y)+tab(560,385,220,'cat_photos',('cat, position 0 to 2','picture, text'),Y)
+ +tab(840,70,220,'shop (one row)',('season','fee_cents, free_from_cents','two pictures','version'),B)+tab(840,222,220,'page_texts',('key, value',),B)+tab(840,300,220,'opening_hours, story',('position, words',),B)+tab(840,385,220,'images',('id = start of SHA-256','type, bytes'),B)
+ +line('M150 265V216')+line('M410 265V216')+line('M670 265V216')
+ +''.join(line(f'M{x} 427H{x-16}V150H{x-4}') for x in(40,300,560))
+ +line('M780 427H836')+f'<text x="1060" y="484" text-anchor="end" font-size="13" fill="{SOFT}">Dishes, products, cats and shop point here too.</text>'
+ +band(20,520,1060,320,'Members, vouchers and orders','#f7f9f4')
+ +tab(40,570,200,'members',('id','email (one member each)','name','favourite_cat'),G)+tab(310,570,220,'orders',('id, member','request_id (no doubles)','name, address, phone','items − discount + delivery','= total_cents','status, created_at'),R)+tab(600,570,220,'order_items',('order, position','product','name, options, unit_cents','(copied on the day)','quantity 1 to 10'),R)+tab(880,570,180,'vouchers',('code','percent, amount','or delivery','min_cents','starts_on, ends_on'),Y)
+ +tab(600,745,220,'voucher_uses',('one use for each','member and voucher'),Y)
+ +line('M310 630H244')+line('M600 630H534')+line('M600 768H420V736')+line('M820 790H970V716')+line('M600 800H140V696')
+ +band(20,860,1060,180,'Running the shop','#faf7ef')
+ +tab(40,910,200,'admins',('id, name','password_hash'),Y)+tab(310,910,220,'sessions',('token_hash, admin','expires_at'),Y)+tab(600,910,220,'change_log',('admin, at, action','thing, before, after'),Y)+tab(880,910,180,'login_tries',('visitor','tries, until'),Y)
+ +line('M310 950H244')+line('M600 975H565V1005H200V996'))
+# 5. where it would run
+save('deploy',1000,560,'The proposed free setup: Cloudflare serves the files, a small Worker handles changes, and D1 keeps the data. GitHub tests and sends each version.',
+ band(20,20,220,400,'People','#f5f9fc')+band(290,20,690,400,'Cloudflare, free plan','#faf7ef')
+ +box(40,90,180,90,'Visitor',('shop',),B)+box(40,270,180,90,'Owner',('admin, password',),B)
+ +box(320,75,230,110,'Static files',('pages, fonts, two photos','free, no daily limit'),'#fff')+box(320,255,230,130,'Worker',('checks, sign-in, orders','100,000 requests a day','10 ms of work each'),'#fff')
+ +box(700,240,230,160,'D1 database',('23 tables, pictures inside','500 MB','5 million rows read a day','go back up to 7 days'),'#fff')
+ +arrow('M220 125H316','opens',268,115)+arrow('M220 160C275 160 268 285 316 285','menu, order',284,218,a='start')+arrow('M220 330H316','edits',268,350)+arrow('M550 320H696','',0,0,both=True)+f'<text x="623" y="310" text-anchor="middle" font-size="14.5">SQL</text>'
+ +box(40,455,180,75,'GitHub',('code, main branch',),G)+box(320,455,230,75,'GitHub Actions',('all checks, then send',),G)+box(700,455,230,75,'Weekly copy',('a file kept off Cloudflare',),G)
+ +arrow('M220 492H316')+arrow('M435 455V389','if checks pass',447,440,a='start')+arrow('M815 400V451','export',827,440,a='start'))

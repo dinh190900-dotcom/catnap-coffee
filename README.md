@@ -33,6 +33,8 @@ To put it on the internet, run it behind a host that provides HTTPS and set `HTT
 
 ![What is stored](docs/data.svg)
 
+This is what runs today. The next step, a real database and a free place to run it, is designed in [docs/INFRA.md](docs/INFRA.md).
+
 | Request | Who | What it does |
 |---|---|---|
 | `GET /` and `GET /admin` | anyone | The pages, with the saved content inside. The admin needs a sign-in to save. |
@@ -49,7 +51,8 @@ To put it on the internet, run it behind a host that provides HTTPS and set `HTT
 | `server/server.js`, `check.js` | The server, and the rules for what may be saved |
 | `source/page.html`, `admin.html` | Layout, styles and behaviour |
 | `source/build.py`, `seasons.py`, `cats.py` | Drawings and the first content |
-| `docs/` | The diagrams, and the script that draws them |
+| `docs/` | The diagrams, the script that draws them, and the infrastructure review |
+| `db/` | The database design (not used by the server yet), and the code that moves today's content into it |
 | `tests/` | Checks for the server and both pages |
 
 Rebuild with `python3 source/build.py`. It needs only Python.
