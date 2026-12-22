@@ -88,7 +88,7 @@ function basketLine(line) {
       { className: 'line-controls' },
       stepper({
         value: line.quantity,
-        max: basket.MAX_EACH,
+        max: basket.mostFor(line),
         label: [product.name, ...line.options].join(', '),
         onChange: changeQuantity,
       }),
@@ -142,7 +142,7 @@ function renderTotals() {
   byId('delivery-total').textContent = show(total);
   byId('sum-voucher').hidden = !code;
   byId('sum-voucher-code').textContent = code;
-  byId('sum-discount').textContent = discount ? `−${show(discount)}` : 'Free delivery';
+  byId('sum-discount').textContent = VOUCHERS[code]?.freeDelivery ? 'Free delivery' : `−${show(discount)}`;
   byId('free-delivery-hint').textContent =
     delivery && shop.freeFrom ? `Add ${money(shop.freeFrom - items)} more for free delivery.` : '';
 }

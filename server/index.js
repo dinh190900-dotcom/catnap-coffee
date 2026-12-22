@@ -4,21 +4,32 @@
 const http = require('http');
 const { createApi } = require('./api');
 const { createAuth } = require('./auth');
-const { readConfig } = require('./config');
+const { isLocalAddress, readConfig } = require('./config');
 const { openContentStore } = require('./content-store');
 const { HttpError, sendJson } = require('./http');
 const { createPages } = require('./pages');
 const { openUploads } = require('./uploads');
 
+const ONE_YEAR = 31536000;
+
+/** The demo has a public password. A tunnel or proxy to this computer must not open it to others. */
+function refuseOutsiders({ headers }) {
+  if (isLocalAddress(headers.host) && !headers['x-forwarded-for'] && !headers.forwarded) return;
+  throw new HttpError(403, 'This demo only opens on the computer that runs it.');
+}
+
 function createServer(config) {
   const store = openContentStore(config);
   const uploads = openUploads(config.dataFolder);
+  uploads.tidy({ before: store.current(), versions: store.versions() });
   const auth = createAuth(config);
   const handleApi = createApi({ auth, store, uploads });
   const handlePage = createPages({ ...config, store, uploads });
 
   return http.createServer(async (request, response) => {
     try {
+      if (config.https) response.setHeader('Strict-Transport-Security', `max-age=${ONE_YEAR}`);
+      if (config.demo) refuseOutsiders(request);
       const pathname = request.url.split(/[?#]/)[0];
       const handle = pathname.startsWith('/api/') ? handleApi : handlePage;
       await handle(request, response, pathname);

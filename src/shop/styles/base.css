@@ -22,6 +22,10 @@ body {
     system-ui,
     sans-serif;
   overflow-x: clip;
+  overflow-wrap: anywhere; /* a very long word breaks instead of making the page wider */
+}
+input:focus-visible {
+  outline-offset: 1px;
 }
 p {
   text-wrap: pretty;

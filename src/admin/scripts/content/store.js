@@ -26,6 +26,20 @@ export async function saveContent(next) {
   content = hasServer ? await withSignIn(() => callApi('PUT', 'content', next)) : saveInBrowser(next);
 }
 
+/**
+ * Makes one change and saves it. When someone else saved first, the change is made to their version,
+ * so neither piece of work is lost. Only for changes that fit any version, such as Undo.
+ */
+export async function changeLatest(change) {
+  try {
+    await saveContent(change(content));
+  } catch (error) {
+    if (error.status !== 409) throw error;
+    content = await callApi('GET', 'content');
+    await saveContent(change(content));
+  }
+}
+
 /** Puts the demo back to its first content. */
 export function resetDemo() {
   try {

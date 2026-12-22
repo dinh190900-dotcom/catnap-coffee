@@ -32,7 +32,7 @@ Open the shop at `http://localhost:3000` and the admin page at `http://localhost
 
 Both pages have a button that fills the account in.
 
-These accounts are public, so they protect nothing. The server refuses to use the owner's test password when other computers can reach it.
+These accounts are public, so they protect nothing. The server refuses the owner's test password when other computers can reach it, and `npm run demo` answers only to the computer that runs it, even through a tunnel.
 
 ## Run it for real
 
@@ -48,7 +48,7 @@ In Windows PowerShell, use `$env:ADMIN_EMAIL="you@example.com"; $env:ADMIN_PASSW
 | `ADMIN_PASSWORD` | The owner's password, 10 characters or more | A new one is made and shown at each start |
 | `PORT`, `HOST` | Where the server listens | `3000`, only on this computer |
 | `DATA_DIR` | Where the content and pictures are kept | `server/data/` |
-| `HTTPS=1` | Set it when the site has HTTPS, so the sign-in cookie never travels without it | Off |
+| `HTTPS=1` | Set it when the site has HTTPS. The sign-in cookie then never travels without it, and browsers use only HTTPS for a year | Off |
 | `TRUST_PROXY=1` | Set it only behind a host's proxy, so one stranger guessing passwords cannot lock you out | Off |
 
 ## Change it

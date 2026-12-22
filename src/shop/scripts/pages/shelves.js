@@ -45,12 +45,16 @@ const dishItem = (dish, { price = exactMoney(dish.price), rosette = false } = {}
     action: opens({ dish: dish.id }, () => openDish(dish)),
   });
 
-function productItem(product) {
-  const prices = product.choice.items.map(([, price]) => price);
-  const lowest = prices.length ? Math.min(...prices) : product.price;
-  const varies = prices.some((price) => price !== lowest);
+const pricesOf = ({ choice, price }) =>
+  choice.items.length ? choice.items.map(([, optionPrice]) => optionPrice) : [price];
+const lowestPrice = (product) => Math.min(...pricesOf(product));
+
+/** `show` writes the price: all tags on a shelf use the same style. */
+function productItem(product, show) {
+  const lowest = lowestPrice(product);
+  const varies = pricesOf(product).some((price) => price !== lowest);
   return shelfItem(product, productPicture(product), {
-    price: (varies ? 'from ' : '') + money(lowest),
+    price: (varies ? 'from ' : '') + show(lowest),
     action: opens({ product: product.id }, () => openProduct(product)),
   });
 }
@@ -100,7 +104,11 @@ function fillSeason() {
 
 function fillStore() {
   const onHome = products.slice(0, ON_HOME);
-  fillList('store-list', products.map(productItem));
+  const show = products.map(lowestPrice).every(Number.isInteger) ? money : exactMoney;
+  fillList(
+    'store-list',
+    products.map((product) => productItem(product, show)),
+  );
   fillList('home-goods-list', onHome.map(productLink));
   hideWhenEmpty('home-goods-list', '.section', onHome);
   if (!products.length) {

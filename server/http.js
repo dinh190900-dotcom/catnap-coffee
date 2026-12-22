@@ -1,6 +1,10 @@
 // Small helpers for reading requests and sending answers.
 const fs = require('fs');
 const path = require('path');
+const { promisify } = require('util');
+const zlib = require('zlib');
+
+const gzip = promisify(zlib.gzip);
 
 const CONTENT_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -50,6 +54,27 @@ function sendJson(response, status, data, headers = {}) {
   });
 }
 
+const compressed = new Map(); // name -> { version, bytes }: the last version of each text
+
+/** Sends a text, compressed when the browser can read that. `version` changes when the text does. */
+async function sendText(request, response, { name, version, body }, headers) {
+  const all = { ...headers, Vary: 'Accept-Encoding' };
+  if (!/\bgzip\b/.test(request.headers['accept-encoding'] || '')) {
+    send(response, 200, body, all);
+    return;
+  }
+  if (compressed.get(name)?.version !== version) {
+    compressed.set(name, { version, bytes: await gzip(body) });
+  }
+  send(response, 200, compressed.get(name).bytes, { ...all, 'Content-Encoding': 'gzip' });
+}
+
+/** True when the browser has this version. Proxies may put W/ in front of a tag, so leave that out. */
+const alreadyHas = (request, etag) =>
+  String(request.headers['if-none-match'] || '')
+    .split(',')
+    .some((tag) => tag.trim().replace(/^W\//, '') === etag.replace(/^W\//, ''));
+
 /** Sends a file, or only "not changed" when the browser already has this version. */
 async function sendFile(request, response, file, cacheControl) {
   let details;
@@ -60,14 +85,20 @@ async function sendFile(request, response, file, cacheControl) {
   }
   if (!details.isFile()) throw new HttpError(404, 'Not found.');
 
-  const etag = `"${details.size}-${Math.floor(details.mtimeMs)}"`;
+  const etag = `W/"${details.size}-${Math.floor(details.mtimeMs)}"`;
   const headers = { 'Cache-Control': cacheControl, ETag: etag };
-  if (request.headers['if-none-match'] === etag) {
+  if (alreadyHas(request, etag)) {
     send(response, 304, undefined, headers);
     return;
   }
   const type = CONTENT_TYPES[path.extname(file)] || 'application/octet-stream';
-  send(response, 200, await fs.promises.readFile(file), { ...headers, 'Content-Type': type });
+  const body = await fs.promises.readFile(file);
+  if (type.startsWith('text/')) {
+    const text = { name: file, version: etag, body };
+    await sendText(request, response, text, { ...headers, 'Content-Type': type });
+  } else {
+    send(response, 200, body, { ...headers, 'Content-Type': type });
+  }
 }
 
 /** Reads the whole body. Reads to the end even when it is too big, so the answer can be sent. */
@@ -88,4 +119,4 @@ function readBody(request, maxBytes) {
   });
 }
 
-module.exports = { HttpError, send, sendJson, sendFile, readBody, CONTENT_TYPES };
+module.exports = { HttpError, sendJson, sendText, sendFile, readBody, CONTENT_TYPES };

@@ -28,7 +28,7 @@ export function goTo(page) {
 
 function showPage({ moveFocus = true } = {}) {
   const requested = window.location.hash.slice(1);
-  const page = TITLES[requested] ? requested : 'home';
+  const page = Object.hasOwn(TITLES, requested) ? requested : 'home';
   if (page !== currentPage) {
     closeAllWindows();
     scrollPositions[currentPage] = scrollPosition;

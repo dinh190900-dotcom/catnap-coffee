@@ -7,6 +7,7 @@ h2,
   text-wrap: balance;
 }
 .site-header {
+  overflow-wrap: normal;
   position: absolute;
   inset: 0 0 auto;
   padding: 22px 0;
@@ -89,6 +90,7 @@ nav a[aria-current] {
 }
 @media (max-width: 599px) {
   .account-button {
+    flex: none;
     padding: 0 7px;
     width: 44px;
     justify-content: center;

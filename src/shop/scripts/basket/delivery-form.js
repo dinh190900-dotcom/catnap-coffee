@@ -7,9 +7,11 @@ import { renderBasket, showBasket } from './basket-window.js';
 
 const PHONE_CHARACTERS = /^[+(\d][\d\s().-]*$/;
 
+const TWO_LETTERS = /\p{L}{2}/u; // of any language, such as Lê Lợi
+
 function addressProblem(address) {
   if (!address) return 'Tell us where to bring it.';
-  const complete = /\d/.test(address) && /[a-z]{2}/i.test(address);
+  const complete = /\d/.test(address) && TWO_LETTERS.test(address.normalize('NFC'));
   return complete ? '' : 'Add the house number and the street.';
 }
 

@@ -5,7 +5,12 @@ import { copy } from '../values.js';
 
 const MOST_LOVED = 3;
 
-/** An id from the name, such as "honey-toast" or "honey-toast-2". */
+const randomEnd = () => Math.random().toString(36).slice(2, 6).padEnd(4, '0');
+
+/**
+ * An id from the name, such as "honey-toast-k3x9". The end is by chance, so that a new item never
+ * takes the place of a deleted one that a customer still has in the basket.
+ */
 function newId(name, items) {
   const letters = name
     .toLowerCase()
@@ -13,10 +18,10 @@ function newId(name, items) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^[^a-z]+|-+$/g, '')
     .slice(0, 30);
-  let base = letters || 'item';
-  if (base in {}) base = `item-${base}`; // such as "constructor"
-  let id = base;
-  for (let number = 2; items.some((item) => item.id === id); number += 1) id = `${base}-${number}`;
+  const base = letters || 'item';
+  let id;
+  do id = `${base}-${randomEnd()}`;
+  while (items.some((item) => item.id === id));
   return id;
 }
 

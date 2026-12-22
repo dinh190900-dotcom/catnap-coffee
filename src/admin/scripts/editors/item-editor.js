@@ -2,7 +2,7 @@
 import { byId } from '../../../shared/dom.js';
 import { isSaving, whileSaving } from '../busy.js';
 import { KINDS, SEASON_SECTIONS } from '../content/kinds.js';
-import { getContent, saveContent } from '../content/store.js';
+import { changeLatest, getContent, saveContent } from '../content/store.js';
 import { isUploading } from '../content/upload.js';
 import { dropEmptyRows, findProblems, markProblems, problemText } from '../form/checks.js';
 import { buildForm } from '../form/form.js';
@@ -167,7 +167,7 @@ async function deleteItem() {
   if (!(await trySaving(withoutItem(getContent(), tab, id)))) return;
   closeEditor();
   showNotice(`${item.name} is deleted`, {
-    undo: () => saveContent(withItemAt(getContent(), tab, item, index)),
+    undo: () => changeLatest((latest) => withItemAt(latest, tab, item, index)),
     afterUndo: renderList,
   });
   focusUndo();

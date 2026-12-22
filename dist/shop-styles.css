@@ -48,6 +48,10 @@ body {
     system-ui,
     sans-serif;
   overflow-x: clip;
+  overflow-wrap: anywhere;
+}
+input:focus-visible {
+  outline-offset: 1px;
 }
 p {
   text-wrap: pretty;
@@ -151,6 +155,7 @@ h2,
   text-wrap: balance;
 }
 .site-header {
+  overflow-wrap: normal;
   position: absolute;
   inset: 0 0 auto;
   padding: 22px 0;
@@ -233,6 +238,7 @@ nav a[aria-current] {
 }
 @media (max-width: 599px) {
   .account-button {
+    flex: none;
     padding: 0 7px;
     width: 44px;
     justify-content: center;
@@ -351,6 +357,7 @@ nav a[aria-current] {
   margin-top: 10px;
 }
 .error {
+  margin-top: 6px;
   color: #a8322f;
   font-size: 14.5px;
 }
@@ -705,13 +712,19 @@ dialog::backdrop {
 
 /* src/shop/styles/home.css */
 .hero {
+  --height: clamp(560px, 100svh, 1100px);
   position: relative;
-  height: 100svh;
-  min-height: 560px;
-  max-height: 1100px;
+  min-height: var(--height);
   overflow: hidden;
-  container-type: size;
   background: #e9e6dc;
+}
+.hero .site-header {
+  z-index: 1;
+}
+.hero-picture {
+  position: absolute;
+  inset: 0;
+  container-type: size;
 }
 .hero-frame {
   position: absolute;
@@ -797,12 +810,16 @@ dialog::backdrop {
     linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 16%);
 }
 .hero-text {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: minmax(6em, 1fr) auto 1fr;
+  min-height: var(--height);
   padding-bottom: 20svh;
   pointer-events: none;
+}
+.hero-text > div {
+  grid-row: 2;
 }
 .hero-text > div > * {
   max-width: 8.6em;
@@ -890,15 +907,24 @@ dialog::backdrop {
 }
 @media (max-width: 860px) {
   .hero-fade {
+    display: none;
+  }
+  .hero-text {
+    display: block;
+    min-height: 0;
+    padding: 5.6em 0 0;
+  }
+  .hero-text::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: max(0.6 * var(--height), 100% + 24svh);
     background:
       linear-gradient(
         rgba(255, 255, 255, 0.96),
-        rgba(255, 255, 255, 0.88) 34%,
-        rgba(255, 255, 255, 0) 60%);
-  }
-  .hero-text {
-    align-items: flex-start;
-    padding: 92px 0 0;
+        rgba(255, 255, 255, 0.88) calc(100% - 26svh),
+        rgba(255, 255, 255, 0));
   }
   .hero-text p {
     font-size: 16.5px;
@@ -1910,20 +1936,25 @@ h2,
 
 /* src/shop/styles/basket.css */
 #basket {
+  flex-direction: column;
   width: min(440px, 100%);
   height: 100dvh;
   max-height: none;
   margin: 0 0 0 auto;
   border-radius: 28px 0 0 28px;
 }
+.basket-head {
+  flex: none;
+  padding: 30px 28px 0;
+}
 .basket-inner {
   flex: 1;
-  min-width: 0;
+  min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
-  padding: 30px 28px max(28px, env(safe-area-inset-bottom));
+  padding: 0 28px max(28px, env(safe-area-inset-bottom));
 }
-.basket-inner h2 {
+.basket-head h2 {
   font-size: 38px;
   padding-right: 44px;
 }
@@ -1934,7 +1965,7 @@ h2,
 }
 #basket-lines li {
   display: grid;
-  grid-template-columns: 74px 1fr auto;
+  grid-template-columns: 74px minmax(0, 1fr) auto;
   gap: 4px 14px;
   padding: 16px 0;
   border-top: 1px solid var(--line);
@@ -2186,7 +2217,7 @@ h2,
   margin: 12px 0 4px;
 }
 @media (max-width: 349px) {
-  .basket-inner h2 {
+  .basket-head h2 {
     font-size: 30px;
   }
 }
@@ -2230,8 +2261,11 @@ h2,
     margin: 0 0 0 auto;
     border-radius: 0;
   }
+  .basket-head {
+    padding: 22px 20px 0;
+  }
   .basket-inner {
-    padding: 22px 20px 28px;
+    padding: 0 20px 28px;
   }
 }
 @media (max-width: 599px) {

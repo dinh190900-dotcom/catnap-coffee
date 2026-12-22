@@ -1,18 +1,23 @@
 #basket {
+  flex-direction: column;
   width: min(440px, 100%);
   height: 100dvh;
   max-height: none;
   margin: 0 0 0 auto;
   border-radius: 28px 0 0 28px;
 }
+.basket-head {
+  flex: none;
+  padding: 30px 28px 0;
+}
 .basket-inner {
   flex: 1;
-  min-width: 0;
+  min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
-  padding: 30px 28px max(28px, env(safe-area-inset-bottom));
+  padding: 0 28px max(28px, env(safe-area-inset-bottom));
 }
-.basket-inner h2 {
+.basket-head h2 {
   font-size: 38px;
   padding-right: 44px;
 }
@@ -23,7 +28,7 @@
 }
 #basket-lines li {
   display: grid;
-  grid-template-columns: 74px 1fr auto;
+  grid-template-columns: 74px minmax(0, 1fr) auto;
   gap: 4px 14px;
   padding: 16px 0;
   border-top: 1px solid var(--line);
@@ -277,7 +282,7 @@
   margin: 12px 0 4px;
 }
 @media (max-width: 349px) {
-  .basket-inner h2 {
+  .basket-head h2 {
     font-size: 30px;
   }
 }
@@ -323,8 +328,11 @@
     margin: 0 0 0 auto;
     border-radius: 0;
   }
+  .basket-head {
+    padding: 22px 20px 0;
+  }
   .basket-inner {
-    padding: 22px 20px 28px;
+    padding: 0 20px 28px;
   }
 }
 @media (max-width: 599px) {

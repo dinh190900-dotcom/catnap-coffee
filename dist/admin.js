@@ -14,8 +14,31 @@
     return element2;
   }
 
+  // src/shared/preview.js
+  var PREVIEW_PREFIX = "catnap-preview:";
+  function openedByOurAdmin() {
+    if (window.parent === window) return false;
+    if (window.location.protocol === "file:") return true;
+    try {
+      return window.parent.location.origin === window.location.origin;
+    } catch {
+      return false;
+    }
+  }
+  function readPreview() {
+    if (!window.name.startsWith(PREVIEW_PREFIX) || !openedByOurAdmin()) return null;
+    try {
+      return JSON.parse(window.name.slice(PREVIEW_PREFIX.length));
+    } catch {
+      return null;
+    }
+  }
+  var previewContent = readPreview();
+
   // src/shared/storage.js
+  var previewMemory = /* @__PURE__ */ new Map();
   function readStored(key) {
+    if (previewContent) return previewMemory.get(key) ?? null;
     try {
       return JSON.parse(localStorage.getItem(key));
     } catch {
@@ -25,7 +48,6 @@
 
   // src/shared/content.js
   var DEMO_CONTENT_KEY = "catnap-content";
-  var PREVIEW_PREFIX = "catnap-preview:";
   var element = byId("content");
   var hasServer = element.dataset.source === "server";
   var allowsTestAccounts = !hasServer || element.dataset.testAccounts === "true";
@@ -174,6 +196,15 @@
   }
   async function saveContent(next) {
     content = hasServer ? await withSignIn(() => callApi("PUT", "content", next)) : saveInBrowser(next);
+  }
+  async function changeLatest(change) {
+    try {
+      await saveContent(change(content));
+    } catch (error3) {
+      if (error3.status !== 409) throw error3;
+      content = await callApi("GET", "content");
+      await saveContent(change(content));
+    }
   }
   function resetDemo() {
     try {
@@ -894,12 +925,14 @@
 
   // src/admin/scripts/editors/item-changes.js
   var MOST_LOVED = 3;
+  var randomEnd = () => Math.random().toString(36).slice(2, 6).padEnd(4, "0");
   function newId(name, items) {
     const letters = name.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^[^a-z]+|-+$/g, "").slice(0, 30);
-    let base = letters || "item";
-    if (base in {}) base = `item-${base}`;
-    let id = base;
-    for (let number = 2; items.some((item) => item.id === id); number += 1) id = `${base}-${number}`;
+    const base = letters || "item";
+    let id;
+    do
+      id = `${base}-${randomEnd()}`;
+    while (items.some((item) => item.id === id));
     return id;
   }
   function withRealPrice(item) {
@@ -1452,7 +1485,7 @@
     if (!await trySaving(withoutItem(getContent(), tab2, id))) return;
     closeEditor();
     showNotice(`${item.name} is deleted`, {
-      undo: () => saveContent(withItemAt(getContent(), tab2, item, index)),
+      undo: () => changeLatest((latest) => withItemAt(latest, tab2, item, index)),
       afterUndo: renderList
     });
     focusUndo();

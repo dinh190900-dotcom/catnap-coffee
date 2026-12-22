@@ -25,8 +25,31 @@
   var exactMoney = (amount) => "$" + amount.toFixed(2);
   var roundToCents = (amount) => Math.round(amount * 100) / 100;
 
+  // src/shared/preview.js
+  var PREVIEW_PREFIX = "catnap-preview:";
+  function openedByOurAdmin() {
+    if (window.parent === window) return false;
+    if (window.location.protocol === "file:") return true;
+    try {
+      return window.parent.location.origin === window.location.origin;
+    } catch {
+      return false;
+    }
+  }
+  function readPreview() {
+    if (!window.name.startsWith(PREVIEW_PREFIX) || !openedByOurAdmin()) return null;
+    try {
+      return JSON.parse(window.name.slice(PREVIEW_PREFIX.length));
+    } catch {
+      return null;
+    }
+  }
+  var previewContent = readPreview();
+
   // src/shared/storage.js
+  var previewMemory = /* @__PURE__ */ new Map();
   function readStored(key) {
+    if (previewContent) return previewMemory.get(key) ?? null;
     try {
       return JSON.parse(localStorage.getItem(key));
     } catch {
@@ -34,6 +57,10 @@
     }
   }
   function store(key, value) {
+    if (previewContent) {
+      previewMemory.set(key, structuredClone(value));
+      return true;
+    }
     try {
       localStorage.setItem(key, JSON.stringify(value));
       return true;
@@ -44,7 +71,6 @@
 
   // src/shared/content.js
   var DEMO_CONTENT_KEY = "catnap-content";
-  var PREVIEW_PREFIX = "catnap-preview:";
   var element = byId("content");
   var hasServer = element.dataset.source === "server";
   var allowsTestAccounts = !hasServer || element.dataset.testAccounts === "true";
@@ -56,15 +82,7 @@
   }
 
   // src/shop/scripts/content.js
-  function readPreview() {
-    if (window.parent === window || !window.name.startsWith(PREVIEW_PREFIX)) return null;
-    try {
-      return JSON.parse(window.name.slice(PREVIEW_PREFIX.length));
-    } catch {
-      return null;
-    }
-  }
-  var content = readPreview() || !hasServer && readDemoContent() || pageContent;
+  var content = previewContent || !hasServer && readDemoContent() || pageContent;
   var shop = content.shop;
   var dishes = content.menu.filter((dish) => dish.show);
   var products = content.goods.filter((product) => product.show);
@@ -96,22 +114,24 @@
   // src/shop/scripts/members/members.js
   var MEMBERS_KEY = "catnap-members-v2";
   var TEST_MEMBER = test_accounts_default.member;
-  var state = readState();
+  var isCard = (card) => Boolean(card) && typeof card.name === "string" && Array.isArray(card.usedVouchers);
   function readState() {
     const saved = readStored(MEMBERS_KEY);
-    const next = saved?.cards ? saved : { cards: {}, signedIn: null };
+    const cards = Object.entries(saved?.cards || {}).filter(([, card]) => isCard(card));
+    const next = { cards: Object.fromEntries(cards), signedIn: saved?.signedIn };
     next.cards[TEST_MEMBER.email] ||= {
       name: TEST_MEMBER.name,
       favouriteCat: TEST_MEMBER.favouriteCat,
       usedVouchers: []
     };
-    if (!next.cards[next.signedIn]) next.signedIn = null;
+    if (!Object.hasOwn(next.cards, next.signedIn)) next.signedIn = null;
     return next;
   }
+  var state = readState();
   var save = () => store(MEMBERS_KEY, state);
   var reloadMembers = () => state = readState();
   var tidyEmail = (email) => email.trim().toLowerCase();
-  var isMember = (email) => Boolean(state.cards[email]);
+  var isMember = (email) => Object.hasOwn(state.cards, email);
   var signedInEmail = () => state.signedIn;
   var currentMember = () => state.cards[state.signedIn];
   function signIn(email) {
@@ -220,6 +240,7 @@
     }
     window.addEventListener("popstate", afterHistoryStep);
     for (const dialog3 of selectAll("dialog")) dialog3.addEventListener("close", removeWindowStep);
+    window.addEventListener("load", () => setTimeout(removeWindowStep));
   }
 
   // src/shop/scripts/pages/patterns.js
@@ -308,7 +329,7 @@
   }
   function showPage({ moveFocus = true } = {}) {
     const requested = window.location.hash.slice(1);
-    const page = TITLES[requested] ? requested : "home";
+    const page = Object.hasOwn(TITLES, requested) ? requested : "home";
     if (page !== currentPage) {
       closeAllWindows();
       scrollPositions[currentPage] = scrollPosition;
@@ -341,7 +362,7 @@
   }
 
   // src/shop/scripts/validation.js
-  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/;
   var emailProblem = (email) => EMAIL.test(email) ? "" : "Check the email. It should look like name@example.com.";
   function setError(fieldId, ...message) {
     const text = message.filter(Boolean);
@@ -490,25 +511,45 @@
   var MAX_EACH = 10;
   var basket = { lines: [], voucher: "" };
   var notice = "";
-  function isStillSold({ productId, options, quantity } = {}) {
+  var priceNow = ({ productId, options }) => unitPrice(findProduct(productId), options);
+  function isStillSold(line) {
+    const { productId, options, quantity } = line || {};
     const product = findProduct(productId);
     if (!product || !(quantity > 0 && quantity <= MAX_EACH) || !Array.isArray(options)) return false;
     const groups = optionGroups(product);
     return options.length === groups.length && groups.every((group, i) => group.names.includes(options[i]));
   }
-  function reloadBasket() {
+  function updatePrices(lines2) {
+    const changed = /* @__PURE__ */ new Set();
+    for (const line of lines2) {
+      const price = priceNow(line);
+      if (line.price !== void 0 && line.price !== price) {
+        const name = [findProduct(line.productId).name, line.options[0]].filter(Boolean).join(", ");
+        changed.add(`${name} is now ${money(price)}.`);
+      }
+      line.price = price;
+    }
+    return changed.size ? `A price has changed. ${[...changed].join(" ")}` : "";
+  }
+  function reloadBasket({ fromOtherTab = false } = {}) {
     const saved = readStored(BASKET_KEY);
     const savedLines = Array.isArray(saved?.lines) ? saved.lines : [];
-    basket = { lines: savedLines.filter(isStillSold), voucher: String(saved?.voucher || "") };
-    if (basket.lines.length < savedLines.length) {
-      notice = "We took out something that we no longer sell that way.";
-    }
+    basket = {
+      lines: savedLines.filter(isStillSold),
+      voucher: Object.hasOwn(VOUCHERS, saved?.voucher) ? saved.voucher : ""
+    };
+    const priceNotice = updatePrices(basket.lines);
+    const notices = [
+      basket.lines.length < savedLines.length && "We took out something that we no longer sell that way.",
+      !fromOtherTab && priceNotice
+    ].filter(Boolean);
+    if (notices.length) notice = notices.join(" ");
   }
   var saveBasket = () => store(BASKET_KEY, basket);
   var lines = () => basket.lines;
   var voucher = () => basket.voucher;
   var itemCount = () => basket.lines.reduce((count, line) => count + line.quantity, 0);
-  var lineTotal = (line) => line.quantity * unitPrice(findProduct(line.productId), line.options);
+  var lineTotal = (line) => line.quantity * priceNow(line);
   var currentNotice = () => notice;
   var setNotice = (text) => notice = text;
   function totals() {
@@ -518,13 +559,19 @@
     const delivery = used?.freeDelivery ? 0 : deliveryFee(items);
     return { items, discount, delivery, total: roundToCents(items + delivery - discount) };
   }
+  var countOf = (productId) => basket.lines.filter((line) => line.productId === productId).reduce((count, line) => count + line.quantity, 0);
+  var mostFor = (line) => Math.max(line.quantity, MAX_EACH - countOf(line.productId) + line.quantity);
   function addToBasket(productId, options, quantity) {
+    const alreadyThere = countOf(productId);
+    if (alreadyThere + quantity > MAX_EACH) return alreadyThere;
     const same = basket.lines.find(
       (line) => line.productId === productId && line.options.join() === options.join()
     );
-    if (same && same.quantity + quantity > MAX_EACH) return same.quantity;
     if (same) same.quantity += quantity;
-    else basket.lines.push({ productId, options: [...options], quantity });
+    else {
+      const line = { productId, options: [...options], quantity };
+      basket.lines.push({ ...line, price: priceNow(line) });
+    }
     saveBasket();
     return 0;
   }
@@ -571,9 +618,10 @@
 
   // src/shop/scripts/basket/delivery-form.js
   var PHONE_CHARACTERS = /^[+(\d][\d\s().-]*$/;
+  var TWO_LETTERS = /\p{L}{2}/u;
   function addressProblem(address) {
     if (!address) return "Tell us where to bring it.";
-    const complete = /\d/.test(address) && /[a-z]{2}/i.test(address);
+    const complete = /\d/.test(address) && TWO_LETTERS.test(address.normalize("NFC"));
     return complete ? "" : "Add the house number and the street.";
   }
   function phoneProblem(phone) {
@@ -818,12 +866,13 @@
     rosette,
     action: opens({ dish: dish.id }, () => openDish(dish))
   });
-  function productItem(product) {
-    const prices = product.choice.items.map(([, price]) => price);
-    const lowest = prices.length ? Math.min(...prices) : product.price;
-    const varies = prices.some((price) => price !== lowest);
+  var pricesOf = ({ choice, price }) => choice.items.length ? choice.items.map(([, optionPrice]) => optionPrice) : [price];
+  var lowestPrice = (product) => Math.min(...pricesOf(product));
+  function productItem(product, show) {
+    const lowest = lowestPrice(product);
+    const varies = pricesOf(product).some((price) => price !== lowest);
     return shelfItem(product, productPicture(product), {
-      price: (varies ? "from " : "") + money(lowest),
+      price: (varies ? "from " : "") + show(lowest),
       action: opens({ product: product.id }, () => openProduct(product))
     });
   }
@@ -867,7 +916,11 @@
   }
   function fillStore() {
     const onHome = products.slice(0, ON_HOME);
-    fillList("store-list", products.map(productItem));
+    const show = products.map(lowestPrice).every(Number.isInteger) ? money : exactMoney;
+    fillList(
+      "store-list",
+      products.map((product) => productItem(product, show))
+    );
     fillList("home-goods-list", onHome.map(productLink));
     hideWhenEmpty("home-goods-list", ".section", onHome);
     if (!products.length) {
@@ -1115,7 +1168,7 @@
         { className: "line-controls" },
         stepper({
           value: line.quantity,
-          max: MAX_EACH,
+          max: mostFor(line),
           label: [product.name, ...line.options].join(", "),
           onChange: changeQuantity
         }),
@@ -1164,7 +1217,7 @@
     byId("delivery-total").textContent = show(total);
     byId("sum-voucher").hidden = !code;
     byId("sum-voucher-code").textContent = code;
-    byId("sum-discount").textContent = discount ? `−${show(discount)}` : "Free delivery";
+    byId("sum-discount").textContent = VOUCHERS[code]?.freeDelivery ? "Free delivery" : `−${show(discount)}`;
     byId("free-delivery-hint").textContent = delivery && shop.freeFrom ? `Add ${money(shop.freeFrom - items)} more for free delivery.` : "";
   }
   function renderVouchers() {
@@ -1267,7 +1320,7 @@
       if (!clearedAll && key !== BASKET_KEY && key !== MEMBERS_KEY) return;
       const previous = signedInEmail();
       reloadMembers();
-      reloadBasket();
+      reloadBasket({ fromOtherTab: true });
       renderMember();
       refreshFromOtherTab();
       if (signedInEmail() !== previous) closeAccount();

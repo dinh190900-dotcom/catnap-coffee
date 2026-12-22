@@ -1,7 +1,7 @@
 // Shows what is wrong beside each field. The error of field "x" is in the element "x-error".
 import { byId } from '../../shared/dom.js';
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/;
 
 export const emailProblem = (email) =>
   EMAIL.test(email) ? '' : 'Check the email. It should look like name@example.com.';

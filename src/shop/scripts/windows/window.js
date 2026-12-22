@@ -63,4 +63,6 @@ export function startWindows() {
   }
   window.addEventListener('popstate', afterHistoryStep);
   for (const dialog of selectAll('dialog')) dialog.addEventListener('close', removeWindowStep);
+  // After a reload, the window is closed but its step is still there. Take it away once the page is ready.
+  window.addEventListener('load', () => setTimeout(removeWindowStep));
 }

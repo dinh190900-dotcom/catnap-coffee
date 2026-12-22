@@ -50,15 +50,20 @@ function openContentStore({ dataFolder, firstContentFile }) {
     content = recover();
     write(content);
   }
+  let previous = readFile(previousFile);
 
   return {
     current: () => content,
+
+    /** The content in use, and the version kept beside it. */
+    versions: () => [content, previous].filter(Boolean),
 
     /** Saves checked content. Returns null when someone else saved after this copy was read. */
     save(checked, basedOnRev) {
       if (basedOnRev !== content.rev) return null;
       const next = { ...checked, rev: content.rev + 1 };
       write(next);
+      previous = content;
       content = next;
       return content;
     },

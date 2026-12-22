@@ -3,7 +3,7 @@ const { HttpError, readBody, sendJson } = require('./http');
 const { checkContent } = require('./validate');
 
 const MAX_SIGN_IN = 2_000;
-const MAX_CONTENT = 2_000_000;
+const MAX_CONTENT = 4_000_000; // every text at its longest, in letters of three bytes such as ế
 const MAX_PICTURE = 4_000_000;
 
 function createApi({ auth, store, uploads }) {
@@ -33,8 +33,10 @@ function createApi({ auth, store, uploads }) {
     } catch {
       throw new HttpError(400, 'The content could not be read.');
     }
+    const before = store.current();
     const saved = store.save(checkContent(sent), sent.rev);
     if (!saved) throw new HttpError(409, 'Someone saved another change first. Reload the page to see it.');
+    uploads.tidy({ before, versions: store.versions() });
     sendJson(response, 200, saved);
   }
 

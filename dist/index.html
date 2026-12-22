@@ -13,34 +13,36 @@
   <body>
     <div class="view" data-view="home">
   <header class="hero" id="hero">
-    <div class="hero-frame">
-      <img
-        id="hero-photo"
-        src="assets/images/cafe.webp"
-        alt="A sunny café with wooden tables, bookshelves and plants. A ginger cat sleeps on the table, a tabby on the window sill and a calico on a chair."
-      />
-      <img
-        class="breathing-cat"
-        src="assets/images/cafe.webp"
-        alt=""
-        style="--r: 6.5% 7%; --c: 45.5% 75%; --o: 46% 81%; --t: 2.3s"
-      />
-      <img
-        class="breathing-cat"
-        src="assets/images/cafe.webp"
-        alt=""
-        style="--r: 3.4% 4%; --c: 41.8% 65.5%; --o: 41.5% 69%; --t: 1.9s"
-      />
-      <img
-        class="breathing-cat"
-        src="assets/images/cafe.webp"
-        alt=""
-        style="--r: 4% 5%; --c: 57% 88.5%; --o: 57% 93%; --t: 2.1s"
-      />
-      <svg class="steam" viewBox="0 0 60 80" aria-hidden="true">
-        <path d="M22 74c-12-14 12-22 0-38s8-20 2-30" />
-        <path d="M40 76c-12-14 12-22 0-38s8-20 2-30" />
-      </svg>
+    <div class="hero-picture">
+      <div class="hero-frame">
+        <img
+          id="hero-photo"
+          src="assets/images/cafe.webp"
+          alt="A sunny café with wooden tables, bookshelves and plants. A ginger cat sleeps on the table, a tabby on the window sill and a calico on a chair."
+        />
+        <img
+          class="breathing-cat"
+          src="assets/images/cafe.webp"
+          alt=""
+          style="--r: 6.5% 7%; --c: 45.5% 75%; --o: 46% 81%; --t: 2.3s"
+        />
+        <img
+          class="breathing-cat"
+          src="assets/images/cafe.webp"
+          alt=""
+          style="--r: 3.4% 4%; --c: 41.8% 65.5%; --o: 41.5% 69%; --t: 1.9s"
+        />
+        <img
+          class="breathing-cat"
+          src="assets/images/cafe.webp"
+          alt=""
+          style="--r: 4% 5%; --c: 57% 88.5%; --o: 57% 93%; --t: 2.1s"
+        />
+        <svg class="steam" viewBox="0 0 60 80" aria-hidden="true">
+          <path d="M22 74c-12-14 12-22 0-38s8-20 2-30" />
+          <path d="M40 76c-12-14 12-22 0-38s8-20 2-30" />
+        </svg>
+      </div>
     </div>
     <div class="hero-fade"></div>
     <div class="site-header"><div class="wrap">
@@ -303,9 +305,11 @@
       <span id="basket-count" hidden></span>
     </button>
     <dialog id="basket" aria-labelledby="basket-title">
-  <div class="basket-inner">
+  <div class="basket-head">
     <h2 id="basket-title">Your basket</h2>
     <button class="text-button clear" id="basket-clear" type="button">Clear all</button>
+  </div>
+  <div class="basket-inner">
     <p id="basket-notice" role="status" hidden></p>
     <div id="basket-empty">
       <div class="empty-bed">

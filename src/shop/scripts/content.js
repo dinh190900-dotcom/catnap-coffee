@@ -1,16 +1,8 @@
 // What the shop shows, and a few questions about it that several parts ask.
-import { hasServer, pageContent, PREVIEW_PREFIX, readDemoContent } from '../../shared/content.js';
+import { hasServer, pageContent, readDemoContent } from '../../shared/content.js';
+import { previewContent } from '../../shared/preview.js';
 
-function readPreview() {
-  if (window.parent === window || !window.name.startsWith(PREVIEW_PREFIX)) return null;
-  try {
-    return JSON.parse(window.name.slice(PREVIEW_PREFIX.length));
-  } catch {
-    return null;
-  }
-}
-
-const content = readPreview() || (!hasServer && readDemoContent()) || pageContent;
+const content = previewContent || (!hasServer && readDemoContent()) || pageContent;
 
 export const shop = content.shop;
 export const dishes = content.menu.filter((dish) => dish.show);

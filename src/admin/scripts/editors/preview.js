@@ -1,6 +1,6 @@
 // Shows the real shop in a frame, with the draft in place of the saved content.
-import { PREVIEW_PREFIX } from '../../../shared/content.js';
 import { byId, create } from '../../../shared/dom.js';
+import { PREVIEW_PREFIX } from '../../../shared/preview.js';
 
 const SHOP_PAGE = 'index.html';
 

@@ -11,7 +11,7 @@ export function followOtherTabs() {
     if (!clearedAll && key !== BASKET_KEY && key !== MEMBERS_KEY) return;
     const previous = signedInEmail();
     reloadMembers();
-    reloadBasket();
+    reloadBasket({ fromOtherTab: true });
     renderMember();
     refreshFromOtherTab();
     if (signedInEmail() !== previous) closeAccount();

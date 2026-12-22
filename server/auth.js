@@ -19,9 +19,28 @@ const lastValue = (header) =>
     .pop()
     .trim();
 
+/**
+ * One home or company often owns a whole IPv6 network, with a new address for each try.
+ * So count by network, the first four groups. An IPv4 address stays as it is.
+ */
+function networkOf(address) {
+  const ipv4 = /(?:^|:)(\d+\.\d+\.\d+\.\d+)$/.exec(address)?.[1];
+  if (ipv4 || !address.includes(':')) return ipv4 || address;
+  const [start, end] = address
+    .toLowerCase()
+    .split('::')
+    .map((part) => part.split(':').filter(Boolean));
+  const missing = end ? 8 - start.length - end.length : 0;
+  const groups = [...start, ...Array(Math.max(0, missing)).fill('0'), ...(end || [])];
+  return groups
+    .slice(0, 4)
+    .map((group) => group.replace(/^0+(?=.)/, ''))
+    .join(':');
+}
+
 function createAuth({ admin, trustProxy, https }) {
   const sessions = new Map(); // token -> when it ends
-  const tries = new Map(); // address -> { count, until }
+  const tries = new Map(); // network -> { count, until }
 
   const forgetOld = () => {
     const now = Date.now();
@@ -35,17 +54,19 @@ function createAuth({ admin, trustProxy, https }) {
     `catnap=${token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${seconds}${https ? '; Secure' : ''}`;
 
   // Behind a proxy, every visitor seems to come from the proxy, so read what it adds.
-  const addressOf = (request) =>
-    (trustProxy && lastValue(request.headers['x-forwarded-for'])) || request.socket.remoteAddress;
+  const visitorOf = (request) =>
+    networkOf(
+      (trustProxy && lastValue(request.headers['x-forwarded-for'])) || request.socket.remoteAddress || '',
+    );
   const hostOf = (request) =>
     (trustProxy && lastValue(request.headers['x-forwarded-host']).replace(/:(443|80)$/, '')) ||
     request.headers.host;
 
   function countTry(request) {
-    const address = addressOf(request);
-    const count = tries.get(address)?.count || 0;
+    const visitor = visitorOf(request);
+    const count = tries.get(visitor)?.count || 0;
     if (count >= MAX_TRIES) throw new HttpError(429, 'Too many tries. Wait a minute, then try again.');
-    tries.set(address, { count: count + 1, until: Date.now() + TRY_AGAIN_AFTER });
+    tries.set(visitor, { count: count + 1, until: Date.now() + TRY_AGAIN_AFTER });
   }
 
   return {
@@ -62,7 +83,8 @@ function createAuth({ admin, trustProxy, https }) {
       } catch {
         // No origin, or a broken one: refused below.
       }
-      if (origin !== hostOf(request)) throw new HttpError(403, 'This request came from another site.');
+      if (!origin || origin !== hostOf(request))
+        throw new HttpError(403, 'This request came from another site.');
     },
 
     /** Call before reading the password, so that slow requests count too. */
@@ -79,7 +101,7 @@ function createAuth({ admin, trustProxy, https }) {
       if (!given || !rightEmail || !rightPassword) {
         throw new HttpError(401, 'That email or password is not right.');
       }
-      tries.delete(addressOf(request));
+      tries.delete(visitorOf(request));
       const token = crypto.randomBytes(32).toString('hex');
       sessions.set(token, Date.now() + SESSION_HOURS * 60 * 60 * 1000);
       return cookie(token, SESSION_HOURS * 60 * 60);

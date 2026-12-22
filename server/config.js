@@ -7,6 +7,14 @@ const ROOT = path.join(__dirname, '..');
 const MIN_PASSWORD_LENGTH = 10;
 const LOCAL_HOSTS = ['127.0.0.1', '::1', 'localhost'];
 
+/** True when a visitor typed the address of this computer, such as localhost:3000 or [::1]:3000. */
+const isLocalAddress = (host) =>
+  LOCAL_HOSTS.includes(
+    String(host || '')
+      .replace(/:\d+$/, '')
+      .replace(/^\[|\]$/g, ''),
+  );
+
 /**
  * The owner's email and password.
  * The test account is in a public repository, so it may only open a server on this computer.
@@ -51,4 +59,4 @@ function readConfig(env = process.env, args = process.argv) {
   };
 }
 
-module.exports = { readConfig };
+module.exports = { readConfig, isLocalAddress };

@@ -5,9 +5,6 @@ import { readStored } from './storage.js';
 /** Where the admin demo keeps its changes when there is no server. */
 export const DEMO_CONTENT_KEY = 'catnap-content';
 
-/** The admin page gives a draft to the preview through the name of the frame. */
-export const PREVIEW_PREFIX = 'catnap-preview:';
-
 const element = byId('content');
 
 /** True when a server filled in the page. False when the file was opened on its own. */
