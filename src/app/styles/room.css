@@ -1,0 +1,112 @@
+/* The drawn room. Class "evening" changes its colours, and "snow" shows the winter window. */
+
+.room {
+  --wall: #e9f0e4;
+  --wall-low: #dde7d6;
+  --sky: #d9e9f3;
+  --trees: #bfd3bd;
+  --floor: #e6cda6;
+  --floor-line: #d3b588;
+  --rug: #f7efe0;
+  --sofa: #9fbccf;
+  --sofa-light: #b3ccdb;
+  --sofa-dark: #8aaabf;
+  --night: 0;
+  display: block;
+  overflow: hidden;
+}
+.room.evening {
+  --wall: #f5e6c8;
+  --wall-low: #ead7b2;
+  --sky: #4a5c77;
+  --trees: #3d4e66;
+  --floor: #dcbc8d;
+  --floor-line: #c6a26f;
+  --rug: #f4e6cb;
+  --sofa: #93aebf;
+  --sofa-light: #a7bfcd;
+  --sofa-dark: #7f9db1;
+  --night: 1;
+}
+.room .l {
+  stroke: #3b332b;
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.room .f {
+  stroke: #3b332b;
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.room .n {
+  fill: none;
+}
+.room .night {
+  opacity: var(--night);
+}
+.room .day {
+  opacity: calc(1 - var(--night));
+}
+.room .snowy {
+  display: none;
+}
+.room.snow .snowy {
+  display: inline;
+}
+.room .wall,
+.room .low,
+.room .sky,
+.room .trees,
+.room .floor,
+.room .night,
+.room .day {
+  transition:
+    fill 0.7s,
+    opacity 0.7s;
+}
+.room .wall {
+  fill: var(--wall);
+}
+.room .low {
+  fill: var(--wall-low);
+}
+.room .sky {
+  fill: var(--sky);
+}
+.room .trees {
+  fill: var(--trees);
+}
+.room .floor {
+  fill: var(--floor);
+}
+.room .sofa {
+  fill: var(--sofa);
+}
+.room .sofa2 {
+  fill: var(--sofa-light);
+}
+.room .sofa3 {
+  fill: var(--sofa-dark);
+}
+
+.room {
+  width: 100%;
+  height: auto;
+}
+.room .place .eyes-open {
+  display: none;
+}
+.room .place .eyes-closed {
+  display: inline;
+}
+.room .place.awake .eyes-open {
+  display: inline;
+}
+.room .place.awake .eyes-closed {
+  display: none;
+}
+.room-frame {
+  overflow: hidden;
+}

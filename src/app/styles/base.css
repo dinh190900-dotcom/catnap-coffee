@@ -1,0 +1,157 @@
+:root {
+  --ink: #322b24;
+  --soft: #5a5148;
+  --leaf: #46613f;
+  --leaf-pale: #dfe9d9;
+  --line: #e3e4dc;
+  --blue: #eaf4fc;
+  --pink: #fdeeed;
+  --green: #f2f6ef;
+  --yellow: #fdf6e3;
+  --paper: #fffdf8;
+  --paper-line: #cdb999;
+  --wood: #dbb286;
+  --wood-low: #b98654;
+  --outline: #3b332b;
+  --problem: #a33a2c;
+  --side: 18px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+body {
+  font:
+    400 1rem/1.45 BVP,
+    'Be Vietnam Pro',
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: #dfe4da;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+}
+h1,
+h2 {
+  font-family: Bellefair, serif;
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+h1 {
+  font-size: 2.125rem;
+}
+h2 {
+  font-size: 1.5rem;
+}
+b {
+  font-weight: 500;
+}
+small {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+p {
+  text-wrap: pretty;
+}
+ul,
+ol,
+dl {
+  list-style: none;
+  padding: 0;
+}
+dd {
+  margin: 0;
+}
+svg,
+img {
+  display: block;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+a {
+  color: inherit;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+legend {
+  padding: 0;
+}
+[hidden] {
+  display: none !important;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+:focus-visible {
+  outline: 2px solid var(--leaf);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.soft,
+small {
+  color: var(--soft);
+}
+.good {
+  color: var(--leaf);
+}
+.small {
+  font-size: 0.875rem;
+}
+.centred {
+  text-align: center;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.blue {
+  background: var(--blue);
+}
+.pink {
+  background: var(--pink);
+}
+.green {
+  background: var(--green);
+}
+.yellow {
+  background: var(--yellow);
+}
+.icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

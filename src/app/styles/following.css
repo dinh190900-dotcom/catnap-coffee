@@ -1,0 +1,186 @@
+.scene {
+  background: var(--yellow);
+}
+.scene > .soft {
+  padding: 0 var(--side) 0 50px;
+}
+.making {
+  position: relative;
+  height: 214px;
+  overflow: hidden;
+}
+.making > * {
+  position: absolute;
+  bottom: -5px;
+}
+.filling {
+  left: 10px;
+  width: 168px;
+}
+.filling svg,
+.beside svg {
+  width: 100%;
+  height: auto;
+}
+.ghost {
+  display: block;
+  opacity: 0.28;
+}
+.poured {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0);
+}
+.is-received .poured {
+  clip-path: inset(95% 0 0);
+}
+.is-making .poured {
+  animation: pour linear both;
+}
+@keyframes pour {
+  from {
+    clip-path: inset(95% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.beside {
+  left: 156px;
+  width: 104px;
+}
+.making .lying {
+  --cat: 146px;
+  right: 4px;
+  bottom: 0;
+}
+.plank.wide {
+  position: relative;
+  height: 13px;
+}
+.steps {
+  padding: 16px var(--side) 4px;
+}
+.steps li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  color: var(--soft);
+}
+.steps b {
+  flex: 1;
+  font-weight: 400;
+}
+.steps i {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #828a7c;
+  border-radius: 50%;
+  background: #fff;
+}
+.steps .icon {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.4;
+}
+.steps .done i {
+  border-color: var(--leaf);
+  background: var(--leaf);
+  color: #fff;
+}
+.steps .now {
+  color: var(--ink);
+}
+.steps .now i {
+  border: 6px solid var(--leaf);
+}
+.steps .now b {
+  font-weight: 600;
+}
+.steps li + li::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  width: 2px;
+  height: 20px;
+  background: #828a7c;
+}
+.steps li.done::before,
+.steps li.now::before {
+  background: var(--leaf);
+}
+.wait,
+.new-level {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 6px;
+  padding: 14px 16px;
+  border-radius: 22px;
+  background: var(--pink);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+.wait h2,
+.new-level h2 {
+  margin-bottom: 4px;
+}
+.new-level {
+  background: var(--green);
+}
+.new-level svg {
+  flex: none;
+  width: 58px;
+  height: auto;
+}
+.new-level + .wait {
+  margin-top: 12px;
+}
+.receipt li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0;
+}
+.receipt {
+  padding: 12px 0;
+}
+.receipt .total {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-weight: 500;
+}
+.following .link {
+  display: flex;
+  margin: 0 auto;
+}
+
+.scene .bar h1 {
+  font-size: 1.6875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-making .poured {
+    clip-path: inset(calc(95% * (1 - var(--full))) 0 0);
+  }
+}
+@media (max-width: 375px) {
+  .filling {
+    left: 4px;
+    width: 146px;
+  }
+  .beside {
+    left: 128px;
+    width: 88px;
+  }
+  .making .lying {
+    --cat: 104px;
+  }
+}

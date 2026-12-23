@@ -1,0 +1,17 @@
+{
+  "name": "Catnap Coffee",
+  "short_name": "Catnap",
+  "start_url": "app.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#e9f0e4",
+  "icons": [
+    {
+      "src": "assets/images/app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

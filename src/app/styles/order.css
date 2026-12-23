@@ -1,0 +1,253 @@
+.counter {
+  overflow-x: clip;
+  padding: calc(14px + var(--safe-top)) 0 0;
+  background: var(--green);
+}
+.counter h1 {
+  padding: 0 var(--side);
+}
+.ways {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 8px;
+}
+.ways::after {
+  content: '';
+  position: absolute;
+  inset: 88px 0 auto;
+  height: 10px;
+  background: linear-gradient(#c4935f 0 1px, var(--wood) 1px 6px, var(--wood-low) 6px);
+}
+.ways label {
+  position: relative;
+  text-align: center;
+  cursor: pointer;
+}
+.ways .thing {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 88px;
+}
+.ways .thing svg {
+  flex: none;
+  width: auto;
+  height: 104px;
+  margin-bottom: -4px;
+  transform-origin: 50% 100%;
+  transition: transform 0.15s;
+}
+.ways label:nth-of-type(3) .thing svg {
+  height: 76px;
+}
+.ways input:checked ~ .thing svg {
+  transform: scale(1.18);
+}
+.tag {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  min-width: 104px;
+  margin-top: 6px;
+  padding: 9px 4px;
+  border: 1px solid var(--paper-line);
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+  background: var(--paper);
+  font-size: 0.9375rem;
+}
+.ways input:checked ~ .tag,
+.cups input:checked ~ .tag {
+  border-color: var(--leaf);
+  background: var(--leaf);
+  color: #fff;
+  font-weight: 500;
+}
+.ways input:focus-visible ~ .tag,
+.cups input:focus-visible ~ .tag {
+  outline: 2px solid var(--leaf);
+  outline-offset: 2px;
+}
+.fact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 14px;
+  min-height: 46px;
+  padding: 2px var(--side);
+  font-size: 0.9375rem;
+}
+.order .page.tight {
+  padding-bottom: 6px;
+}
+.order .usual {
+  margin: 0;
+}
+.order .page.tight:empty {
+  display: none;
+}
+
+.parts {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  gap: 22px;
+  padding: var(--safe-top) var(--side) 0;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.parts button {
+  flex: none;
+  min-width: 44px;
+  min-height: 48px;
+  padding-top: 2px;
+  border-bottom: 2px solid transparent;
+  color: var(--soft);
+}
+.parts [aria-current] {
+  border-color: var(--leaf);
+  color: var(--ink);
+  font-weight: 500;
+}
+.parts :focus-visible {
+  outline-offset: -3px;
+}
+
+.boards {
+  display: grid;
+  gap: 12px;
+  padding: 12px 8px 20px;
+}
+.boards > .note {
+  margin: 0 8px;
+}
+.board {
+  padding: 16px 6px 12px;
+  border-radius: 22px;
+}
+.board > h2,
+.board > p {
+  padding: 0 8px;
+}
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.stand {
+  display: block;
+  width: 100%;
+}
+.stand svg {
+  width: 104px;
+  height: auto;
+  margin: 0 auto -5px;
+  position: relative;
+  z-index: 1;
+}
+.stand:active svg {
+  transform: scale(0.97);
+  transform-origin: 50% 100%;
+}
+.under {
+  flex-wrap: wrap;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2px;
+  min-height: 56px;
+  padding: 0 2px 8px 5px;
+}
+.under .name {
+  flex: 1 1 5rem;
+  padding-top: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+.price {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  height: 38px;
+  padding: 0 4px 0 6px;
+  border: 1px solid var(--paper-line);
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+  background: var(--paper);
+  font: 1.1875rem/1 Bellefair;
+}
+.price::before {
+  content: ''; /* a larger place to touch */
+  position: absolute;
+  inset: -2px -4px -8px;
+}
+.price i {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--leaf);
+  color: #fff;
+}
+.price .icon {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.2;
+}
+.stays .stand svg {
+  filter: grayscale(0.7);
+  opacity: 0.6;
+}
+.stays .under {
+  flex-wrap: nowrap;
+  flex-direction: column;
+  gap: 0;
+}
+.shelf.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.three .stand svg {
+  width: 88px;
+}
+.three .under {
+  flex-wrap: nowrap;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 4px 10px;
+}
+.three .price {
+  order: -1;
+}
+.three .name {
+  flex: none;
+  padding-top: 5px;
+  text-align: center;
+}
+@media (max-width: 385px) {
+  .under {
+    flex-wrap: nowrap;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 0;
+  }
+  .under .name {
+    flex: none;
+    padding-top: 5px;
+    text-align: center;
+  }
+}
+
+.stays .name {
+  flex: none;
+}

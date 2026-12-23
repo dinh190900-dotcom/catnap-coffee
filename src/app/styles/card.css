@@ -1,0 +1,64 @@
+.card-page {
+  padding-top: calc(62px + var(--safe-top));
+}
+.card-page > h2 {
+  margin-top: 26px;
+}
+.card-page > .button-pair {
+  margin-bottom: 0;
+}
+.card-page:has(> h1) {
+  padding-top: calc(22px + var(--safe-top));
+}
+.member {
+  position: relative;
+  padding: 22px 22px 18px;
+  border-radius: 22px;
+  background: var(--pink);
+}
+.member > .lying {
+  --cat: 150px;
+  position: absolute;
+  right: 18px;
+  bottom: 100%;
+}
+.member h1 {
+  font-size: 2.875rem;
+}
+.member .top {
+  margin-top: 10px;
+}
+.way {
+  position: relative;
+  height: 82px;
+  margin: 8px 0 4px;
+}
+.way .plank {
+  position: absolute;
+  inset: 42px 0 auto;
+  border-radius: 3px;
+}
+.way small {
+  position: absolute;
+  top: 58px;
+}
+.way .here {
+  color: var(--ink);
+  font-weight: 600;
+}
+.way .paw {
+  position: absolute;
+  top: 14px;
+  transform: translateX(-50%);
+}
+.paw svg {
+  width: 28px;
+  height: 28px;
+}
+.paw svg * {
+  fill: #c9766c;
+  stroke: none;
+}
+.card-page > .small {
+  margin-top: 18px;
+}

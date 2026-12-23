@@ -1,0 +1,159 @@
+{
+  "levels": [
+    {
+      "id": "blink",
+      "name": "Blink",
+      "from": 0,
+      "why": "A slow blink means a cat likes you."
+    },
+    {
+      "id": "purr",
+      "name": "Purr",
+      "from": 150,
+      "freeDeliveryFrom": 25,
+      "largeDay": 2,
+      "why": "They purr when you sit down."
+    },
+    {
+      "id": "lap",
+      "name": "Lap",
+      "from": 400,
+      "freeDeliveryFrom": 15,
+      "largeDay": 2,
+      "monthlyDrink": true,
+      "earlySeason": true,
+      "why": "Your lap is now a bed."
+    }
+  ],
+  "napHour": {
+    "from": 14,
+    "to": 16,
+    "percent": 15
+  },
+  "minutes": {
+    "dinein": 8,
+    "takeaway": 10,
+    "delivery": 30
+  },
+  "hours": {
+    "open": 8,
+    "close": 20
+  },
+  "dineInOnly": ["snow"],
+  "choices": {
+    "size": {
+      "title": "Size",
+      "items": [
+        ["Regular", 0],
+        ["Large", 1]
+      ]
+    },
+    "milk": {
+      "title": "Milk",
+      "items": [
+        ["Whole milk", 0],
+        ["Oat milk", 0.6]
+      ]
+    },
+    "sugar": {
+      "title": "Sweetness",
+      "items": [
+        ["As we make it", 0],
+        ["Less sweet", 0]
+      ]
+    },
+    "ice": {
+      "title": "Ice",
+      "items": [
+        ["Normal ice", 0],
+        ["Less ice", 0]
+      ]
+    }
+  },
+  "tasks": {
+    "Miso": [
+      {
+        "id": "photo",
+        "title": "A photo on the window sill",
+        "off": 1
+      },
+      {
+        "id": "cat",
+        "title": "If he sits down to watch the birds with you",
+        "free": "croissant",
+        "done": "sat beside you"
+      }
+    ],
+    "Peach": [
+      {
+        "id": "photo",
+        "title": "A photo of a nap",
+        "off": 1
+      },
+      {
+        "id": "cat",
+        "title": "If he falls asleep on your lap",
+        "free": "drink",
+        "done": "slept on your lap"
+      }
+    ],
+    "Clover": [
+      {
+        "id": "photo",
+        "title": "A photo at the front desk",
+        "off": 1
+      },
+      {
+        "id": "cat",
+        "title": "If she licks your hand",
+        "free": "plate",
+        "done": "licked your hand"
+      }
+    ],
+    "Ash": [
+      {
+        "id": "photo",
+        "title": "A photo in a box",
+        "off": 1
+      },
+      {
+        "id": "cat",
+        "title": "If he sits down beside your bag",
+        "free": "croissant",
+        "done": "sat beside your bag"
+      }
+    ],
+    "Sugar": [
+      {
+        "id": "photo",
+        "title": "A photo from your seat",
+        "off": 1
+      },
+      {
+        "id": "cat",
+        "title": "If she comes and sleeps beside you",
+        "free": "drink",
+        "done": "slept beside you"
+      }
+    ],
+    "Bean": [
+      {
+        "id": "photo",
+        "title": "A photo near the mugs",
+        "off": 1
+      },
+      {
+        "id": "cat",
+        "title": "If he licks your hand",
+        "free": "plate",
+        "done": "licked your hand"
+      }
+    ]
+  },
+  "allPhotos": {
+    "free": "cake"
+  },
+  "offFrom": 5,
+  "freeDrinkUpTo": 7,
+  "voucherDaysAtLeast": 30
+}

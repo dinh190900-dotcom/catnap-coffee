@@ -26,6 +26,31 @@ scripts/
   members/          the member card, signing in and joining
 ```
 
+## The phone app: `src/app/`
+
+```
+rules.json          levels, promotions, cat tasks, waiting times: change these without code
+index.html          the empty frame, and the drawings
+app-worker.js       keeps a copy, so that the app opens without a connection
+styles/             one file for each screen
+scripts/
+  main.js           starts everything: begin reading here
+  navigation.js     addresses such as #/cats/miso, and sheets such as #/order!item/latte
+  html.js           writes markup and makes every value safe
+  clock.js          the time, and "Try it as at 2:20 pm"
+  cats.js           who sits where, and the tasks
+  art.js            drawings and icons
+  rules/            levels, vouchers, prices, opening hours: only calculations, no screen
+  data/             the member, the basket, orders and photos, kept on the phone
+  screens/          one file for each screen
+```
+
+Each screen is a function that returns its markup. When something changes, `render()` draws the screen again and keeps the focus and the scroll position. A button names its action with `data-do="place-order"`, and the action has the same name in the screen's `actions`.
+
+The menu, prices, cats and opening hours come from the same content as the website, so the owner changes them once.
+
+**Practice only:** orders are not sent, and their steps follow the clock. A real café needs orders, vouchers and the barista's code on the server, because a phone can be changed by its owner.
+
 ## The admin page: `src/admin/`
 
 ```

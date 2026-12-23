@@ -1,0 +1,297 @@
+.basket {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.basket > .page {
+  flex: 1;
+}
+.plan {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+}
+.plan svg {
+  width: 100%;
+  height: auto;
+}
+.plan label {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+.plan label span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1.2px solid var(--outline);
+  border-radius: 50%;
+  background: #fffaf1;
+  font: 1.3125rem/1 Bellefair;
+}
+.plan input:checked + span {
+  background: var(--leaf);
+  color: #fff;
+}
+.plan input:focus-visible + span {
+  outline: 2px solid var(--leaf);
+  outline-offset: 2px;
+}
+.caption {
+  padding-top: 8px;
+  font-size: 0.875rem;
+}
+.plan + .problem {
+  padding-top: 8px;
+  font-weight: 500;
+}
+.collect {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 16px 4px;
+  border-radius: 22px;
+  background: var(--green);
+}
+.collect .thing svg {
+  width: 96px;
+  height: auto;
+}
+.collect .field {
+  flex: 1;
+  min-width: 0;
+  margin-top: 8px;
+}
+.parcel-label {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  min-height: 132px;
+  padding: 12px 14px 12px 18px;
+  border: 1.3px solid var(--outline);
+  border-radius: 6px;
+  background: var(--paper);
+}
+.parcel-label > div {
+  padding-right: 8px;
+}
+.parcel-label .link {
+  position: absolute;
+  right: 16px;
+  bottom: 0;
+}
+.stamp {
+  flex: none;
+  align-self: flex-start;
+  padding: 6px;
+  border: 1px solid #b9cfe0;
+  outline: 3px dotted #fff;
+  background: var(--blue);
+}
+.stamp svg {
+  width: 74px;
+  height: auto;
+}
+.address .field {
+  margin-top: 6px;
+}
+.address .two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-items: end;
+  margin-top: 8px;
+}
+
+.lines > li + li {
+  border-top: 1px solid var(--line);
+}
+.lines button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 66px;
+  padding: 6px 0;
+  text-align: left;
+}
+.lines button:active {
+  background: var(--green);
+}
+.thumb {
+  display: block;
+  flex: none;
+  width: 50px;
+  height: 54px;
+  overflow: hidden;
+}
+.thumb svg {
+  width: 50px;
+  height: auto;
+  margin-top: -5px;
+}
+.quantity {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 32px;
+  height: 32px;
+  border: 1px solid #828a7c;
+  border-radius: 16px;
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+.money {
+  white-space: nowrap;
+  flex: none;
+  min-width: 58px;
+  font: 1.3125rem/1 Bellefair;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: right;
+}
+.more {
+  margin-left: -4px;
+}
+.cheaper,
+.voucher {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 62px;
+  margin-top: 8px;
+  padding: 8px 16px 8px 14px;
+  text-align: left;
+}
+.cheaper {
+  border-radius: 14px;
+  background: var(--green);
+}
+.cheaper .add {
+  background: #fff;
+  border: 1px solid #828a7c;
+  color: var(--leaf);
+}
+
+.lines .change {
+  color: var(--leaf);
+  font-weight: 500;
+}
+.voucher {
+  flex-wrap: wrap;
+}
+/* A paper ticket with a bite out of each side. */
+.voucher {
+  padding: 8px 18px;
+  background: var(--yellow);
+  mask:
+    radial-gradient(circle at 0 50%, transparent 8px, #000 8.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 8px, #000 8.5px) right / 51% 100% no-repeat;
+}
+.voucher > .grow {
+  flex: 1 1 6rem;
+}
+.voucher.quiet {
+  min-height: 52px;
+}
+.face svg {
+  width: 38px;
+  height: auto;
+}
+.sums {
+  margin-top: 12px;
+}
+.sums > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  min-height: 27px;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.sums dd {
+  flex: none;
+  font: 1.1875rem/1 Bellefair;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.sums .good {
+  color: var(--leaf);
+}
+.sums .total {
+  align-items: center;
+  min-height: 38px;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+.sums .total dd {
+  font-size: 1.75rem;
+}
+.foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: 10px var(--side) calc(12px + var(--safe-bottom));
+  border-top: 1px solid var(--line);
+  background: #fff;
+  color: var(--soft);
+  font-size: 0.875rem;
+  text-align: center;
+}
+.foot .button {
+  font-size: 1rem;
+}
+.foot > p {
+  padding-top: 6px;
+}
+.foot .button-pair {
+  margin: 8px 0 0;
+}
+.foot .button-pair .button {
+  padding: 6px 10px;
+  font-size: 0.9375rem;
+}
+.empty {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.sleeper-in-box svg {
+  width: 190px;
+  height: auto;
+}
+.voucher-list {
+  margin: 12px 0 4px;
+}
+.voucher-list li + li {
+  border-top: 1px solid var(--line);
+}
+.voucher-list button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 8px 0;
+  text-align: left;
+}
+.voucher-list button:disabled {
+  cursor: default;
+}
+.voucher-list button:disabled b {
+  font-weight: 400;
+  color: var(--soft);
+}
+.voucher-list button:disabled .face {
+  opacity: 0.5;
+}
+.tick {
+  color: var(--leaf);
+}

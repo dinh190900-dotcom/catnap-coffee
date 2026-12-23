@@ -1,10 +1,10 @@
-// The two pages, and the files they use.
+// The three pages, and the files they use.
 const fs = require('fs');
 const path = require('path');
 const { HttpError, sendText, sendFile, CONTENT_TYPES } = require('./http');
 
 const CONTENT_TAG = /<script id="content" type="application\/json">.*?<\/script>/s;
-const BUILT_FILE = /^\/(?:[\w-]+\.(?:css|js)|assets(?:\/[\w-]+)+\.\w+)$/;
+const BUILT_FILE = /^\/(?:[\w-]+\.(?:css|js|webmanifest)|assets(?:\/[\w-]+)+\.\w+)$/;
 const UPLOAD = /^\/uploads\/([a-f0-9]{32}\.(?:webp|png|jpg))$/;
 
 const CHECK_EACH_TIME = 'no-cache';
@@ -16,6 +16,8 @@ const PAGES = {
   '/index.html': 'index.html',
   '/admin': 'admin.html',
   '/admin.html': 'admin.html',
+  '/app': 'app.html',
+  '/app.html': 'app.html',
 };
 
 function createPages({ pagesFolder, demo, store, uploads }) {

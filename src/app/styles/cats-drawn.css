@@ -1,0 +1,51 @@
+/* Eyes are closed, unless something around the cat says that it is awake. */
+.eyes-open,
+.awake .eyes-closed {
+  display: none;
+}
+.awake .eyes-open {
+  display: inline;
+}
+
+/* A lying cat rests on the lower edge of its box. Its tail hangs over the edge. */
+.lying {
+  display: block;
+  width: var(--cat, 130px);
+  height: calc(var(--cat, 130px) * 0.327);
+  pointer-events: none;
+}
+.lying svg {
+  width: 100%;
+  overflow: visible;
+}
+
+.polaroid {
+  display: block;
+  flex: none;
+  width: 96px;
+  padding: 6px 6px 20px;
+  border: 1.1px solid var(--outline);
+  background: var(--paper);
+  transform: rotate(-3deg);
+}
+.polaroid > * {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.polaroid.large {
+  width: 220px;
+  margin: 18px auto 8px;
+  padding: 10px 10px 34px;
+}
+.polaroid .blank {
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: var(--leaf);
+}
+.polaroid .blank .icon {
+  width: 32px;
+  height: 32px;
+}

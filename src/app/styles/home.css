@@ -1,0 +1,72 @@
+/* The top of the drawing lies behind the phone's own status bar, and is cut where there is none. */
+.home .room {
+  margin-top: calc(-7% + min(var(--safe-top), 7vw));
+}
+.home h1 + .soft {
+  margin-top: 6px;
+}
+.usual {
+  flex-wrap: wrap;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 6px;
+  padding: 12px 14px 22px 8px;
+  border-radius: 22px;
+  background: var(--yellow);
+  overflow: hidden;
+}
+.usual::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 10px;
+  background: linear-gradient(#c4935f 0 1px, var(--wood) 1px 6px, var(--wood-low) 6px);
+}
+.usual .pair {
+  display: flex;
+  align-self: flex-end;
+  margin-bottom: -12px;
+}
+.usual .pair svg {
+  width: 54px;
+}
+.usual .pair svg + svg {
+  margin-left: -22px;
+}
+.usual .words {
+  flex: 1 1 5.2rem;
+  min-width: 0;
+}
+.usual p {
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: var(--soft);
+}
+@media (max-width: 375px) {
+  .usual {
+    flex-wrap: wrap;
+  }
+  .usual .button {
+    width: 100%;
+    margin-bottom: 4px;
+  }
+  .usual .pair {
+    margin-bottom: 0;
+  }
+}
+@media (max-height: 700px) {
+  .home .room {
+    margin-top: calc(-15% + min(var(--safe-top), 7vw));
+  }
+}
+
+/* A phone on its side: the sofa is enough. */
+@media (max-height: 480px) {
+  .home .room-frame {
+    display: grid;
+    align-items: end;
+    height: 42vh;
+  }
+}

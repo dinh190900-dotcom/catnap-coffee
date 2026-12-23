@@ -14,6 +14,7 @@ const DIST = path.join(ROOT, 'dist');
 const PAGES = [
   { folder: 'shop', html: 'index.html' },
   { folder: 'admin', html: 'admin.html' },
+  { folder: 'app', html: 'app.html' },
 ];
 
 async function buildPage({ folder, html }) {
@@ -38,6 +39,9 @@ async function build() {
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.mkdirSync(DIST, { recursive: true });
   fs.cpSync(path.join(SRC, 'assets'), path.join(DIST, 'assets'), { recursive: true });
+  for (const name of ['app.webmanifest', 'app-worker.js']) {
+    fs.copyFileSync(path.join(SRC, 'app', name), path.join(DIST, name));
+  }
   await Promise.all(PAGES.map(buildPage));
 }
 

@@ -1,0 +1,57 @@
+.welcome h1 + p {
+  margin-top: 4px;
+}
+.small-card {
+  margin-top: 62px;
+  padding: 16px 20px;
+}
+.small-card h2 {
+  font-size: 1.875rem;
+}
+.faces {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin: 0 -6px;
+}
+.faces label {
+  position: relative;
+  cursor: pointer;
+}
+.faces span {
+  display: block;
+  padding: 5px 2px;
+  border-radius: 14px;
+  font-size: 0.8125rem;
+  text-align: center;
+}
+.faces svg {
+  width: 100%;
+  max-width: 48px;
+  height: auto;
+  margin: 0 auto 2px;
+}
+.faces input:checked + span {
+  background: var(--leaf-pale);
+  color: var(--leaf);
+  font-weight: 600;
+}
+.faces input:focus-visible + span {
+  outline: 2px solid var(--leaf);
+}
+.faces input:checked + span .eyes-open {
+  display: inline;
+}
+.faces input:checked + span .eyes-closed {
+  display: none;
+}
+.welcome .button {
+  margin-top: 22px;
+}
+.sleeper {
+  margin: 34px 0 28px;
+  border-bottom: 10px solid var(--wood);
+}
+.sleeper .lying {
+  --cat: 180px;
+  margin: 0 auto;
+}

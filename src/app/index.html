@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Catnap</title>
+    <meta name="description" content="Order at Catnap Coffee, meet the cats and keep your member card." />
+    <meta name="theme-color" content="#e9f0e4" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="app.webmanifest" />
+    <link rel="apple-touch-icon" href="assets/images/app-icon.png" />
+    <link rel="stylesheet" href="app-styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <main id="screen" tabindex="-1"></main>
+      <div id="notice" class="notice" role="status"></div>
+      <div id="basket-bar"></div>
+      <nav id="tabs" class="tabs" aria-label="Main"></nav>
+    </div>
+    <dialog id="sheet" class="sheet" aria-labelledby="sheet-title"></dialog>
+    <noscript>This app needs JavaScript.</noscript>
+    {{ drawings }}
+    <template id="drawing-app-room">{{ drawing "app/room" }}</template>
+    <template id="drawing-app-tables">{{ drawing "app/tables" }}</template>
+    <template id="drawing-app-to-go">{{ drawing "app/to-go" }}</template>
+    <template id="drawing-decor-parcel">{{ drawing "decor/parcel" }}</template>
+    <template id="drawing-decor-stamp">{{ drawing "decor/stamp" }}</template>
+    <script id="content" type="application/json">
+      {{ content }}
+    </script>
+    <script src="app.js"></script>
+  </body>
+</html>

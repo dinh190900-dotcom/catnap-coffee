@@ -1,0 +1,242 @@
+.button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 50px;
+  padding: 8px 22px;
+  border-radius: 25px;
+  background: var(--leaf);
+  color: #fff;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:active {
+  background: #3a5134;
+}
+.button.small {
+  width: auto;
+  min-height: 44px;
+  padding: 6px 18px;
+  font-size: 0.9375rem;
+}
+.button.wide span:last-child {
+  white-space: nowrap;
+}
+.button.wide {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.button.line {
+  background: none;
+  color: var(--leaf);
+  box-shadow: inset 0 0 0 1.3px var(--leaf);
+}
+.button.line:active {
+  background: var(--green);
+}
+.button-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 18px 0 10px;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  color: var(--leaf);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+p .link {
+  margin: -11px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.link.danger {
+  color: var(--problem);
+}
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 20px;
+  margin-top: 6px;
+}
+.round {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.round:active {
+  background: var(--green);
+}
+
+.field {
+  display: block;
+  margin-top: 16px;
+}
+.field > span:first-child,
+.field > legend {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.field input:not([type='radio']),
+.field select {
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  border: 1px solid #8a8a7e;
+  border-radius: 14px;
+  background: #fff;
+}
+.field [aria-invalid] {
+  border-color: var(--problem);
+}
+.field small {
+  margin-top: 6px;
+}
+.problem,
+small.problem {
+  color: var(--problem);
+}
+.problem:empty {
+  display: none;
+}
+.note {
+  margin: 10px 0;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+/* Rows of facts: words on the left, a date or price on the right. */
+.rows > li > a,
+.rows > li > button,
+.rows > li:not(:has(> a, > button)) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 46px;
+  padding: 10px 0;
+  text-decoration: none;
+}
+.rows > li + li {
+  border-top: 1px solid var(--line);
+}
+.rows span:nth-child(2) {
+  flex: none;
+  max-width: 55%;
+  color: var(--soft);
+  text-align: right;
+}
+.rows .strong {
+  color: var(--leaf);
+  font-weight: 600;
+}
+.rows .strong span:nth-child(2) {
+  color: var(--leaf);
+}
+
+.choice {
+  margin-top: 16px;
+}
+.choice legend {
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.segments {
+  display: flex;
+  border-radius: 22px;
+  background: var(--green);
+}
+.segments label {
+  position: relative;
+  flex: 1;
+  cursor: pointer;
+}
+.segments span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 6px;
+  min-height: 44px;
+  padding: 4px 10px;
+  border-radius: 22px;
+  text-align: center;
+  line-height: 1.2;
+}
+.segments small {
+  color: inherit;
+}
+.segments input,
+.ways input,
+.cups input,
+.plan input,
+.faces input,
+.button input,
+.link input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.segments input:checked + span {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--leaf);
+  font-weight: 500;
+}
+.segments input:focus-visible + span {
+  outline: 2px solid var(--leaf);
+  outline-offset: 2px;
+}
+.button:has(input),
+.link:has(input) {
+  position: relative;
+  overflow: hidden;
+}
+.button:has(input:focus-visible),
+.link:has(input:focus-visible) {
+  outline: 2px solid var(--leaf);
+  outline-offset: 2px;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+}
+.stepper b {
+  min-width: 24px;
+  text-align: center;
+}
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 48px;
+  border-radius: 14px;
+}
+.stepper button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.rows button {
+  width: 100%;
+  text-align: left;
+}
+.rows button b {
+  display: block;
+}
