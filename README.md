@@ -16,6 +16,8 @@ This is a practice shop: no order is sent or charged. The basket and the members
 
 ## Try it
 
+**Online:** [website](https://dinh190900-dotcom.github.io/catnap-coffee/) · [phone app](https://dinh190900-dotcom.github.io/catnap-coffee/app.html) · [admin page](https://dinh190900-dotcom.github.io/catnap-coffee/admin.html). Each visitor gets a demo of their own: changes stay in their browser.
+
 **Without installing anything:** open `dist/index.html` for the shop, `dist/app.html` for the phone app and `dist/admin.html` for the admin page. In this demo, the admin page saves only in your browser.
 
 **With the server:** you need [Node.js](https://nodejs.org) 18 or newer.
